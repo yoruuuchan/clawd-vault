@@ -1,0 +1,2205 @@
+{
+  "common": {
+    "brand": "Petdex",
+    "codexCli": "Codex",
+    "submitPet": "提交宠物",
+    "submitPet__fixme": true,
+    "browseGallery": "浏览图库",
+    "browseGallery__fixme": true,
+    "github": "GitHub",
+    "petdexHome": "Petdex 首页"
+  },
+  "metadata": {
+    "root": {
+      "titleDefault": "Petdex：为你的编程智能体准备的动画宠物",
+      "titleDefault__fixme": true,
+      "titleTemplate": "%s | Petdex",
+      "description": "Petdex 是面向编程智能体的公开动画宠物图库，支持 ChatGPT（Codex）、Claude Code、Gemini CLI、OpenCode、Qoder、Kimi Code、CodeBuddy 和 OMP。你可以浏览开源宠物、预览动画状态，并用一条命令安装到本地。",
+      "description__fixme": true,
+      "ogTitle": "Petdex：为你的编程智能体准备的动画宠物",
+      "ogTitle__fixme": true,
+      "twitterTitle": "Petdex：为你的编程智能体准备的动画宠物",
+      "twitterTitle__fixme": true,
+      "keywords": {
+        "codexPet": "Codex 宠物",
+        "codexCliPet": "Codex 宠物",
+        "openaiCodexPets": "OpenAI Codex 宠物",
+        "pixelPet": "像素宠物",
+        "animatedPet": "动画宠物",
+        "developerMascot": "开发者吉祥物",
+        "terminalPet": "终端宠物",
+        "codexCompanion": "Codex 伙伴",
+        "petdex": "petdex",
+        "chatgptPet": "ChatGPT 宠物",
+        "chatgptDesktopPets": "ChatGPT 桌面应用宠物",
+        "codingAgentPet": "编程智能体宠物",
+        "claudeCodePet": "Claude Code 宠物",
+        "geminiCliPet": "Gemini CLI 宠物",
+        "openCodePet": "OpenCode 宠物",
+        "aiCodingMascot": "AI 编程吉祥物"
+      }
+    }
+  },
+  "header": {
+    "gallery": "图库",
+    "create": "创建",
+    "docs": "文档",
+    "collections": "合集",
+    "reactions": "反应贴纸",
+    "topCreators": "创作者",
+    "creators": "创作者",
+    "requests": "心愿单",
+    "community": "社区",
+    "discord": "Discord",
+    "about": "关于",
+    "followOnX": "在 X 上关注更新",
+    "language": "语言",
+    "settings": "设置",
+    "submitCta": "提交",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "githubRepoAria": "GitHub 上的 Petdex",
+    "githubRepoAriaWithStars": "GitHub 上的 Petdex，{stars} 颗星",
+    "browse": "浏览",
+    "browseDesc": "发现宠物、创作者和精选合集",
+    "collectionsDesc": "精选角色、主题和系列合集",
+    "creatorsDesc": "贡献最多宠物的创作者排行榜",
+    "requestsDesc": "为社区想要的宠物投票",
+    "kindsDesc": "动物、角色、物品",
+    "vibesDesc": "舒适、酷感、神秘、英雄等风格",
+    "build": "创作",
+    "buildDesc": "制作并发布你的像素宠物",
+    "createDesc": "用 Hatch Pet 技能孵化宠物，5 分钟从想法到精灵图",
+    "createDesc__fixme": true,
+    "submitDesc": "上传文件夹，Petdex 为所有人托管",
+    "docsDesc": "安装 Petdex CLI，用 npm 分发宠物",
+    "builtWith": "Petdex 案例",
+    "builtWithDesc": "社区基于 Petdex 格式发布的应用",
+    "communityDesc": "中文入口、Discord 频道和创作交流",
+    "takedown": "下架请求",
+    "takedownDesc": "举报使用你作品的宠物",
+    "openMore": "更多链接",
+    "discover": "发现",
+    "make": "创作",
+    "download": "下载",
+    "downloadDesc": "macOS 桌面应用 - 让宠物陪在每个 AI Agent 旁边",
+    "signIn": "登录",
+    "openUserMenu": "打开用户菜单",
+    "myProfile": "我的主页",
+    "myFeedback": "我的反馈",
+    "admin": "管理后台",
+    "collaborator": "协作者",
+    "manageAccount": "管理账号",
+    "signOut": "退出登录",
+    "more": "更多",
+    "explore": "探索"
+  },
+  "stickers": {
+    "eyebrow": "反应实验室",
+    "title": "{collection} 反应贴纸",
+    "description": "选择心情和宠物，直接复制贴纸到对话中。还可以组合并分享整套反应贴纸。",
+    "count": "{count} 个宠物",
+    "reaction": "反应",
+    "pet": "宠物",
+    "treatment": "样式",
+    "clean": "干净",
+    "outline": "贴纸描边",
+    "copy": "复制贴纸",
+    "openExplorer": "反应贴纸",
+    "copied": "贴纸已复制",
+    "download": "下载 WebP",
+    "downloadWhatsApp": "WhatsApp WebP · 512px",
+    "whatsappNote": "符合 WhatsApp 媒体限制的动态 WebP。此操作仅下载单个反应，不会安装贴纸包。",
+    "nextPet": "下一个宠物",
+    "addToDeck": "加入组合",
+    "deck": "反应组合",
+    "emptyDeck": "把反应保存在这里，然后用一个链接分享整个组合。",
+    "shareReaction": "复制反应链接",
+    "reactionShared": "反应链接已复制",
+    "shareDeck": "复制组合链接",
+    "shared": "组合链接已复制",
+    "deckFull": "组合已满",
+    "reactions": {
+      "idle": "待机",
+      "running-right": "向右跑",
+      "running-left": "向左跑",
+      "waving": "挥手",
+      "jumping": "跳跃",
+      "failed": "失败",
+      "waiting": "等待",
+      "running": "运行中",
+      "review": "审核中"
+    }
+  },
+  "theme": {
+    "toggle": "切换主题",
+    "dark": "深色",
+    "light": "浅色",
+    "ariaLabel": "主题：{label}。点击切换。",
+    "title": "主题：{label}"
+  },
+  "footer": {
+    "rightsNotice": "宠物是用户提交的同人作品。Petdex 不主张拥有任何底层知识产权。",
+    "topCreators": "创作者",
+    "takedown": "下架请求",
+    "brand": "品牌 Brand",
+    "github": "GitHub",
+    "discord": "Discord",
+    "sponsor": "赞助",
+    "sponsorAria": "在 GitHub 上赞助"
+  },
+  "home": {
+    "eyebrow": "编程智能体宠物索引",
+    "eyebrow__fixme": true,
+    "title": "Petdex",
+    "tagline": "面向<brand>编程智能体</brand>的公共动画宠物图库。浏览 {totalPets}+ 个开源伙伴，预览它们的动画状态，让它住进你的桌面。",
+    "tagline__fixme": true,
+    "downloadCta": "下载 Petdex Desktop",
+    "submitCta": "提交",
+    "submitCta__fixme": true,
+    "browseGallery": "浏览图库",
+    "browseGallery__fixme": true,
+    "joinDiscord": "加入 Discord",
+    "joinDiscord__fixme": true,
+    "joinWeChat": "加入微信群",
+    "openPet": "打开 {name}",
+    "openPet__fixme": true,
+    "petAnimated": "{name} 动画",
+    "petAnimated__fixme": true,
+    "petParadeAria": "精选宠物",
+    "surprise": {
+      "eyebrow": "精选惊喜",
+      "title": "有只宠物找到了你",
+      "title__fixme": true,
+      "dismiss": "关闭惊喜宠物",
+      "dismiss__fixme": true,
+      "view": "查看",
+      "install": "安装",
+      "shuffle": "换一只",
+      "shuffle__fixme": true,
+      "viewAria": "查看 {name}",
+      "viewAria__fixme": true,
+      "spriteAlt": "{name} 惊喜宠物",
+      "spriteAlt__fixme": true
+    },
+    "jsonLdDescription": "面向 ChatGPT（Codex）、Claude Code、Gemini、OpenCode、Qoder、Kimi Code、CodeBuddy 和 OMP 等编程智能体的公开动画宠物图库。用一条命令即可安装。",
+    "jsonLdDescription__fixme": true,
+    "jsonLdFeaturedPets": "精选编程智能体宠物",
+    "jsonLdFeaturedPets__fixme": true,
+    "featuredCollections": {
+      "eyebrow": "精选合集",
+      "title": "值得安装的精选合集",
+      "viewAll": "查看全部",
+      "petsCount": "{count} 个宠物"
+    },
+    "worksWith": "支持",
+    "__fixme": true
+  },
+  "community": {
+    "metadata": {
+      "title": "Petdex 中文社区",
+      "description": "加入 Petdex 中文社区，和创作者、收藏者、维护者一起交流宠物创作、提交反馈和每周更新。"
+    },
+    "eyebrow": "Petdex 中文社区",
+    "title": "一起创作 Codex 像素宠物",
+    "description": "这里是 Petdex 的中文社区。你可以交流宠物创作、提交问题、查看每周更新，也可以认识正在制作新宠物和合集的创作者。",
+    "joinDiscord": "加入 Discord",
+    "joinWeChat": "加入微信群",
+    "starGithub": "在 GitHub 点星",
+    "sections": {
+      "spotlight": {
+        "title": "优秀创作者会被更多人看到",
+        "body": "GRAYCRAFT、Scientific Minds、Crafter Originals 等合集背后都有真实创作者。中文社区会收集反馈，也会帮助决定下一批要展示的作品。"
+      },
+      "channels": {
+        "title": "围绕创作和发布交流",
+        "body": "可以分享进行中的精灵图Sprite、反馈 CLI 问题、提出新想法，也可以参与周末的 Ship or Sink 创作活动。"
+      },
+      "roles": {
+        "title": "积极参与，赢得荣誉头衔",
+        "body": "第一只宠物通过审核后可以成为 Creator。捕获三只宠物后成为 Collector。作品进入精选合集后成为 Featured Creator。"
+      },
+      "voice": {
+        "title": "适合中文用户的入口",
+        "body": "Discord 仍然保留给全球社区。中文用户可以优先通过微信群交流创作、提交和审核问题。"
+      }
+    },
+    "rules": {
+      "eyebrow": "规则",
+      "title": "友善包容，言之有物，付诸行动",
+      "items": {
+        "respect": "禁止种族歧视、性别歧视和仇恨言论。违规会直接封禁。",
+        "spam": "禁止垃圾信息、私信骚扰和 NFT 推销。",
+        "critique": "评价作品，不攻击创作者。反馈要诚实、友善、具体。",
+        "languages": "欢迎使用中文、英文或西班牙语交流。",
+        "ip": "宠物 IP 属于原创作者。引用和二创请保留署名。",
+        "modlog": "Petdex Team 的审核记录会公开保留，敏感信息不会公开。"
+      }
+    }
+  },
+  "gallery": {
+    "eyebrow": "图库 · {totalPets} 只宠物",
+    "title": "挑一位伙伴",
+    "searchPlaceholder": "试试「深夜程序员」或「凶猛的龙」",
+    "searchAria": "搜索宠物",
+    "clearSearchAria": "清除搜索",
+    "clearAll": "全部清除",
+    "matches": "{count, plural, =1 {1 个匹配} other {# 个匹配}}",
+    "sortAria": "排序宠物",
+    "filtersTitle": "筛选",
+    "caughtTitle": "已捕获",
+    "featuredTitle": "精选"
+  },
+  "suggestCollection": {
+    "cta": "推荐到合集",
+    "closeAria": "关闭",
+    "notePlaceholder": "可选：告诉管理员为什么这只宠物适合该合集"
+  },
+  "feedback": {
+    "trigger": "反馈",
+    "title": "发送反馈",
+    "backToTop": "回到顶部",
+    "close": "关闭",
+    "send": "发送",
+    "sending": "发送中…",
+    "emailPlaceholder": "邮箱（可选，仅当你想收到回复时填写）",
+    "githubPrompt": "发现 bug，或者想深入看看源码？",
+    "openIssue": "去 GitHub 提交 issue →",
+    "kinds": {
+      "suggestion": "建议",
+      "bug": "Bug",
+      "praise": "表扬",
+      "other": "其他"
+    },
+    "placeholders": {
+      "suggestion": "什么会让 Petdex 更好？",
+      "bug": "哪里坏了？如果可以，请附上步骤。",
+      "praise": "告诉我们你喜欢什么。",
+      "other": "你在想什么？"
+    },
+    "success": {
+      "title": "谢谢，已收到。",
+      "body": "每条留言都会进入队列。我们都会看。"
+    },
+    "errors": {
+      "moreDetail": "请再多说一点（至少 4 个字符）。",
+      "submitFailed": "提交失败（{status}）。",
+      "network": "网络错误。请重试。"
+    }
+  },
+  "submit": {
+    "metadata": {
+      "title": "提交宠物 | Petdex",
+      "description": "为 Petdex 上传并校验宠物包。",
+      "description__fixme": true
+    },
+    "eyebrow": "提交",
+    "title": "把你的宠物加入 Petdex",
+    "body": "分享一个动画宠物包。Petdex 会在本地校验文件、预览精灵图并准备提交。",
+    "body__fixme": true,
+    "createCta": "还没有宠物？现在孵化一只",
+    "createCta__fixme": true,
+    "legalPrefix": "提交即表示你确认自己拥有该作品的权利，或这是你创作的同人内容。不允许美化战争、仇恨或军国主义符号的内容，此类内容将被移除。权利人可以通过我们的",
+    "legalPrefix__fixme": true,
+    "legalLink": "下架通知",
+    "legalSuffix": "。",
+    "form": {
+      "drop": {
+        "title": "上传宠物包",
+        "instructions": "拖入包含 <petJson>pet.json</petJson> 和 <spritesheet>精灵图集文件 spritesheet.webp</spritesheet>（或 .png）的文件夹或 ZIP。支持 {classicWidth}×{classicHeight}（8×9）或 {v2Width}×{v2Height}（v2 8×11）帧网格。",
+        "short": "拖入包含 pet.json 和精灵图集 Spritesheet 的文件夹或 ZIP。",
+        "ariaLabel": "宠物包拖放区域",
+        "pickFolder": "选择文件夹",
+        "pickZip": "选择 .zip",
+        "pickSpritesheet": "选择精灵图集"
+      },
+      "auth": {
+        "signIn": "登录后提交"
+      },
+      "check": {
+        "title": "提交检查",
+        "reading": "正在读取包...",
+        "ready": "可以提交了。",
+        "empty": "在你确认前，包会一直保留在本地。Petdex 会在上传前检查 manifest 和精灵图Sprite 尺寸。"
+      },
+      "edit": {
+        "displayNameLabel": "宠物名称",
+        "displayNamePlaceholder": "输入宠物名称",
+        "descriptionLabel": "描述",
+        "descriptionPlaceholder": "输入简短描述",
+        "licenseLabel": "许可协议",
+        "licensePlaceholder": "选择一个许可协议",
+        "licenseHint": "版权仍归你所有。这只是告诉别人他们可以如何使用你的作品。",
+        "licenseOption": {
+          "cc0": "CC0 — 公共领域，无需署名",
+          "cc-by": "CC BY — 任意用途，需署名",
+          "cc-by-sa": "CC BY-SA — 任意用途，需署名，相同方式共享",
+          "cc-by-nc": "CC BY-NC — 仅限非商业用途，需署名",
+          "all-rights-reserved": "保留所有权利 — 请先联系我"
+        }
+      },
+      "path": {
+        "prefix": "宠物资源位于",
+        "platforms": "（macOS / Linux）"
+      },
+      "copy": {
+        "ariaCopied": "路径已复制",
+        "ariaCopy": "复制路径到剪贴板",
+        "copied": "已复制",
+        "copy": "复制"
+      },
+      "submitButton": {
+        "validating": "正在验证...",
+        "uploading": "正在上传...",
+        "finalizing": "正在完成...",
+        "submitted": "已提交",
+        "idle": "提交宠物"
+      },
+      "preview": {
+        "ariaLabel": "已上传宠物动画预览"
+      },
+      "success": {
+        "approved": "{name} 已通过自动审核，现在已上线。",
+        "rejected": "{name} 未通过自动审核。你可以调整包内容后重新提交。",
+        "hold": "{name} 需要人工审核。管理员处理后我们会通知你。",
+        "review": "{name} 正在审核中。通过后我们会通知你。",
+        "viewPet": "查看宠物",
+        "details": {
+          "duplicate": "原因：它似乎与现有宠物重复。{summary}",
+          "duplicateFallback": "提交的资源与现有宠物包匹配。",
+          "policy": "原因：自动审核发现可能的政策问题，需要管理员审核后才能上线。",
+          "assets": "原因：自动审核发现包文件或精灵图集 Spritesheet 存在问题。",
+          "timeout": "原因：自动审核耗时过长，所以我们改为人工审核，避免做出有风险的决定。",
+          "reviewFailed": "原因：自动审核失败，所以我们改为人工审核，避免做出有风险的决定。",
+          "rejectedGeneric": "原因：自动审核发现这个提交存在高置信度问题。",
+          "holdGeneric": "原因：自动审核没有足够信心自动批准。"
+        }
+      },
+      "fallback": {
+        "beforeLink": "卡住了？",
+        "link": "带上你的资源打开一个 GitHub issue",
+        "afterLink": "Hunter 会手动帮你上传。"
+      },
+      "defaults": {
+        "missingFiles": "缺少文件",
+        "untitledPet": "未命名宠物",
+        "description": "一只面向编程智能体的动画数字宠物。",
+        "description__fixme": true
+      },
+      "errors": {
+        "uploadFailed": "上传失败：{reason}",
+        "submissionFailed": "提交失败",
+        "submissionFailedWithCode": "提交失败：{code}",
+        "rateLimited": "已达到限制：每 24 小时最多提交 10 次。请明天再试。",
+        "missingField": "这个包缺少提交所需的数据。",
+        "invalidSpritesheet": "精灵图集 Spritesheet 太小，或尺寸无效。",
+        "invalidAssetUrl": "上传的资源没有通过托管检查。",
+        "invalidSlug": "宠物 id 无法转换成有效的 URL slug。",
+        "unauthorized": "请先登录再提交。",
+        "invalidJson": "无法读取提交的 JSON。",
+        "invalidSpriteVersion": "spriteVersionNumber 必须省略，或为 1 / 2。"
+      },
+      "issues": {
+        "folderMissingPetJson": "文件夹缺少 pet.json。",
+        "folderMissingSpritesheet": "文件夹缺少精灵图集文件 spritesheet.webp（或 .png）。找到的文件：{present}",
+        "dropPetFolderOrZip": "请拖入宠物文件夹或 .zip 文件。",
+        "allPetsBundle": "这看起来像全部宠物包（petdex-approved.zip）。请提交单个宠物文件夹或它自己的 zip。",
+        "zipMissingPetJson": "zip 根目录缺少 pet.json。",
+        "zipMissingSpritesheet": "zip 根目录缺少精灵图集文件 spritesheet.webp（或 .png）。找到的文件：{present}",
+        "invalidJson": "pet.json 不是有效的 JSON。",
+        "invalidSpriteVersion": "pet.json 中的 spriteVersionNumber 不受支持：{value}。请使用 1、2，或省略该字段。",
+        "unreadableSpritesheet": "无法读取精灵图集 Spritesheet 图片。",
+        "tooSmall": "精灵图集 Spritesheet 看起来太小（{width}×{height}）。请使用 {classicWidth}×{classicHeight}（8×9）或 {v2Width}×{v2Height}（v2 8×11）。",
+        "badGrid": "精灵图集 Spritesheet 网格为 {width}×{height}，不符合 8×9（1536×1872）或 v2 8×11（1536×2288）帧网格，帧会错位显示。",
+        "spriteVersionMismatch": "精灵图集尺寸使用 v{detected}，但 pet.json 声明为 v{declared}。请先更新 spriteVersionNumber 再提交。",
+        "spritesheetMissingPetInfo": "此精灵图集旁未找到 pet.json，已生成占位名称/描述。请在下方填写宠物名称和描述后再提交。"
+      }
+    }
+  },
+  "requests": {
+    "metadata": {
+      "title": "宠物请求",
+      "description": "为社区想在 Petdex 里看到的宠物投票。得票最高的请求会被优先处理。",
+      "description__fixme": true
+    },
+    "eyebrow": "社区愿望单",
+    "eyebrow__fixme": true,
+    "title": "大家正在请求的宠物",
+    "title__fixme": true,
+    "body": "当有人搜索一只还不存在的宠物时，他们可以发起请求。也给你想要的宠物投票吧，票数最高的会排到策展列表前面。",
+    "body__fixme": true,
+    "backToGallery": "← 返回图库",
+    "view": {
+      "form": {
+        "title": "请求一只宠物",
+        "title__fixme": true,
+        "titlePet": "请求一只宠物",
+        "titleCollection": "请求一个系列",
+        "body": "描述你想看到的宠物：角色、主题、氛围。如果别人已经提过同样的请求，你的提交会自动变成给那条请求投票。",
+        "body__fixme": true,
+        "bodyPet": "描述你想看到的宠物：角色、主题、氛围。如果别人已经提过同样的请求，你的提交会自动变成给那条请求投票。",
+        "bodyCollection": "描述你想看到的系列：IP、品牌、角色阵容、主题，以及哪些宠物应该放在一起。",
+        "type": {
+          "pet": "宠物",
+          "petBody": "一个伙伴、角色、物品或动物。",
+          "collection": "系列",
+          "collectionBody": "像 Pixar、Star Wars 或 GRAYCRAFT 这样的收藏系列。"
+        },
+        "petHint": "选择“宠物”来请求一个具体伙伴：角色、动物、物品或桌面小助手。",
+        "collectionHint": "选择“系列”来请求 Pixar、Star Wars、宝可梦初始伙伴或 GRAYCRAFT 这样的套装：品牌/IP 名称、属于同一套的宠物，以及官方网站。",
+        "collectionHint__fixme": true,
+        "placeholder": "例如：吉卜力风格的龙猫、困困的程序员美西螈、Spider-Pig",
+        "placeholder__fixme": true,
+        "placeholderPet": "例如：吉卜力风格的龙猫、困困的程序员美西螈、Spider-Pig",
+        "placeholderCollection": "例如：Pixar 桌面伙伴、Star Wars 机器人、宝可梦初始伙伴",
+        "imageLabel": "添加参考图",
+        "imageLabel__fixme": true,
+        "imageBody": "可选。图片会先隐藏，直到管理员审核。",
+        "imageBody__fixme": true,
+        "submit": "请求",
+        "submit__fixme": true,
+        "submitPet": "请求宠物",
+        "submitCollection": "请求系列",
+        "sending": "发送中…"
+      },
+      "success": {
+        "created": "已请求“{query}”。现在其他人也可以给它投票。",
+        "created__fixme": true,
+        "upvoted": "已为现有请求“{query}”投票，现在共有 {count} 票。",
+        "upvoted__fixme": true
+      },
+      "sort": {
+        "top": "最高票",
+        "top__fixme": true,
+        "new": "最新",
+        "fulfilled": "已实现",
+        "fulfilled__fixme": true,
+        "searchPlaceholder": "搜索请求…",
+        "searchPlaceholder__fixme": true
+      },
+      "badges": {
+        "pet": "宠物",
+        "collection": "系列",
+        "fulfilled": "已实现",
+        "fulfilled__fixme": true,
+        "imagePending": "图片审核中",
+        "imagePending__fixme": true
+      },
+      "empty": {
+        "title": "还没有任何请求，你来做第一个吧。",
+        "title__fixme": true,
+        "beforeLink": "或者先搜索",
+        "beforeLink__fixme": true,
+        "link": "图库",
+        "afterLink": "，再直接从无结果页面发起请求。",
+        "afterLink__fixme": true,
+        "noMatches": "没有请求匹配“{search}”。",
+        "noMatches__fixme": true,
+        "nothingInView": "这个视图里还没有内容。",
+        "nothingInView__fixme": true
+      },
+      "upvoteAria": "给“{query}”投票",
+      "upvoteAria__fixme": true,
+      "moreVoters": "+{count} 人",
+      "moreVoters__fixme": true,
+      "errors": {
+        "moreDetail": "请再多说一点（{min}-{max} 个字符）。",
+        "moreDetail__fixme": true,
+        "signInRequest": "登录后才能请求宠物。",
+        "signInRequest__fixme": true,
+        "submitFailed": "提交失败（{status}）",
+        "imageType": "请使用 PNG、JPG 或 WebP 图片。",
+        "imageType__fixme": true,
+        "imageTooLarge": "参考图必须小于等于 4 MB。",
+        "imageTooLarge__fixme": true,
+        "imageUpload": "图片上传失败，请重试。",
+        "imageUpload__fixme": true,
+        "networkRetry": "网络错误，请重试。",
+        "networkRetry__fixme": true,
+        "signInUpvote": "登录后才能投票。",
+        "signInUpvote__fixme": true,
+        "voteFailed": "投票失败（{status}）",
+        "voteFailed__fixme": true,
+        "network": "网络错误"
+      }
+    }
+  },
+  "create": {
+    "metadata": {
+      "title": "创建一只宠物 | Petdex",
+      "title__fixme": true,
+      "description": "5 分钟孵化属于你的动画宠物，然后分享到 Petdex。",
+      "description__fixme": true
+    },
+    "eyebrow": "自己做一只",
+    "eyebrow__fixme": true,
+    "title": "孵化一只宠物",
+    "title__fixme": true,
+    "body": "ChatGPT 桌面应用内置了名为 <strong>Hatch Pet</strong> 的技能，可以根据一段简短描述生成完整的动画宠物（9 个状态，1536×1872）。五分钟就能从想法变成活在应用里的精灵图。",
+    "body__fixme": true,
+    "steps": {
+      "install": {
+        "title": "安装 Hatch Pet 技能",
+        "title__fixme": true,
+        "body": "打开 ChatGPT 桌面应用 → 顶部导航栏的 <skills>Skills</skills> → 找到 <strong>Hatch Pet</strong> → 安装。",
+        "body__fixme": true
+      },
+      "hatch": {
+        "title": "孵化你的宠物",
+        "title__fixme": true,
+        "beforeCommand": "在聊天框中输入",
+        "beforeCommand__fixme": true,
+        "afterCommand": "。描述你想要的宠物（一种想法、一种氛围、桌上的某个东西）。技能会自动生成精灵图集 Spritesheet 和动画。",
+        "afterCommand__fixme": true,
+        "tip": "提示：越具体越好。“有绿色眼睛的小袜子精灵”比“一只动物”更有效。",
+        "tip__fixme": true
+      },
+      "activate": {
+        "title": "启用它",
+        "title__fixme": true,
+        "beforeSettings": "重启应用，然后前往",
+        "beforeSettings__fixme": true,
+        "settingsPath": "Settings → Appearance → Pets",
+        "middle": "并点击",
+        "select": "Select",
+        "afterSelect": "，在",
+        "customPets": "Custom pets",
+        "tipBefore": "之后可以用",
+        "tipAfter": "来唤醒它或把它收起来。",
+        "tipAfter__fixme": true
+      },
+      "share": {
+        "title": "分享到 Petdex",
+        "title__fixme": true,
+        "beforePath": "宠物文件位于",
+        "beforeLink": "。把这个文件夹（或它的 zip）拖到",
+        "afterLink": "，Petdex 就会托管它，方便所有人用一条 curl 安装。",
+        "afterLink__fixme": true
+      }
+    },
+    "guide": {
+      "title": "什么样的宠物更出彩",
+      "title__fixme": true,
+      "items": {
+        "specific": {
+          "label": "具体胜过泛泛而谈。",
+          "label__fixme": true,
+          "body": "“一只珍珠奶茶水獭”比“一个水獭”更好。",
+          "body__fixme": true
+        },
+        "twist": {
+          "label": "给职业、角色或物件一个转折。",
+          "label__fixme": true,
+          "body": "回形针助手、袜子精灵、微波炉伙伴：反常识的点子更容易留下来。",
+          "body__fixme": true
+        },
+        "vibe": {
+          "label": "只保留一种氛围。",
+          "label__fixme": true,
+          "body": "Cozy、focused、mischievous、heroic。不要试图同时兼顾全部。",
+          "body__fixme": true
+        },
+        "ip": {
+          "label": "避免太明确的 IP。",
+          "label__fixme": true,
+          "body": "同人作品欢迎，但要预期下架请求。原创概念更耐久。",
+          "body__fixme": true
+        }
+      }
+    },
+    "cards": {
+      "submit": {
+        "title": "已经有宠物了？",
+        "title__fixme": true,
+        "body": "把文件夹或 zip 丢过来，我们会帮你发布。",
+        "body__fixme": true,
+        "cta": "提交你的宠物",
+        "cta__fixme": true
+      },
+      "request": {
+        "title": "Codex tokens 快用完了？",
+        "title__fixme": true,
+        "body": "把愿望留在请求队列里，社区（还有我们）会接手。",
+        "body__fixme": true,
+        "cta": "请求一只宠物",
+        "cta__fixme": true
+      }
+    },
+    "creator": {
+      "title": "网页宠物创作器",
+      "title__fixme": true,
+      "soon": "即将推出",
+      "soon__fixme": true,
+      "body": "一个原生浏览器工作室，让你不用离开 Petdex 就能草绘、制作动画并预览宠物，而且不需要 Codex tokens。登录后可在上线时收到通知。",
+      "body__fixme": true
+    }
+  },
+  "builtWith": {
+    "metadata": {
+      "titleTemplate": "用 Petdex 构建：{total} 个社区项目",
+      "description": "{total} 个基于 Petdex 构建的开源和源码可见项目：桌面伙伴、专注工具、可穿戴设备、SDK 和 pet 创作者。"
+    },
+    "eyebrow": "用 Petdex 构建",
+    "title": "真实项目，真实集成。",
+    "subtitle": "一份收录 {total} 个使用 Petdex 构建的开源和源码可见产品的编辑指南。了解它们发布了什么、如何集成，以及下一步走向哪里。",
+    "stats": {
+      "stars": "总计 {total} stars",
+      "projects": "{total} 个项目",
+      "categories": "{total} 个分类",
+      "projectsLabel": "项目",
+      "categoriesLabel": "分类",
+      "starsLabel": "总 Stars",
+      "updatedLabel": "更新于"
+    },
+    "cta": {
+      "submit": "提交你的项目",
+      "starPetdex": "为 Petdex 加星",
+      "browseRegistry": "浏览项目目录"
+    },
+    "featured": {
+      "eyebrow": "精选故事",
+      "evidence": "集成证据"
+    },
+    "chapters": {
+      "eyebrow": "生态系统指南",
+      "title": "按章节探索",
+      "description": "按类别浏览 Petdex 生态系统。每个章节重点介绍开发者发布的内容以及他们如何让 Petdex 生动起来。",
+      "viewAll": "查看全部（{count}）"
+    },
+    "registry": {
+      "eyebrow": "所有已验证项目",
+      "title": "完整项目指南",
+      "description": "每个条目都链接到公开证据，说明项目如何使用 Petdex 图库、API 或 pet 格式。",
+      "entries": "个条目",
+      "evidence": "证据"
+    },
+    "categoryCount": "{count}",
+    "categories": {
+      "desktopCompanion": {
+        "label": "桌面伙伴",
+        "description": "把 Petdex pet 放到桌面上的应用。"
+      },
+      "wellness": {
+        "label": "专注与休息",
+        "description": "用 Petdex pet 作为屏幕角色的番茄钟、休息和专注工具。"
+      },
+      "wearable": {
+        "label": "可穿戴",
+        "description": "在 Apple Watch、Garmin 等可穿戴设备上运行的 Petdex pet。"
+      },
+      "sdk": {
+        "label": "SDK 与运行时",
+        "description": "为其他平台封装 Petdex API 或 pet 格式的库和运行时。"
+      },
+      "bundled": {
+        "label": "嵌入更大的应用",
+        "description": "作为更大产品功能的一部分发布的 Petdex pet。"
+      },
+      "petCreator": {
+        "label": "Pet 创作者",
+        "description": "以 Petdex 包格式分发原创 pet 的独立创作者。"
+      }
+    },
+    "submit": {
+      "eyebrow": "如何上榜",
+      "title": "用 Petdex 做点东西，然后提交",
+      "step1": "构建一个使用 Petdex 图库、API 或 pet 格式并明确署名的项目。",
+      "step2": "用 \"Add my project to /built-with\" 模板开一个 GitHub issue。",
+      "step3": "提供证据引文（README 链接或代码路径，证明集成）。",
+      "step4": "我们审核、截取 1280x720 截图并合并。",
+      "openIssue": "打开提交 issue",
+      "summary": "使用图库、API 或 pet 格式进行构建，明确注明来源并提交证据。每个条目都会在发布前经过审核。"
+    },
+    "card": {
+      "screenshotAlt": "{name} 截图",
+      "site": "网站"
+    }
+  },
+  "brand": {
+    "metadata": {
+      "title": "Petdex 品牌工具包",
+      "title__fixme": true,
+      "description": "下载 Petdex 的 logo、图标、颜色 token 和使用说明，可用于媒体、项目和社区帖子。",
+      "description__fixme": true,
+      "ogTitle": "Petdex 品牌工具包",
+      "ogTitle__fixme": true
+    },
+    "nav": {
+      "overview": "概览",
+      "logoSystem": "标志系统",
+      "brandAssets": "品牌素材"
+    },
+    "actions": {
+      "copy": "复制",
+      "copied": "已复制"
+    },
+    "eyebrow": "品牌工具包",
+    "eyebrow__fixme": true,
+    "hero": {
+      "title": "清晰、一致地使用 Petdex。",
+      "title__fixme": true,
+      "body": "下载官方品牌素材，用于发布帖、应用集成、社区项目以及提到 Petdex 的文档。",
+      "body__fixme": true,
+      "primaryCtaSvg": "下载 SVG",
+      "primaryCtaSvg__fixme": true,
+      "primaryCtaPng": "PNG",
+      "primaryCtaPng__fixme": true,
+      "secondaryCta": "在 GitHub 查看",
+      "secondaryCta__fixme": true,
+      "iconAlt": "Petdex 桌面应用图标",
+      "iconAlt__fixme": true,
+      "tactileCta": "下载立体 SVG"
+    },
+    "hub": {
+      "logoSystem": {
+        "title": "标志系统",
+        "body": "结构网格、安全留白比例、单色与深色组合、最小尺寸以及与 Crafter Station 的联合署名规范。",
+        "cta": "查看标志系统"
+      },
+      "brandAssets": {
+        "title": "品牌素材",
+        "body": "官方 SVG 和 PNG 标志、单色变体、产品图标以及可直接复制的嵌入代码片段。",
+        "cta": "浏览品牌素材"
+      }
+    },
+    "attribution": {
+      "eyebrow": "出品方",
+      "body": "Petdex 是由 Railly Hugo 在 Crafter Station 打造的开源产品。"
+    },
+    "logoSystem": {
+      "metadata": {
+        "title": "Petdex 标志系统",
+        "description": "Petdex 标志的 64x64 像素网格、安全留白、组合方式、最小尺寸与使用规范。",
+        "ogTitle": "Petdex 标志系统"
+      },
+      "eyebrow": "标志系统",
+      "title": "基于 64x64 像素网格构建。",
+      "body": "Petdex 标志将圆角容器与 6 像素生物网格结合，从 16px favicon 到原生应用图标都能保持锐利。",
+      "anatomy": {
+        "eyebrow": "结构与留白",
+        "title": "精确几何比例",
+        "body": "在容器四周至少保留 0.25x 安全留白，不要改动圆角半径或像素比例。",
+        "diagramAlt": "Petdex 标志网格与留白示意图",
+        "metrics": {
+          "viewBox": "画布尺寸",
+          "pixelUnit": "像素单位",
+          "cornerRadius": "圆角半径",
+          "clearspace": "安全留白"
+        }
+      },
+      "lockups": {
+        "eyebrow": "组合方式",
+        "title": "官方认可组合",
+        "primaryLight": "浅色背景主组合",
+        "primaryDark": "深色背景主组合",
+        "mono": "单色版本",
+        "cobrand": "联合品牌",
+        "bilingual": "双语组合"
+      },
+      "scale": {
+        "eyebrow": "最小尺寸",
+        "title": "跨界面清晰度"
+      }
+    },
+    "brandAssets": {
+      "metadata": {
+        "title": "Petdex 品牌素材",
+        "description": "下载 Petdex 官方 SVG 与 PNG 标志、单色版本、应用图标以及可复制代码片段。",
+        "ogTitle": "Petdex 品牌素材"
+      },
+      "eyebrow": "品牌素材",
+      "title": "即拿即用的文件与代码片段。",
+      "body": "涵盖全部官方 SVG 和 PNG 标志、字标与产品图标，以及适用于 README 和合作站点的代码片段。",
+      "groups": {
+        "logos": "标志与字标",
+        "icons": "产品与社区图标"
+      },
+      "snippets": {
+        "svgTitle": "内联 SVG 标志",
+        "badgeTitle": "README Markdown 徽章",
+        "imgTitle": "立体标志 img 标签",
+        "tabsLabel": "嵌入代码"
+      },
+      "surface": {
+        "label": "预览底色",
+        "pearl": "珍珠",
+        "navy": "深蓝",
+        "checker": "棋盘格"
+      }
+    },
+    "assets": {
+      "eyebrow": "下载",
+      "eyebrow__fixme": true,
+      "title": "可直接使用的 logo 文件",
+      "title__fixme": true,
+      "body": "网页和印刷场景请使用 SVG 素材。需要桌面产品标志或方形社交预览时，请使用 PNG 应用图标。",
+      "body__fixme": true,
+      "formats": {
+        "svg": "SVG",
+        "png": "PNG"
+      },
+      "modes": {
+        "light": "浅色模式",
+        "light__fixme": true,
+        "dark": "深色模式",
+        "dark__fixme": true,
+        "checker": "透明背景"
+      },
+      "items": {
+        "tactileMark": {
+          "title": "立体标志",
+          "description": "带有凹刻像素脸的钴蓝圆角方块。用于应用图标、头像和发布图片的主图标。",
+          "alt": "Petdex 立体标志"
+        },
+        "mark": {
+          "title": "Petdex 标志",
+          "title__fixme": true,
+          "description": "适合紧凑布局、头像、favicon 和徽章的主要符号。",
+          "description__fixme": true,
+          "alt": "Petdex 标志",
+          "alt__fixme": true
+        },
+        "markMonoLight": {
+          "title": "单色标志（深墨色）",
+          "description": "适用于浅色印刷、单色文档和简洁页脚的单色标志。",
+          "alt": "Petdex 深墨色单色标志"
+        },
+        "markMonoDark": {
+          "title": "单色标志（纯白色）",
+          "description": "适用于深色叠加层、视频水印和深色单色界面的高对比白色标志。",
+          "alt": "Petdex 纯白色单色标志"
+        },
+        "wordmark": {
+          "title": "Petdex 浅色字标",
+          "title__fixme": true,
+          "description": "在浅色或暖中性背景上使用，适合需要名称独立可读的场景。",
+          "description__fixme": true,
+          "alt": "Petdex 字标",
+          "alt__fixme": true
+        },
+        "wordmarkDark": {
+          "title": "Petdex 深色字标",
+          "title__fixme": true,
+          "description": "在深色背景、截图和发布图中使用，避免黑色字标对比度不足。",
+          "description__fixme": true,
+          "alt": "用于深色背景的 Petdex 字标",
+          "alt__fixme": true
+        },
+        "desktopIcon": {
+          "title": "桌面图标",
+          "title__fixme": true,
+          "description": "用于 Petdex Desktop 说明、媒体卡片和发布图形的圆角应用图标。",
+          "description__fixme": true,
+          "alt": "Petdex 桌面图标",
+          "alt__fixme": true
+        },
+        "appIcon": {
+          "title": "应用图标（方形）",
+          "description": "适用于启动器、目录站和社交头像的方形产品图标。",
+          "alt": "Petdex 方形应用图标"
+        },
+        "discordIcon": {
+          "title": "Discord 社区图标",
+          "description": "用于 Discord 介绍和合作伙伴列表的官方社区徽标。",
+          "alt": "Petdex Discord 图标"
+        }
+      }
+    },
+    "usage": {
+      "eyebrow": "使用方式",
+      "eyebrow__fixme": true,
+      "title": "让这只宠物保持可识别",
+      "title__fixme": true,
+      "do": {
+        "title": "推荐",
+        "title__fixme": true,
+        "item1": "在标志周围保留足够留白。",
+        "item1__fixme": true,
+        "item2": "使用原始文件，不要重新绘制形状。",
+        "item2__fixme": true,
+        "item3": "展示社区宠物时，请为 Petdex 提供清晰署名。",
+        "item3__fixme": true
+      },
+      "dont": {
+        "title": "避免",
+        "title__fixme": true,
+        "item1": "不要随意拉伸、旋转、倾斜或重新上色 logo。",
+        "item1__fixme": true,
+        "item2": "不要把标志放在低对比度或视觉噪声很强的背景上。",
+        "item2__fixme": true,
+        "item3": "不要用 Petdex 品牌暗示对无关产品的官方认可。",
+        "item3__fixme": true
+      }
+    },
+    "system": {
+      "eyebrow": "口袋玩具系统",
+      "title": "珍珠外壳，钴蓝按键",
+      "body": "Petdex 是给开发者的口袋玩具：温润的珍珠塑料外壳、光亮的钴蓝按键，点缀电光黄、樱花粉和薄荷绿的收藏感，再配上精准的工具字体。",
+      "colors": {
+        "cobalt": "钴蓝",
+        "deepNavy": "深海军蓝",
+        "pearlShell": "珍珠外壳",
+        "voltYellow": "电光黄",
+        "sakuraPink": "樱花粉",
+        "mint": "薄荷绿"
+      },
+      "type": {
+        "title": "字体样张",
+        "display": "标题",
+        "body": "正文",
+        "pixel": "硬件标签",
+        "cjk": "中文"
+      }
+    },
+    "tags": {
+      "collect": "收集",
+      "level": "LV 01",
+      "new": "新宠物"
+    }
+  },
+  "about": {
+    "metadata": {
+      "title": "关于 Petdex：为你的编程智能体准备的动画宠物",
+      "title__fixme": true,
+      "description": "Petdex 是面向 ChatGPT（Codex）、Claude Code、Gemini、OpenCode、Qoder、Kimi Code、CodeBuddy 和 OMP 等编程智能体的开源动画宠物图库。浏览目录、用一条命令安装，或提交你自己的作品。",
+      "description__fixme": true,
+      "ogTitle": "关于 Petdex",
+      "ogDescription": "面向编程智能体的开源动画宠物图库。",
+      "ogDescription__fixme": true
+    },
+    "eyebrow": "关于",
+    "hero": {
+      "title": "Petdex 是编程智能体的宠物库",
+      "title__fixme": true,
+      "body": "面向你的<strong>编程智能体</strong>的开源数字宠物库，收录了 {totalPets}+ 只宠物。复制一条命令就能安装，让宠物陪你一起工作。",
+      "body__fixme": true
+    },
+    "sections": {
+      "what": {
+        "title": "Petdex 是什么",
+        "title__fixme": true,
+        "body1": "Petdex 是一个公开的开源登记库。每一条记录都是一个宠物包：一小捆元数据和像素图，你的编程智能体知道如何在你工作时把它显示出来。可以把它理解成应用伙伴的图鉴。",
+        "body1__fixme": true,
+        "body2": {
+          "beforeCozy": "Petdex 把安装、提交和筛选流程都整理好了：CLI 负责安装和提交，带标签的图库方便你快速找到合适的宠物，也可以按风格浏览，比如",
+          "beforeCozy__fixme": true,
+          "cozyLabel": "舒适系宠物",
+          "cozyLabel__fixme": true,
+          "middle": "或",
+          "focusedLabel": "专注系宠物",
+          "focusedLabel__fixme": true,
+          "afterFocused": "。",
+          "afterFocused__fixme": true
+        }
+      },
+      "pack": {
+        "title": "宠物包如何工作",
+        "title__fixme": true,
+        "beforePetJson": "每只宠物由两个文件组成。",
+        "beforePetJson__fixme": true,
+        "betweenFiles": "定义元数据：名称、9 个动画状态和帧时长；而",
+        "betweenFiles__fixme": true,
+        "afterSpritesheet": "以横向条带保存像素图。你的智能体会在启动时加载它们，并根据会话中正在发生的事情切换状态。",
+        "afterSpritesheet__fixme": true
+      }
+    },
+    "faq": {
+      "title": "常见问题",
+      "title__fixme": true,
+      "items": {
+        "whatIs": {
+          "q": "什么是编程智能体宠物？",
+          "q__fixme": true,
+          "a": "宠物是陪伴你编程智能体的小型像素动画伙伴。每只宠物都由一个 pet.json 描述 9 个状态（idle、working、sleeping 等），外加一张横向精灵图。你的智能体会根据你在会话中的操作自动选择合适的状态。",
+          "a__fixme": true
+        },
+        "install": {
+          "q": "我该怎么安装宠物？",
+          "q__fixme": true,
+          "a": "在图库页面或任意宠物详情页复制安装命令（形如 `npx petdex install boba`），粘贴到终端即可。CLI 会从 R2 拉取宠物，放到 ~/.codex/pets/<slug>/，并让你的智能体使用它。支持 macOS、Linux 和 Windows（通过 PowerShell）。",
+          "a__fixme": true
+        },
+        "origin": {
+          "q": "这些宠物来自哪里？",
+          "q__fixme": true,
+          "a": "大多数宠物来自社区通过网站或 petdex CLI 的提交。少数是 Crafter Station 精选的推荐条目。每只宠物都会先经过管理员审核，之后才会出现在图库里。",
+          "a__fixme": true
+        },
+        "submit": {
+          "q": "我可以提交自己的宠物吗？",
+          "q__fixme": true,
+          "a": "可以。先用 petdex CLI 登录（`npx petdex login`），再运行 `npx petdex submit ./my-pet/`，CLI 会把资源上传到 R2，并把提交加入审核队列。你也可以通过网站的 /submit 页面提交。你只需要一个 pet.json 文件和一张 9 状态精灵图集 Spritesheet。",
+          "a__fixme": true
+        },
+        "openSource": {
+          "q": "Petdex 宠物是免费且开源的吗？",
+          "q__fixme": true,
+          "a": "Petdex 上的每只宠物都可以免费安装和使用。宠物会保留原作者署名。Petdex 平台本身（CLI + 网站）也在 Crafter Station 体系下开源。",
+          "a__fixme": true
+        },
+        "taxonomy": {
+          "q": "类型和风格是什么？",
+          "q__fixme": true,
+          "a": "每只宠物都会标注一个类型（creature、object、character）以及一到三种风格（cozy、playful、focused、mystical 等）。这些标签会驱动图库筛选和按类型 / 风格组织的页面，让你不用翻完整个图库也能找到合适的宠物。",
+          "a__fixme": true
+        },
+        "money": {
+          "q": "Petdex 怎么赚钱？",
+          "q__fixme": true,
+          "a": "它不赚钱。Petdex 是 Crafter Station 运营的社区项目。存储和数据库成本由平台团队承担：没有广告、没有加购，也没有超出标准分析范围的额外遥测；我们只看哪些宠物被安装。",
+          "a__fixme": true
+        }
+      }
+    },
+    "browse": {
+      "title": "按类型或风格浏览",
+      "title__fixme": true,
+      "links": {
+        "creatures": "动物",
+        "objects": "物品",
+        "characters": "角色",
+        "cozy": "舒适",
+        "playful": "俏皮",
+        "focused": "专注",
+        "mystical": "神秘",
+        "wholesome": "治愈"
+      }
+    }
+  },
+  "myPets": {
+    "metadata": {
+      "title": "我的提交",
+      "description": "跟踪你发往 Petdex 的每只宠物状态，自定义个人资料，并编辑已上线条目。",
+      "description__fixme": true
+    },
+    "edit": {
+      "confirmWithdraw": "要撤回这次编辑吗？当前已批准的内容会继续保持上线。",
+      "confirmWithdraw__fixme": true,
+      "pendingReview": "等待审核",
+      "submittedPrefix": "你的编辑已提交于",
+      "submittedSuffix": "。在 Hunter 审核前，下方页面仍显示当前已批准版本。",
+      "submittedSuffix__fixme": true,
+      "viewEdit": "查看编辑",
+      "withdraw": "撤回",
+      "rejected": "编辑被拒绝",
+      "tryAgain": "再试一次",
+      "open": "编辑宠物",
+      "open__fixme": true,
+      "modalTitle": "编辑宠物",
+      "modalBody": "文字修改如符合所有标准可自动批准。精灵图Sprite 与元数据变更须人工审核。",
+      "modalBody__fixme": true,
+      "fields": {
+        "displayName": "显示名称",
+        "description": "描述",
+        "tags": "标签"
+      },
+      "tagsPlaceholder": "cat, desk-companion, cuddly",
+      "tagsHelp": "可用逗号或空格分隔。小写，最多 8 个，允许连字符。",
+      "tagsHelp__fixme": true,
+      "actions": {
+        "cancel": "取消",
+        "submit": "提交编辑以供审核"
+      },
+      "spritesheetLabel": "精灵图集 Spritesheet",
+      "spritesheetHelp": "替换当前精灵图集 Spritesheet。需要人工审核。",
+      "pendingSpritesheet": "待审核的精灵图集 Spritesheet",
+      "metaLabel": "元数据 pet.json",
+      "metaHelp": "替换当前元数据。需要人工审核。",
+      "fileTooBig": "文件超过 8 MB",
+      "invalidImage": "无效的图片文件",
+      "invalidJson": "无效的 JSON 文件",
+      "autoApproved": "编辑已应用",
+      "queuedForReview": "编辑已提交，等待审核",
+      "uploading": "上传中..."
+    },
+    "eyebrow": "仪表盘",
+    "submissionCount": "{count, plural, =0 {暂无提交} =1 {1 份提交} other {# 份提交}}",
+    "tabs": {
+      "all": "全部",
+      "pending": "审核中",
+      "approved": "已通过",
+      "rejected": "已拒绝"
+    },
+    "submitAnother": "再次提交",
+    "emptyState": "该状态下暂无提交。"
+  },
+  "myFeedback": {
+    "metadata": {
+      "title": "我的反馈",
+      "description": "你与 Petdex 团队围绕已提交反馈展开的对话。",
+      "description__fixme": true
+    },
+    "eyebrow": "线程",
+    "eyebrow__fixme": true,
+    "title": "我的反馈",
+    "subtitle": "你和 Petdex 团队围绕已发送反馈的对话。",
+    "subtitle__fixme": true,
+    "empty": "你还没有发送任何反馈。使用 Feedback 按钮分享你的想法。",
+    "empty__fixme": true,
+    "emptyFiltered": "此视图中没有线程。",
+    "emptyFiltered__fixme": true,
+    "badges": {
+      "newReply": "新回复",
+      "replied": "已回复",
+      "waiting": "等待中"
+    },
+    "filters": {
+      "unread": "未读",
+      "replied": "已回复",
+      "waiting": "等待中",
+      "all": "全部"
+    },
+    "replyAuthor": "Hunter",
+    "replyCount": "{count, plural, other {# 条回复}}",
+    "noReplies": "还没有回复",
+    "noReplies__fixme": true
+  },
+  "myFeedbackThread": {
+    "metadata": {
+      "title": "反馈线程"
+    },
+    "back": "← 所有线程",
+    "back__fixme": true
+  },
+  "notFound": {
+    "metadata": {
+      "title": "未找到宠物",
+      "description": "这只宠物从索引里跑掉了。试试下面这些吧。",
+      "description__fixme": true
+    },
+    "eyebrow": "错误 404",
+    "title": "这只宠物走丢了",
+    "body": "你要访问的页面不在索引里。可能是拼写错误、投稿已撤回，或这只宠物还没有通过审核。试试下面这些替代选项。",
+    "lostPetAnimated": "{name} 正在轮播各个状态",
+    "caughtWandering": "游荡时抓到：{name}",
+    "browsePets": "浏览 {count}+ 只宠物",
+    "browseGallery": "浏览图库",
+    "about": "关于 Petdex",
+    "submit": "提交宠物",
+    "featuredEyebrow": "试试精选宠物",
+    "featuredTitle": "这些宠物肯定还在",
+    "featuredPetAnimated": "{name} 动画",
+    "terminalEyebrow": "或者直接在终端安装一只"
+  },
+  "leaderboard": {
+    "metadata": {
+      "title": "Petdex 排行榜",
+      "description": "Petdex 上的顶级创作者：获批宠物最多、最受喜爱、安装量最高。",
+      "description__fixme": true
+    },
+    "eyebrow": "热门创作者",
+    "title": "Petdex 排行榜",
+    "subtitle": "发布宠物最多、最受喜爱、安装量最高的创作者。实时更新。",
+    "categoryAria": "排行榜分类",
+    "secondaryStats": {
+      "pets": "宠物",
+      "likes": "点赞",
+      "installs": "安装"
+    },
+    "tabs": {
+      "pets": {
+        "label": "宠物最多",
+        "unit": "已批准",
+        "blurb": "按目录中已批准宠物数量排序的创作者。",
+        "empty": "还没有已批准的投稿。"
+      },
+      "likes": {
+        "label": "最受喜爱",
+        "unit": "点赞",
+        "blurb": "创作者所有宠物累计获得的点赞总数。",
+        "empty": "还没有人的宠物收到点赞。"
+      },
+      "installs": {
+        "label": "安装最多",
+        "unit": "安装",
+        "blurb": "创作者所有宠物累计获得的 CLI 安装总数。",
+        "empty": "还没有记录到安装。"
+      },
+      "rising": {
+        "label": "上升中",
+        "unit": "本周",
+        "blurb": "过去 7 天内获批的宠物。火起来了？继续发。",
+        "empty": "本周还没有新宠物获批。"
+      },
+      "collectors": {
+        "label": "收藏者",
+        "unit": "已捕获",
+        "blurb": "按已捕获的获批宠物数量排序的收藏者。",
+        "empty": "还没有收藏者。"
+      }
+    }
+  },
+  "claim": {
+    "cta": "登录以认领",
+    "body": "这是你的宠物吗，<strong>{author}</strong>？使用 GitHub 登录以认领 {petName}，编辑详细信息，并跟踪安装数据。"
+  },
+  "submittedBy": {
+    "eyebrow": "提交者",
+    "viewProfile": "查看 {name} 的主页"
+  },
+  "installCommand": {
+    "installStep": "1. 安装",
+    "activateStep": "2. 在应用中激活",
+    "activateStep__fixme": true,
+    "dropsInto": "将宠物包放入",
+    "methodAria": "安装方式",
+    "platformAria": "安装平台",
+    "tabs": {
+      "cli": "CLI"
+    },
+    "macHelp": {
+      "title": "在 Mac 上使用 Terminal.app",
+      "openTerminal": "按 Command + Space 打开 Spotlight，输入 Terminal，然后按 Return。",
+      "pasteCommand": "粘贴上方命令并按 Return。如果 macOS 请求权限，请允许。",
+      "returnToCodex": "完成后，打开 Settings、Appearance、Pets，然后选择这只宠物。",
+      "returnToCodex__fixme": true
+    },
+    "steps": {
+      "openCodex": "打开 ChatGPT 桌面应用，",
+      "openCodex__fixme": true,
+      "insideCodex": "在应用内唤醒或收起它。",
+      "insideCodex__fixme": true,
+      "andClick": "并点击",
+      "use": "使用",
+      "findPet": "在 <strong>{displayName}</strong> 下查找"
+    }
+  },
+  "commandLine": {
+    "copyAria": "复制命令",
+    "openInCodexAria": "在 Codex 中打开",
+    "copiedAria": "命令已复制",
+    "failedAria": "复制命令失败"
+  },
+  "profileShare": {
+    "share": "分享",
+    "eyebrow": "分享此资料",
+    "close": "关闭",
+    "copyLink": "复制链接",
+    "copied": "已复制",
+    "shareToX": "分享到 X",
+    "shareToLinkedIn": "分享到 LinkedIn",
+    "more": "更多…",
+    "shareText": "来看看 {name} 在 Petdex 上的宠物收藏",
+    "shareText__fixme": true
+  },
+  "petActions": {
+    "moreActions": "{name} 的更多操作",
+    "moreActions__fixme": true,
+    "share": "分享",
+    "reportTakedown": "举报下架",
+    "reportTakedownAria": "举报 {name} 并申请下架",
+    "takedownDialog": {
+      "eyebrow": "法律 · 下架",
+      "title": "举报宠物",
+      "body": "Petdex 托管用户提交的同人像素宠物。我们不主张拥有社区成员选择演绎的任何角色底层知识产权。如果你是权利人或授权代表，并希望移除某只宠物，最快方式是提交 GitHub issue。",
+      "howItWorks": "处理方式",
+      "step1": "点击下方按钮打开下架请求。",
+      "step2": "告诉我们是哪只宠物，以及你与相关 IP 的关系。",
+      "step3": "我们会人工审核。通常 48 小时内响应。为保持透明，提交内容会公开保留在 GitHub。",
+      "step4": "审核通过后，宠物会从图库和安装接口中移除。",
+      "nonIp": "非 IP 问题，例如精灵图Sprite 损坏或描述错误，请改用普通 issue。",
+      "prefillLabel": "本次请求会自动带上：",
+      "confirmation": "向 Petdex 提交内容即表示你确认自己拥有相关作品权利，或正在创作同人内容。Petdex 会处理善意下架请求。",
+      "cancel": "取消",
+      "openRequest": "打开下架请求"
+    },
+    "closeMenu": "关闭菜单",
+    "openInCodex": "在 Codex 中打开",
+    "openInCodexHint": "由 Codex Desktop 执行安装",
+    "copiedInstall": "已复制安装命令",
+    "copiedInstall__fixme": true,
+    "copyInstall": "复制安装命令",
+    "copiedLink": "已复制链接",
+    "copyPageLink": "复制页面链接",
+    "shareToX": "分享到 X",
+    "shareToLinkedIn": "分享到 LinkedIn",
+    "more": "更多…",
+    "downloadZip": "下载 ZIP",
+    "removeFromPetdex": "从 Petdex 删除",
+    "removing": "删除中…",
+    "withdrawSubmission": "撤回提交",
+    "withdrawing": "撤回中…",
+    "submitNewVersion": "提交新版本",
+    "editDetails": "编辑名称和描述"
+  },
+  "petStateViewer": {
+    "eyebrow": "状态查看器",
+    "frames": "{count} 帧",
+    "rowFrames": "第 {row} 行 - {count} 帧",
+    "animationLabel": "{petName} {state} 动画",
+    "states": {
+      "idle": {
+        "label": "待机",
+        "purpose": "中性的呼吸与眨眼循环"
+      },
+      "running-right": {
+        "label": "向右跑",
+        "purpose": "向右的方向性移动"
+      },
+      "running-left": {
+        "label": "向左跑",
+        "purpose": "向左的方向性移动"
+      },
+      "waving": {
+        "label": "挥手",
+        "purpose": "问候或吸引注意的动作"
+      },
+      "jumping": {
+        "label": "跳跃",
+        "purpose": "预备、起跳、顶点、下落、落地"
+      },
+      "failed": {
+        "label": "失败",
+        "purpose": "易读的错误或难过反应"
+      },
+      "waiting": {
+        "label": "等待",
+        "purpose": "耐心待机的变体"
+      },
+      "running": {
+        "label": "奔跑",
+        "purpose": "通用的原地奔跑循环"
+      },
+      "review": {
+        "label": "审视",
+        "purpose": "专注观察或思考的循环"
+      }
+    }
+  },
+  "pet": {
+    "navigation": {
+      "ariaLabel": "Dex 导航",
+      "ariaLabel__fixme": true,
+      "shuffleTitle": "切换到随机宠物（Space）",
+      "shuffleTitle__fixme": true
+    },
+    "keyboardHint": {
+      "tip": "提示：",
+      "tip__fixme": true,
+      "browse": "浏览",
+      "browse__fixme": true,
+      "shuffle": "随机切换",
+      "shuffle__fixme": true
+    },
+    "stats": {
+      "title": "Dex 数据",
+      "title__fixme": true,
+      "ariaLabel": "宠物数据雷达图",
+      "ariaLabel__fixme": true,
+      "vibrance": "活力",
+      "vibrance__fixme": true,
+      "popularity": "人气",
+      "popularity__fixme": true,
+      "loved": "喜爱度",
+      "loved__fixme": true,
+      "freshness": "新鲜度",
+      "freshness__fixme": true
+    },
+    "variants": {
+      "title": "该角色的变体",
+      "description": "其他已审核且精灵图Sprite 形状非常接近的宠物。"
+    }
+  },
+  "collectionDetail": {
+    "backToCollections": "← 返回全部合集",
+    "searchPlaceholder": "在此合集中搜索宠物",
+    "searchAria": "在此合集中搜索宠物",
+    "clearSearchAria": "清除搜索",
+    "noResults": "此合集中没有匹配 \"{query}\" 的宠物。",
+    "empty": "此合集还没有已通过审核的宠物。",
+    "loadingMore": "正在加载更多宠物…",
+    "endOfCollection": "已到合集末尾 · 共 {count} 个宠物"
+  },
+  "download": {
+    "eyebrow": "终端优先安装",
+    "eyebrow__fixme": true,
+    "title": "运行一个命令，Petdex 完成剩下的事。",
+    "subtitle": "从终端安装桌面应用、连接你的 Agent，并唤醒宠物。",
+    "subtitle__fixme": true,
+    "hero": {
+      "downloadCta": "下载 macOS 版本",
+      "downloadCta__fixme": true,
+      "primaryTitle": "安装并连接 Petdex",
+      "primaryTitle__fixme": true,
+      "cliSubtext": "复制推荐的终端安装命令",
+      "cliSubtext__fixme": true,
+      "manualLabel": "下载 .dmg",
+      "manualLabel__fixme": true,
+      "manualSubtext": "适用于终端受限、手动安装 macOS 应用，或需要本地保存安装包的场景。",
+      "manualSubtext__fixme": true,
+      "comingSoon__fixme": true,
+      "desktopOnly": "仅桌面版，请用 Mac 访问",
+      "desktopOnly__fixme": true
+    },
+    "activation": {
+      "items": {
+        "hooks": "Agent hooks",
+        "hooks__fixme": true,
+        "desktop": "桌面应用",
+        "desktop__fixme": true,
+        "pet": "唤醒宠物",
+        "pet__fixme": true
+      }
+    },
+    "preview": {
+      "title": "Petdex Desktop",
+      "title__fixme": true,
+      "status": "一只漂浮宠物会陪在 Codex、Claude、Gemini、OpenCode、Qoder、Kimi Code、CodeBuddy 和 OMP 旁边。",
+      "status__fixme": true,
+      "terminalLabel": "终端",
+      "terminalLabel__fixme": true,
+      "agentLabel": "Agent hooks 已安装",
+      "agentLabel__fixme": true,
+      "defaultPet": "宠物已唤醒",
+      "defaultPet__fixme": true,
+      "demoPet": "{slug} 已唤醒",
+      "demoPet__fixme": true,
+      "pendingPet": "{slug} 已排队",
+      "pendingPet__fixme": true
+    },
+    "features": {
+      "eyebrow": "功能介绍",
+      "eyebrow__fixme": true,
+      "title": "真正融入你工作流的宠物",
+      "title__fixme": true,
+      "crossAgent": {
+        "title": "跨 Agent 响应",
+        "title__fixme": true,
+        "description": "在 Claude Code、Codex CLI、Gemini CLI、OpenCode、Qoder、Kimi Code、CodeBuddy 和 OMP 中安装钩子。宠物会响应每次工具调用。",
+        "description__fixme": true
+      },
+      "alwaysWithYou": {
+        "title": "始终陪伴",
+        "title__fixme": true,
+        "description": "无边框、置顶、可拖动，像 Codex Desktop 一样带有惯性效果。",
+        "description__fixme": true
+      },
+      "pickYourFighter": {
+        "title": "挑选你的伙伴",
+        "title__fixme": true,
+        "description": "右键切换 9 种动画状态。来自合集的 200+ 只宠物。",
+        "description__fixme": true
+      }
+    },
+    "setup": {
+      "eyebrow": "开始使用",
+      "eyebrow__fixme": true,
+      "title": "30 秒完成设置",
+      "title__fixme": true,
+      "step1": {
+        "title": "一键接入",
+        "title__fixme": true,
+        "hint": "自动检测你的 AI Agent（Claude Code、Codex、Gemini、OpenCode、Qoder、Kimi Code、CodeBuddy、OMP），写入 hooks，并唤醒宠物",
+        "hint__fixme": true
+      },
+      "installPet": {
+        "title": "安装 {slug}",
+        "title__fixme": true,
+        "hint": "将这只宠物添加到你的本地集合",
+        "hint__fixme": true
+      },
+      "installPets": {
+        "title": "安装 {count} 只宠物",
+        "hint": "将这些宠物添加到你的本地收藏",
+        "title__fixme": true,
+        "hint__fixme": true
+      },
+      "stayUpdated": {
+        "title": "保持更新",
+        "title__fixme": true,
+        "hint": "拉取最新的桌面版本，并在运行时重启宠物。可随时执行。",
+        "hint__fixme": true
+      }
+    },
+    "platforms": {
+      "eyebrow": "平台支持",
+      "eyebrow__fixme": true,
+      "title": "运行环境",
+      "title__fixme": true,
+      "available": "可用",
+      "available__fixme": true,
+      "comingSoon": "即将推出",
+      "comingSoon__fixme": true,
+      "macos": {
+        "name": "macOS",
+        "detail": "Apple Silicon 和 Intel",
+        "detail__fixme": true
+      },
+      "linux": {
+        "name": "Linux",
+        "detail": "即将推出",
+        "detail__fixme": true
+      },
+      "windows": {
+        "name": "Windows",
+        "detail": "即将推出",
+        "detail__fixme": true
+      },
+      "footer": "希望更快上线 Linux 或 Windows 版本？请给仓库点星或提交 issue。",
+      "footer__fixme": true
+    },
+    "docsLink": "查看文档",
+    "docsLink__fixme": true,
+    "pendingPet": {
+      "eyebrow": "马上就好。",
+      "eyebrow__fixme": true,
+      "messageBefore": "待安装宠物：",
+      "messageBefore__fixme": true,
+      "messageAfter": "会在设置后安装。",
+      "messageAfter__fixme": true,
+      "hint": "目前仅支持 macOS",
+      "hint__fixme": true
+    }
+  },
+  "openInPetdex": {
+    "eyebrow": "macOS 桌面应用",
+    "eyebrow__fixme": true,
+    "label": "在 Petdex Desktop 中打开",
+    "label__fixme": true,
+    "subtitle": "让这只宠物漂浮在你的 Agent 旁",
+    "subtitle__fixme": true,
+    "opening": "正在打开 Petdex...",
+    "opening__fixme": true,
+    "ariaLabel": "在 Petdex Desktop 中打开 {slug}",
+    "ariaLabel__fixme": true
+  },
+  "openInCodex": {
+    "label": "在 Codex 中打开",
+    "label__fixme": true,
+    "subtitle": "在 ChatGPT 桌面应用中安装这只宠物",
+    "subtitle__fixme": true,
+    "ariaLabel": "在 ChatGPT 桌面应用中打开 {displayName}",
+    "ariaLabel__fixme": true
+  },
+  "installCompact": {
+    "seeGuide": "查看完整安装指南",
+    "seeGuide__fixme": true,
+    "themeCodexLabel": "套用配色",
+    "themeCodexHint": "Codex 主题"
+  },
+  "desktopAnnouncement": {
+    "eyebrow": "新功能 · 桌面应用",
+    "title": "Petdex 现在可以悬浮在你的 Agent 旁",
+    "description": "把一只宠物放在屏幕上，它会响应 Claude、Codex、Gemini、OpenCode、Qoder、Kimi Code、CodeBuddy 或 OMP 的每次工具调用。无边框，始终置顶，可惯性拖动。",
+    "platforms": "今日支持 macOS，Linux 和 Windows 即将推出。",
+    "downloadCta": "下载",
+    "seeHowCta": "了解工作原理"
+  },
+  "securityUpdate": {
+    "ariaLabel": "Petdex 安全更新",
+    "dismissAria": "忽略安全更新",
+    "closeAria": "关闭",
+    "eyebrow": "安全更新",
+    "title": "更新 Petdex 以继续安装宠物",
+    "description": "我们加入了受保护的资源下载，用来阻止 hotlink、直接抓取和非官方 origin。",
+    "impact": "Petdex 网站、最新版 CLI 和最新版桌面应用已经支持。旧的 CLI 快照在刷新前可能无法安装宠物。",
+    "commandLabel": "在终端运行一次：",
+    "commandHint": "这会拉取最新桌面版本，并刷新 Petdex Desktop 使用的 CLI 快照。",
+    "originTitle": "想从其他 origin 使用 Petdex 资源？",
+    "originBody": "请提交 issue，写上 origin URL 和使用场景。我们会逐个审核 allowlist 请求。",
+    "doneCta": "我会更新",
+    "originCta": "申请 origin 访问"
+  },
+  "githubStar": {
+    "eyebrow": "开源 · Petdex",
+    "title": "帮助 Petdex 成长。在 GitHub 上加星",
+    "description": "Petdex 完全开源。每一颗星都能帮助更多宠物创作者发现这个项目，并让我们有动力继续自由发布新功能（音效、排行榜、即将推出的网页宠物工作室）。",
+    "note": "只需十秒。如果你已有 GitHub 账号，无需额外注册。",
+    "starCta": "在 GitHub 上加星",
+    "laterCta": "稍后"
+  },
+  "profileAnnouncement": {
+    "dismissAria": "忽略",
+    "closeAria": "关闭"
+  },
+  "buildUpdate": {
+    "title": "发现新版本",
+    "body": "刷新后即可使用最新内容。",
+    "later": "稍后",
+    "refresh": "刷新"
+  },
+  "collectionsPage": {
+    "metadata": {
+      "title": "精选合集",
+      "description": "按系列、类别或主题浏览 Petdex 合集，使用快速的公开目录。"
+    },
+    "hero": {
+      "eyebrow": "精选合集 Featured collections",
+      "title": "找到你的一套，一行命令安装",
+      "description": "Petdex 目录中的 {count} 个合集。按系列、类别或主题浏览。"
+    }
+  },
+  "collectionsBrowser": {
+    "searchAria": "搜索合集",
+    "sortAria": "排序合集",
+    "filters": {
+      "all": "全部 All",
+      "franchise": "系列 Franchises",
+      "category": "类别 Categories",
+      "categorySub": "主题 Themed",
+      "other": "精选 Curated"
+    },
+    "sort": {
+      "size": "最大 Largest",
+      "title": "A → Z"
+    },
+    "sortPrefix": "排序 Sort:",
+    "searchPlaceholder": "试试 'pokemon' 或 'cozy cat' 或 'developer'",
+    "showingCount": "显示 {visible} / {total}",
+    "empty": "没有合集匹配这些筛选。",
+    "loadingMore": "加载更多 ...",
+    "endOfResults": "已到末尾 · {count} 个合集",
+    "card": {
+      "petCount": "{count} 个宠物",
+      "siteLink": "网站 Site",
+      "byOwner": "by {name}"
+    },
+    "kindLabel": {
+      "franchise": "系列 Franchise",
+      "category": "类别 Category",
+      "categorySub": "主题 Themed",
+      "other": "精选 Curated"
+    }
+  },
+  "profile": {
+    "creatorBadge": "Petdex 创作者",
+    "creatorOfPetdex": "Petdex 创作者",
+    "yourAlbum": "你的图鉴：{caught}/{total}（{pct}%）",
+    "editProfile": "编辑资料",
+    "petsTab": "宠物",
+    "likedTab": "收藏",
+    "collectionsTab": "合集",
+    "submitPet": "提交宠物",
+    "approvedSection": "已通过（{count}）",
+    "editOrder": "编辑顺序",
+    "joined": "加入于 {date}",
+    "installs": "{count} 安装数",
+    "petsCount": "{count} 个宠物"
+  },
+  "galleryReorder": {
+    "dragInstruction": "拖动宠物以重新排序。点击「完成」后保存更改。"
+  },
+  "pinnedReorder": {
+    "reorderLabel": "无法保存顺序",
+    "saveError": "无法保存顺序：{error}"
+  },
+  "ownerCollections": {
+    "title": "我的合集",
+    "description": "个人合集仅在你的主页可见。",
+    "editAria": "编辑合集",
+    "deleteAria": "删除合集",
+    "cancelAria": "取消",
+    "namePlaceholder": "南方公园小队",
+    "petsSelected": "宠物（已选 {selected}/{total}）",
+    "petLimit": "每个合集最多包含 {max} 个宠物。请先移除成员，降到 {max} 个以下才能再添加。",
+    "petLimitHint": "你已批准的宠物超过单个合集的上限，最多可选择 {max} 个。",
+    "emptyPetSlugs": "这样会移除该合集中的全部宠物。请添加一个，或改为删除该合集。"
+  },
+  "collectionEditor": {
+    "selectPetsFirst": "请先选择宠物",
+    "petLimit": "每个合集最多包含 {max} 个宠物。请先移除成员，降到 {max} 个以下才能再添加。",
+    "petLimitHint": "你已批准的宠物超过单个合集的上限，最多可选择 {max} 个。",
+    "emptyPetSlugs": "这样会移除该合集中的全部宠物。请添加一个，或改为删除该合集。"
+  },
+  "onboarding": {
+    "skip": "跳过引导"
+  },
+  "sticker": {
+    "ctaWeChat": "保存为微信表情",
+    "ctaGeneric": "保存为表情",
+    "ctaShort": "保存表情",
+    "hintWeChat": "动态 WebP · 微信 / WhatsApp / Discord 通用",
+    "hintGeneric": "动态 WebP · 微信 / WhatsApp / Discord 通用",
+    "recommendedTag": "推荐",
+    "downloadAnimated": "下载动画 (WebP)",
+    "downloadAnimatedDesc": "240×240 透明动画 · 微信、Discord 完美支持",
+    "downloadGif": "下载 GIF",
+    "downloadGifDesc": "240×240 动图 · WhatsApp Desktop / Slack 推荐",
+    "downloadPack": "WhatsApp 表情包 (9 张)",
+    "downloadPackDesc": "完整动画包 · 含 9 个状态 · zip 下载",
+    "downloadPng": "下载静态 PNG",
+    "downloadPngDesc": "240×240 第一帧",
+    "copyImage": "复制图片到剪贴板",
+    "copyImageDesc": "直接粘贴到任意聊天",
+    "preview": "预览",
+    "previewDesc": "在新标签页打开",
+    "howToWeChat": "微信：长按图片 → 添加到表情",
+    "howToWhatsApp": "WhatsApp：用 Sticker Maker 应用导入 zip 包",
+    "desktopNote": "WhatsApp 桌面版只显示首帧 · 手机端正常播放动画",
+    "errorGeneric": "出错了，请重试"
+  },
+  "collectionActionMenu": {
+    "moreActions": "{title} 的更多操作",
+    "closeMenu": "关闭菜单",
+    "openInPetdex": "在 Petdex Desktop 中打开",
+    "openInPetdexDesc": "安装整个合集",
+    "openInCodex": "在 Codex 中打开",
+    "openInCodexDesc": "由 Codex Desktop 执行安装",
+    "copyInstallAll": "复制全部安装命令",
+    "copiedInstall": "已复制安装命令",
+    "copyCollectionLink": "复制合集链接",
+    "copiedLink": "已复制链接",
+    "shareToX": "分享到 X",
+    "viewCollection": "查看合集",
+    "installHint": "{count} 个宠物",
+    "installHintTruncated": "{shown} / {total} 个宠物 · 手动粘贴剩余",
+    "shareXText": "Petdex 上的 {title} 合集 - 一行命令安装"
+  },
+  "takedownPage": {
+    "metadata": {
+      "title": "下架请求 | Petdex",
+      "description": "如果某只宠物侵犯了你的权利，可以这样申请下架。"
+    },
+    "eyebrow": "法务合规 · 下架请求",
+    "title": "举报宠物",
+    "intro": "Petdex 托管的是用户提交的同人像素宠物。我们不主张拥有这些角色背后的知识产权。如果你是权利人或授权代表，希望移除某只宠物，最快的方式是提交 GitHub issue。",
+    "howItWorks": "处理流程",
+    "steps": {
+      "open": "点击下方链接创建下架请求。",
+      "identify": "说明是哪只宠物（URL 里的 slug），以及你和相关 IP 的关系。",
+      "review": "我们会人工审核，通常会在 48 小时内响应。为保持透明，请求内容会保留在 GitHub 上。",
+      "remove": "审核通过后，宠物会从图库和安装接口中移除。"
+    },
+    "nonIpBefore": "如果不是 IP 权利问题，比如精灵图Sprite 损坏、描述有误，请提交普通 issue，或通过",
+    "emailLink": "邮件",
+    "nonIpAfter": "联系我们。",
+    "openRequest": "打开下架请求",
+    "confirmation": "向 Petdex 提交作品即表示你确认自己拥有相应权利，或是在创作同人内容。Petdex 会认真处理善意的下架请求。"
+  },
+  "unsubscribePage": {
+    "metadata": {
+      "title": "取消订阅 | Petdex",
+      "description": "管理你的 Petdex 邮件偏好。"
+    },
+    "eyebrow": "邮件 · 偏好设置",
+    "title": "取消订阅",
+    "invalidTitle": "这个链接似乎无效。",
+    "invalidBody": "我们找不到对应的取消订阅 token。它可能已经过期，也可能格式不对。如果你之后还收到不想要的邮件，直接回复最近一封，我们会手动帮你移除。",
+    "form": {
+      "account": "账号",
+      "unsubscribedTitle": "你已经退订 Petdex 更新。",
+      "unsubscribedBody": "宠物通过审核、编辑结果、反馈回复这类必要通知仍会发送。",
+      "subscribedTitle": "不再接收 Petdex 更新？",
+      "subscribedBody": "我们偶尔会发一些精选内容：新合集、宠物上新、社区动态。宠物审核和反馈回复等必要邮件不受影响。",
+      "working": "处理中…",
+      "resubscribe": "重新订阅",
+      "unsubscribe": "取消订阅",
+      "error": "无法更新你的偏好，请重试。"
+    }
+  },
+  "telemetryPage": {
+    "metadata": {
+      "title": "数据收集说明 | Petdex",
+      "description": "了解 petdex CLI 会收集哪些匿名数据，以及如何关闭。"
+    },
+    "eyebrow": "法务合规 · 数据收集",
+    "title": "CLI 数据收集",
+    "intro": "petdex CLI 会收集匿名使用统计，帮助我们了解安装量、平台分布，以及大家接入了哪些 Agent。下面列出具体字段，也说明如何关闭。",
+    "collectTitle": "会收集哪些数据",
+    "table": {
+      "field": "字段",
+      "type": "类型",
+      "description": "说明"
+    },
+    "fields": {
+      "installId": "首次运行时生成的随机 ID，保存在 <code>~/.petdex/telemetry.json</code>。它不会关联你的账号、邮箱或其他身份信息。",
+      "event": "触发了哪个生命周期事件：<code>cli_install_desktop_success</code>、<code>cli_hooks_install_success</code>、<code>cli_desktop_start_success</code> 或 <code>desktop_first_state_received</code>。最后一个事件会在桌面内置 hook server 每次会话首次收到 hook 时发送。",
+      "cliVersion": "petdex CLI 的版本，例如 <code>0.1.4</code>。",
+      "binaryVersion": "已安装的桌面端版本，例如 <code>0.1.4</code>。只会在 <code>cli_install_desktop_success</code> 时发送。",
+      "os": "操作系统：<code>darwin</code>、<code>linux</code> 或 <code>win32</code>。",
+      "arch": "CPU 架构：<code>arm64</code> 或 <code>x64</code>。",
+      "agents": "桌面应用接入了哪些 Agent，例如 <code>[\"claude-code\", \"codex\"]</code>。只会在 <code>cli_hooks_install_success</code> 事件中发送。",
+      "state": "第一个 hook 触发的宠物动画状态，例如 <code>running</code>、<code>idle</code> 或 <code>waving</code>。只会在 <code>desktop_first_state_received</code> 时发送。",
+      "agentSource": "触发第一个 hook 的 Agent 可以附带一个来源标签，例如 <code>claude-code</code>。最多 64 个字符，并且只有 hook 命令主动带上它时才发送。",
+      "country": "由 Vercel edge 根据 IP 推断出的两位国家代码。原始 IP 不会被存储。"
+    },
+    "notCollectTitle": "不会收集什么",
+    "notCollect": {
+      "email": "邮箱地址、用户名或任何账号标识。",
+      "files": "你的文件名、文件内容，或项目目录里的任何数据。",
+      "ip": "原始 IP 地址。只会存储在边缘节点推断出的国家代码。",
+      "crashes": "本地环境中的崩溃报告、堆栈或错误信息。",
+      "pets": "你安装或提交的宠物内容数据。"
+    },
+    "optOutTitle": "怎么关闭",
+    "optOutIntro": "数据收集默认开启，但可以随时关掉。设置会保存在 <code>~/.petdex/telemetry.json</code>，CLI 更新后也会保留。",
+    "codeComments": {
+      "disable": "# 关闭数据收集",
+      "enable": "# 重新开启",
+      "status": "# 查看当前状态"
+    },
+    "optOutEnv": "也可以设置环境变量 <code>PETDEX_TELEMETRY=0</code>。临时执行一次，或写进 shell 配置里长期关闭都可以。",
+    "retentionTitle": "数据保留",
+    "retentionBody": "这些数据会存储在 Neon 托管的 Postgres 数据库中。超过 12 个月的数据可能会被删除。我们不会出售这些数据，也不会和第三方共享。"
+  },
+  "facetPages": {
+    "notFound": {
+      "kind": "未找到类型",
+      "vibe": "未找到风格"
+    },
+    "kindEyebrow": "类型：{kind}",
+    "vibeEyebrow": "风格：{vibe}",
+    "relatedKinds": "其他类型",
+    "relatedVibes": "相关风格",
+    "count": "这个合集里有 {count} 只宠物",
+    "kinds": {
+      "creature": {
+        "label": "动物",
+        "title": "面向编程智能体的动物类动画宠物",
+        "title__fixme": true,
+        "intro": "动物、小怪兽和各种想象出来的小伙伴都在这里。这是 Petdex 里最大的类别，也是很多创作者的起点：水獭、水豚、狐狸，还有一些说不上名字但很有生命力的小东西。",
+        "metaDescription": "面向 ChatGPT（Codex）、Claude Code 和 Gemini 等编程智能体的动物类动画宠物。水獭、水豚、狐狸等，一条命令即可安装。",
+        "metaDescription__fixme": true
+      },
+      "object": {
+        "label": "物品",
+        "title": "面向编程智能体的物件类动画宠物",
+        "title__fixme": true,
+        "intro": "它们不一定是活物，但绝对有性格。回形针、马克杯、冰淇淋球，一些日常物品被画成像素宠物之后，突然就有了陪你写代码的气质。",
+        "metaDescription": "面向编程智能体的物件类宠物。由日常物件做成的像素动画伙伴，一条命令即可安装。",
+        "metaDescription__fixme": true
+      },
+      "character": {
+        "label": "角色",
+        "title": "面向编程智能体的角色类动画宠物",
+        "title__fixme": true,
+        "intro": "人形角色、吉祥物、原创人物和致敬作品都放在这里。每只宠物都被整理成 Codex 可用的 9 种动画状态。",
+        "metaDescription": "面向 ChatGPT（Codex）、Claude Code 和 Gemini 等编程智能体的角色类动画宠物。人形像素伙伴，一条命令即可安装。",
+        "metaDescription__fixme": true
+      }
+    },
+    "vibes": {
+      "cozy": {
+        "label": "舒适",
+        "title": "面向编程智能体的舒适系宠物",
+        "title__fixme": true,
+        "intro": "温柔、不抢戏，像给终端铺了一条小毯子。柔和的姿势、轻轻眨眼、安静待机，适合长时间写代码时放在旁边。",
+        "metaDescription": "面向编程智能体的舒适系像素动画宠物。柔和、让人平静的伙伴，一条命令即可安装。",
+        "metaDescription__fixme": true
+      },
+      "calm": {
+        "label": "平静",
+        "title": "面向编程智能体的平静系宠物",
+        "title__fixme": true,
+        "intro": "适合专注时段的低调伙伴。动画节奏更像呼吸，不会在你调试半天的时候跳出来抢注意力。",
+        "metaDescription": "面向编程智能体的平静系像素宠物。低动态的动画伙伴，适合深度工作。",
+        "metaDescription__fixme": true
+      },
+      "playful": {
+        "label": "俏皮",
+        "title": "面向编程智能体的顽皮系宠物",
+        "title__fixme": true,
+        "intro": "活泼、淘气、坐不住。它们会摇尾巴、转圈，偶尔像是在提示词旁边插一句嘴。",
+        "metaDescription": "面向编程智能体的顽皮系动画伙伴。活蹦乱跳的像素画，一条命令即可安装。",
+        "metaDescription__fixme": true
+      },
+      "cheerful": {
+        "label": "开朗",
+        "title": "面向编程智能体的欢快系宠物",
+        "title__fixme": true,
+        "intro": "Petdex 里的乐观派。配色明亮、表情轻快，待机时也像是在认真欢迎你打开终端。",
+        "metaDescription": "面向编程智能体的欢快系宠物。明亮、爱笑的动画伙伴，一条命令即可安装。",
+        "metaDescription__fixme": true
+      },
+      "focused": {
+        "label": "专注",
+        "title": "面向编程智能体的专注系宠物",
+        "title__fixme": true,
+        "intro": "已经进入深度工作模式的伙伴。耳机、显示器、认真凝视，感觉下一秒就要和你一起把这个功能发出去。",
+        "metaDescription": "面向编程智能体的专注系宠物。适合长时间深度工作的伙伴。",
+        "metaDescription__fixme": true
+      },
+      "mischievous": {
+        "label": "淘气",
+        "title": "面向编程智能体的调皮系宠物",
+        "title__fixme": true,
+        "intro": "带一点坏笑和小心思。偷偷摸摸的待机姿势、斜眼表情，让人怀疑刚才那个 linter 报错是不是它干的。",
+        "metaDescription": "面向编程智能体的调皮系宠物。适合终端的鬼灵精怪像素动画伙伴。",
+        "metaDescription__fixme": true
+      },
+      "heroic": {
+        "label": "英雄",
+        "title": "面向编程智能体的英雄系宠物",
+        "title__fixme": true,
+        "intro": "披风、站姿和一点拯救世界的气场。它们相信你，也相信你那个还没合并的 PR。",
+        "metaDescription": "面向编程智能体的英雄系宠物。勇敢的像素动画伙伴，一条命令即可安装。",
+        "metaDescription__fixme": true
+      },
+      "edgy": {
+        "label": "酷感",
+        "title": "面向编程智能体的酷炫系宠物",
+        "title__fixme": true,
+        "intro": "配色更深，轮廓更利落，态度也更明显。适合想让终端多一点锋芒的时候。",
+        "metaDescription": "面向编程智能体的酷炫系宠物。大胆的像素动画伙伴，适合长时间会话。",
+        "metaDescription__fixme": true
+      },
+      "mystical": {
+        "label": "神秘",
+        "title": "面向编程智能体的神秘系宠物",
+        "title__fixme": true,
+        "intro": "月亮、星光、长袍和一点神秘感。像是还没等模型回答，它就已经知道答案了。",
+        "metaDescription": "面向编程智能体的神秘系宠物。充满魔法感的像素动画伙伴，一条命令即可安装。",
+        "metaDescription__fixme": true
+      },
+      "wholesome": {
+        "label": "治愈",
+        "title": "面向编程智能体的治愈系宠物",
+        "title__fixme": true,
+        "intro": "真诚、温柔，很难不喜欢。大眼睛和小动作都刚刚好，适合给工作区加一点软乎乎的善意。",
+        "metaDescription": "面向编程智能体的治愈系宠物。甜甜的像素动画伙伴，一条命令即可安装。",
+        "metaDescription__fixme": true
+      },
+      "chaotic": {
+        "label": "混乱",
+        "title": "面向编程智能体的混乱系宠物",
+        "title__fixme": true,
+        "intro": "能量很满，也不太可预测。动画状态有点不按常理出牌，但这种不对劲刚刚好。",
+        "metaDescription": "面向编程智能体的混乱系宠物。高能量的像素动画伙伴，适合长时间会话。",
+        "metaDescription__fixme": true
+      },
+      "melancholic": {
+        "label": "忧郁",
+        "title": "面向编程智能体的忧郁系宠物",
+        "title__fixme": true,
+        "intro": "安静、柔软，带一点怅然。适合夜深了、构建还在失败、你还不想关掉终端的时候。",
+        "metaDescription": "面向编程智能体的忧郁系宠物。若有所思的像素动画伙伴，一条命令即可安装。",
+        "metaDescription__fixme": true
+      }
+    }
+  },
+  "docsPage": {
+    "metadata": {
+      "title": "文档 · Petdex",
+      "description": "如何用 Petdex CLI 安装、分发并自动化你的宠物。",
+      "description__fixme": true,
+      "ogTitle": "Petdex CLI · 文档"
+    },
+    "nav": {
+      "getStarted": "开始",
+      "quickStart": "快速开始",
+      "install": "安装",
+      "authenticate": "登录",
+      "cli": "CLI",
+      "commands": "命令",
+      "desktop": "桌面应用",
+      "distribute": "分享上架你的宠物",
+      "validation": "校验规则",
+      "failure": "常见问题",
+      "agents": "Agent",
+      "agentUsage": "适用于 Agent 的用法（Skill）",
+      "reference": "参考",
+      "config": "配置",
+      "contribute": "参与贡献"
+    },
+    "hero": {
+      "eyebrow": "Petdex CLI · v0.1",
+      "title": "文档",
+      "description": "Petdex CLI 让你在终端里安装、浏览并提交宠物。认证通过 Clerk 走 OAuth 2.0 + PKCE，令牌保存在系统钥匙串中。",
+      "description__fixme": true,
+      "npmCta": "npmjs.com/petdex",
+      "repoCta": "仓库"
+    },
+    "sections": {
+      "quickStart": {
+        "title": "快速开始",
+        "intro": "按这份清单走完，就能把宠物装好、在你的智能体里看到它，并接上桌面应用。安装不需要账号，只有提交作品时才需要登录。",
+        "intro__fixme": true,
+        "steps": {
+          "install": {
+            "title": "先安装一只已知宠物",
+            "body": "先从 Boba 开始，这样你就有一个真实的宠物文件夹可以选择。",
+            "body__fixme": true,
+            "result": "你应该能看到 <code>~/.codex/pets/boba/</code>，里面包含 <code>pet.json</code> 和 spritesheet。"
+          },
+          "desktop": {
+            "title": "初始化桌面应用和 hooks",
+            "body": "下载桌面应用。它会在设置窗口里连接你的编程智能体，无需终端。",
+            "result": "宠物漂浮在工作区上方，对每次工具调用做出反应。",
+            "link": "下载 Petdex Desktop"
+          },
+          "select": {
+            "title": "在应用中选择宠物",
+            "title__fixme": true,
+            "body": "打开 ChatGPT 桌面应用，前往 <strong>Settings → Appearance → Pets</strong>，选择 <strong>Boba</strong>，然后点击 <strong>Select</strong>。",
+            "body__fixme": true,
+            "result": "在应用内使用 <code>/pet</code> 唤醒宠物或把它收起来。",
+            "result__fixme": true
+          },
+          "verify": {
+            "title": "验证配置是否正常",
+            "body": "如果宠物没有出现，运行诊断命令；安装 hooks 后，也可以在支持的 agent 里输入 <code>/petdex status</code>。",
+            "result": "doctor 会指出缺失的 binary、hook、token 或宠物目录，并给出具体修复提示。"
+          }
+        },
+        "callout": "还没有宠物点子？用 Hatch Pet 技能<link>孵化你自己的</link>，然后回来运行 <code>petdex submit</code>。",
+        "callout__fixme": true
+      },
+      "install": {
+        "title": "安装",
+        "intro": "CLI 支持 Node 20+（也支持 Bun）。按你的使用习惯选一种方式即可，两种方式的能力和会话持久化都一样。",
+        "casualTitle": "快速安装",
+        "casualBody": "直接用 <code>npx</code>。无需提前配置，第一次运行后包会被缓存。",
+        "powerTitle": "全局安装",
+        "powerBody": "全局安装后可以立即调用，也更适合长期高频使用。",
+        "persistence": "<strong>两种方式的登录持久化完全一样。</strong>Token 会保存在系统钥匙串里（macOS Keychain、Windows Credential Manager、Linux Secret Service），服务名是 <code>petdex-cli</code>。即使 npx 清掉了包缓存，你的登录状态也还在。"
+      },
+      "authenticate": {
+        "title": "登录",
+        "intro": "登录一次之后，submit 这类需要身份的命令就能直接运行。",
+        "flow": "登录流程使用 OAuth 2.0 + PKCE：CLI 会打开浏览器，你在 <code>accounts.petdex.dev</code> 通过 Clerk 登录，浏览器再把授权码回传给一次性的 localhost listener。CLI 会用授权码换取 token，并保存到系统钥匙串。密钥不会明文落盘。",
+        "otherCommands": "其它登录相关命令："
+      },
+      "commands": {
+        "title": "命令",
+        "intro": "CLI 覆盖完整流程：发现、安装、孵化、发布，以及桌面应用和 Agent hooks。所有命令都支持 <code>--help</code>。",
+        "listBody": "列出所有已通过审核的宠物和署名信息。安装前用它来浏览很方便。",
+        "installBody": "把宠物放到 <code>~/.codex/pets/{petName}/</code>。效果等同于 <code>curl -sSf https://petdex.dev/install/{petName} | sh</code>。",
+        "submitIntro": "把你的宠物发布到图库。CLI 支持三种提交形式：",
+        "submitSingle": "<strong>单个文件夹</strong>：<code>petdex submit ~/.codex/pets/boba</code>",
+        "submitZip": "<strong>单个 zip</strong>：<code>petdex submit ~/Downloads/boba.zip</code>",
+        "submitBulk": "<strong>批量提交</strong>：<code>petdex submit ~/.codex/pets</code>，每个直接子文件夹都会作为一只宠物提交",
+        "bulkNote": "批量模式会为每只宠物显示进度，并在最后汇总失败项。宠物名会自动去重，不会因为名称已存在而提交失败。",
+        "collectionSyntax": "petdex collection list|create|edit|delete [选项]",
+        "collectionBody": "使用 CLI 管理由已审核宠物组成的个人合集。请先登录；任何合集命令都可以加上 <code>--json</code> 获取机器可读输出。",
+        "collectionList": "<strong>列出</strong>：<code>petdex collection list</code>",
+        "collectionCreate": "<strong>创建</strong>：<code>petdex collection create --title \"My pets\" --pets boba,mochi</code>。只有在已审核宠物不超过 24 只时才能使用 <code>--all-approved</code>。",
+        "collectionEdit": "<strong>编辑</strong>：<code>petdex collection edit {collectionRef} --desc \"...\"</code>。更新选项可以只提供一部分，省略的字段会保持不变。",
+        "collectionDelete": "<strong>删除</strong>：<code>petdex collection delete {collectionRef} --yes</code>。",
+        "collectionLimits": "每个账号最多可有 10 个个人合集。24 个宠物的上限约束的是增长：已超过上限的合集仍可缩小或重命名，但不能扩大；当合集仍有成员时，空的成员列表会被拒绝，因为它会移除全部成员。<code>--pets</code> 接受逗号分隔的 slug，<code>--cover</code> 必须指向已选中的宠物，<code>--cover \"\"</code> 可清除封面，<code>--external-url</code> 必须是安全的 HTTPS 链接。",
+        "authBody": "见上面的“登录”部分。",
+        "installSyntax": "petdex install {petName}",
+        "submitSyntax": "petdex submit {path}"
+      },
+      "desktop": {
+        "title": "桌面应用",
+        "intro": "Petdex Desktop 是一个漂浮在工作区上的桌面宠物，会根据 Agent 的工具调用做出反应。支持 macOS、Linux 和 Windows。视觉介绍见 <download>/download</download>。",
+        "sidecarCallout": "桌面应用内置了运行在本机 <code>7777</code> 端口的 HTTP hook server。任何能 <code>curl</code> 并读取每次会话 token（<code>~/.petdex/runtime/update-token</code>）的程序都能驱动宠物。这个 token 每次应用启动都会轮换，文件权限是 <code>0600</code>，只有当前用户能读；浏览器和远程网站不能直接访问：",
+        "windowTitle": "Living with the pet",
+        "windowBody": "The pet floats above every window and never steals focus. Clicks pass straight through the activity bubble to whatever is behind it, so a message appearing over your editor cannot swallow a keystroke. The sprite itself stays draggable: pick it up and drop it wherever it belongs on your screen.",
+        "shortcutsTitle": "Shortcuts",
+        "shortcutsBody": "Hover the pet and press <kbd>Cmd</kbd> + <kbd>,</kbd> to open Settings, or <kbd>Cmd</kbd> + <kbd>W</kbd> to send it away. Both also live in the Pet menu while the app is focused.",
+        "settingsTitle": "What is in Settings",
+        "settingsPets": "<strong>Pets.</strong> Search your installed pets, preview each one, and switch the active pet without restarting. Every custom pet you drop in the pets folder shows up here.",
+        "settingsAgents": "<strong>Agents.</strong> Shows which coding agents are on this machine and whether their hooks are wired. Install or disconnect any of them in one click; the app writes the hook files itself, no terminal involved.",
+        "settingsAppearance": "<strong>Appearance.</strong> Scale the sprite, and turn the activity bubble on or off if you would rather have the pet stay quiet.",
+        "chatgptTitle": "ChatGPT pets",
+        "chatgptBody": "ChatGPT exports pets as a 1536x2288 spritesheet, which is exactly the atlas Petdex already reads: same nine state rows, same frame counts. A pet made there works here with no conversion.",
+        "chatgptImport": "<strong>Bringing one in.</strong> Download the spritesheet from ChatGPT, then drop the PNG on <submit>/submit</submit>. Petdex measures the grid, generates the pet.json the export does not include, and shows an animated preview before you name it.",
+        "chatgptExport": "<strong>Taking one out.</strong> Every pet page has an Open in Codex button that installs it into the ChatGPT desktop app. Importing straight from a ChatGPT share link is not possible: those URLs are locked to the browser session that created them.",
+        "__fixme": true
+      },
+      "distribute": {
+        "title": "分享上架你的宠物",
+        "intro": "宠物孵化出来之后，只要一条命令就能分享。完整流程如下：",
+        "intro__fixme": true,
+        "create": "<strong>创建。</strong>在 ChatGPT 桌面应用中安装 <strong>Hatch Pet</strong> 技能并运行 <code>/pet</code>。它会把精灵图和 pet.json 生成到 <code>~/.codex/pets/{petName}/</code>。完整教程见 <create>/create</create>。",
+        "create__fixme": true,
+        "signIn": "<strong>登录。</strong>如果还没登录，先运行 <code>npx petdex login</code>。",
+        "submit": "<strong>提交。</strong><code>npx petdex submit ~/.codex/pets/{petName}</code>。也可以直接提交父目录来批量提交。",
+        "review": "<strong>等待审核。</strong>提交会进入 admin queue，状态为“pending”。通过或拒绝后你会收到 Resend 邮件；如果被拒绝，邮件里会包含原因。",
+        "install": "<strong>任何人都能安装你的宠物。</strong>审核通过后，把 <code>npx petdex install {yourPetName}</code> 分享给别人。他们的 <code>~/.codex/pets/</code> 里会立刻出现你的宠物。",
+        "install__fixme": true,
+        "callout": "Petdex 上的宠物由用户提交，可能包含同人创作内容。Petdex 不会对任何第三方底层知识产权主张权属、所有权或相关权益。如果你是权利人或授权代表，希望申请下架，请查看 <takedown>/legal/takedown</takedown>。"
+      },
+      "validation": {
+        "title": "校验规则",
+        "intro": "服务器会强制执行这些规则；CLI 也会在本地提前检查。",
+        "files": "<code>pet.json</code> 和精灵图集文件 <code>spritesheet.webp</code>（或 <code>.png</code>）必须位于文件夹或 zip 根目录。",
+        "spritesheet": "精灵图集 Spritesheet 至少 256×256。推荐尺寸是 <strong>1536×1872</strong>（8×9 帧网格）。",
+        "rateLimit": "频率限制：<strong>每个用户 24 小时最多提交 10 次</strong>。管理员不受此限制。",
+        "slugs": "宠物名会自动去重（<code>boba</code> → <code>boba-2</code> → <code>boba-3</code> → …）。成功提交后一定会得到可用名称。",
+        "identity": "身份信息（userId、email、credit）来自经过验证的 OAuth token，永远不信任请求体。"
+      },
+      "failure": {
+        "title": "常见问题",
+        "headers": {
+          "symptom": "现象",
+          "cause": "原因",
+          "fix": "处理方式"
+        },
+        "then": "然后",
+        "rows": {
+          "notSignedIn": {
+            "symptom": "未登录",
+            "cause": "没有 token，或会话已过期"
+          },
+          "presign401": {
+            "cause": "Bearer token 被 Clerk userinfo 拒绝"
+          },
+          "presign429": {
+            "cause": "触发 24 小时 10 次提交限制",
+            "fixBefore": "等待 24 小时，或创建",
+            "fixLink": "submit-fallback issue"
+          },
+          "invalidSpritesheet": {
+            "cause": "精灵图Sprite 小于 256×256",
+            "fix": "按 1536×1872 重新生成"
+          },
+          "missingField": {
+            "cause": "文件夹缺少 pet.json 或精灵图集 Spritesheet",
+            "fix": "检查文件夹内容"
+          },
+          "r2Put403": {
+            "cause": "预签名 URL 已过期（60 秒 TTL）",
+            "fix": "重试：CLI 会自动重新生成预签名 URL"
+          }
+        }
+      },
+      "agents": {
+        "title": "适用于 Agent 的用法（Skill）",
+        "intro": "Petdex 提供兼容 Claude Code / Codex / Cursor 的 <strong>skill</strong>：<code>.claude/skills/petdex/SKILL.md</code>。兼容的 Agent 会自动加载它，并学会在什么场景、用什么方式替你调用 CLI。",
+        "enablesTitle": "它能做什么",
+        "enableCozy": "在任意智能体工具里说<em>“给我的智能体装个舒适系的”</em>。它会运行 <code>petdex list</code>，推荐 Boba/Boxcat，安装你选的那只，并提醒你通过 <strong>Settings → Appearance → Pets</strong> 激活。",
+        "enableCozy__fixme": true,
+        "enableShare": "你可以说 <em>“把我的所有宠物分享出去”</em>。Agent 会在需要时运行 <code>petdex login</code>，再执行 <code>petdex submit ~/.codex/pets</code>，最后展示批量提交摘要。",
+        "enableMake": "说<em>“我要怎么做自己的？”</em>。智能体会带你走完 ChatGPT 桌面应用 → Hatch Pet 技能 → <code>/pet</code> → <code>petdex submit</code>。",
+        "enableMake__fixme": true,
+        "enableTitle": "如何启用",
+        "enableIntro": "如果你使用 Claude Code，可以把这个 skill 保存到全局，让每个项目都能使用：",
+        "enableOther": "其它 Agent 工具也可以从仓库加载同一个 SKILL.md。这个文件是普通 Markdown；除了 <code>allowed-tools</code> 之外，没有 Agent 专属语法。",
+        "buildTitle": "定制化自己的 skill",
+        "buildBody": "CLI 是可执行的操作入口，skill 是给 Agent 理解任务的认知入口。如果你想做派生 skill（例如自动给新宠物打标签，或生成每日精选），可以把 Petdex skill 当作参考。直接阅读："
+      },
+      "config": {
+        "title": "配置",
+        "intro": "CLI 内置了指向生产环境的默认配置。只有在测试非生产部署时，才需要覆盖环境变量。",
+        "petdexUrl": "<code>PETDEX_URL</code>：基础 URL，默认 <code>https://petdex.dev</code>",
+        "clerkIssuer": "<code>CLERK_ISSUER</code>：OAuth issuer，默认 <code>https://clerk.petdex.dev</code>",
+        "clerkClientId": "<code>CLERK_OAUTH_CLIENT_ID</code>：公开 client id（内置在 CLI 二进制文件里）"
+      },
+      "contribute": {
+        "title": "参与贡献",
+        "prBefore": "欢迎给这里提 PR：",
+        "issuesBefore": "Bug 报告和功能请求：",
+        "issueLink": "创建 issue",
+        "sponsorBefore": "如果 Petdex 确实帮你省了时间，也欢迎通过",
+        "sponsorAfter": "支持项目。"
+      }
+    },
+    "placeholders": {
+      "petName": "<宠物名>",
+      "yourPetName": "<你的宠物名>",
+      "path": "<路径>",
+      "desktopAction": "start | stop | status"
+    }
+  },
+  "desktopAnnounce": {
+    "title": "Petdex Desktop 0.3.0",
+    "imageAlt": "Petdex Desktop：像素宠物漂浮在设置窗口旁，支持 macOS、Windows 和 Linux",
+    "body": "你的宠物现在可以在 macOS、Windows 和 Linux 上漂浮，并对编程智能体的动作做出反应。",
+    "cta": "免费下载",
+    "__fixme": true
+  },
+  "downloadHero": {
+    "title": "Petdex Desktop",
+    "subtitle": "住在你桌面上的像素宠物，会对编程智能体的动作做出反应。",
+    "freeNote": "免费 · macOS、Windows、Linux",
+    "desktopOnly": "Petdex Desktop 需要在电脑上运行，手机不支持。",
+    "for": {
+      "macos": "下载 macOS 版",
+      "windows": "下载 Windows 版",
+      "linux": "下载 Linux 版"
+    },
+    "__fixme": true
+  }
+}

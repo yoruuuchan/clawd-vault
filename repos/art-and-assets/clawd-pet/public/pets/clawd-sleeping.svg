@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -25 45 45" width="500" height="500">
+  <defs>
+    <style>
+      .slp-body { transform-origin: 7.5px 15px; animation: slp-breathe 3s infinite ease-in-out; }
+      .slp-shadow { transform-origin: 7.5px 15.5px; animation: slp-sh 3s infinite ease-in-out; }
+      .slp-z1, .slp-z2, .slp-z3 { animation: slp-z 3s infinite ease-out; }
+      .slp-z2 { animation-delay: -1s; }
+      .slp-z3 { animation-delay: -2s; }
+      @keyframes slp-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.93); } }
+      @keyframes slp-sh { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.08); } }
+      @keyframes slp-z { 0% { opacity: 0; transform: translate(0, 2px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(3px, -6px); } }
+    </style>
+  </defs>
+  <rect class="slp-shadow" x="3" y="15" width="9" height="1" fill="#000" opacity="0.5"/>
+  <g class="slp-body">
+    <g fill="#DE886D">
+      <rect x="3" y="13" width="1" height="2"/>
+      <rect x="5" y="13" width="1" height="2"/>
+      <rect x="9" y="13" width="1" height="2"/>
+      <rect x="11" y="13" width="1" height="2"/>
+      <rect x="2" y="6" width="11" height="7"/>
+      <rect x="0" y="9" width="2" height="2"/>
+      <rect x="13" y="9" width="2" height="2"/>
+    </g>
+    <g fill="#000">
+      <rect x="4" y="9" width="2" height="1"/>
+      <rect x="9" y="9" width="2" height="1"/>
+    </g>
+  </g>
+  <g class="slp-z1" fill="#7986CB">
+    <rect x="14" y="2" width="3" height="1"/>
+    <rect x="15" y="3" width="1" height="1"/>
+    <rect x="14" y="4" width="3" height="1"/>
+  </g>
+  <g class="slp-z2" fill="#7986CB">
+    <rect x="17" y="-2" width="3" height="1"/>
+    <rect x="18" y="-1" width="1" height="1"/>
+    <rect x="17" y="0" width="3" height="1"/>
+  </g>
+  <g class="slp-z3" fill="#7986CB">
+    <rect x="20" y="-6" width="3" height="1"/>
+    <rect x="21" y="-5" width="1" height="1"/>
+    <rect x="20" y="-4" width="3" height="1"/>
+  </g>
+</svg>

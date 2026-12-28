@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -25 45 45" width="500" height="500">
+  <defs>
+    <style>
+      .wth-body { transform-origin: 7.5px 15px; animation: wth-bob 3s infinite ease-in-out; }
+      .wth-eyes { animation: wth-look 5s infinite ease-in-out; }
+      .wth-ar { transform-origin: 13px 10px; animation: wth-chin 0.8s infinite alternate ease-in-out; }
+      .wth-lb { animation: wth-tap 1.2s infinite; }
+      .wth-cloud { animation: wth-float 3s infinite ease-in-out; }
+      .wth-d1 { animation: wth-t1 1.8s infinite; }
+      .wth-d2 { animation: wth-t2 1.8s infinite; }
+      .wth-d3 { animation: wth-t3 1.8s infinite; }
+      .wth-blink { transform-origin: 7.5px 9px; animation: wth-bl 4s infinite; }
+      @keyframes wth-bl { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+      @keyframes wth-bob { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.97); } }
+      @keyframes wth-look { 0%, 15%, 85%, 100% { transform: translate(0, 0); } 25%, 75% { transform: translate(1px, -1px); } }
+      @keyframes wth-chin { from { transform: rotate(-35deg); } to { transform: rotate(-45deg); } }
+      @keyframes wth-tap { 0%, 50%, 100% { transform: translateY(0); } 25% { transform: translateY(-1px); } }
+      @keyframes wth-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+      @keyframes wth-t1 { 0%, 14%, 100% { opacity: 0; } 15%, 90% { opacity: 1; } }
+      @keyframes wth-t2 { 0%, 39%, 100% { opacity: 0; } 40%, 90% { opacity: 1; } }
+      @keyframes wth-t3 { 0%, 64%, 100% { opacity: 0; } 65%, 90% { opacity: 1; } }
+    </style>
+  </defs>
+  <rect x="3" y="15" width="9" height="1" fill="#000" opacity="0.5"/>
+  <g class="wth-body">
+    <g fill="#DE886D">
+      <rect x="3" y="13" width="1" height="2"/>
+      <rect x="9" y="13" width="1" height="2"/>
+      <g class="wth-lb">
+        <rect x="5" y="13" width="1" height="2"/>
+        <rect x="11" y="13" width="1" height="2"/>
+      </g>
+      <rect x="2" y="6" width="11" height="7"/>
+      <rect x="0" y="9" width="2" height="2"/>
+      <g class="wth-ar">
+        <rect x="13" y="9" width="2" height="2"/>
+      </g>
+    </g>
+    <g class="wth-eyes">
+      <g class="wth-blink" fill="#000">
+        <rect x="4" y="8" width="1" height="2"/>
+        <rect x="10" y="8" width="1" height="2"/>
+      </g>
+    </g>
+  </g>
+  <g class="wth-cloud">
+    <g fill="#CFD8DC">
+      <rect x="15" y="2" width="1" height="1"/>
+      <rect x="16" y="-2" width="2" height="2"/>
+      <rect x="17" y="-11" width="7" height="1"/>
+      <rect x="16" y="-10" width="9" height="1"/>
+      <rect x="16" y="-9" width="9" height="1"/>
+      <rect x="16" y="-8" width="9" height="1"/>
+      <rect x="17" y="-7" width="7" height="1"/>
+    </g>
+    <g fill="#455A64">
+      <rect class="wth-d1" x="18" y="-9" width="1" height="1"/>
+      <rect class="wth-d2" x="20" y="-9" width="1" height="1"/>
+      <rect class="wth-d3" x="22" y="-9" width="1" height="1"/>
+    </g>
+  </g>
+</svg>

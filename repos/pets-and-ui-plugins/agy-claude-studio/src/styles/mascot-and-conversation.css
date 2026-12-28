@@ -1,0 +1,543 @@
+
+/* ── 6. Pixel Crab Mascot (Clawd on Composer Top-Right Edge) ────────────── */
+[data-ag-cs-crab-anchor="composer"] {
+  position: relative !important;
+}
+
+.ag-cs-crab {
+  position: absolute;
+  right: 6px;
+  bottom: calc(100% + var(--ag-cs-crab-lift, 0px));
+  z-index: 8;
+  width: 104px;
+  height: 72px;
+  pointer-events: none;
+  user-select: none;
+  contain: layout style;
+  transition: opacity 120ms ease, bottom 160ms ease;
+}
+[data-ag-cs-crab-lifted="1"] .ag-cs-crab {
+  z-index: 14;
+}
+.ag-cs-crab:not([data-ready]) {
+  visibility: hidden;
+}
+/* Tuck crab smoothly away when slash-command / mention popup opens directly above composer.
+   Tagged in JS by syncCrabClearance() to avoid :has([role=...]) invalidations on PDF textLayer spans. */
+[data-testid="agent-input-box"][data-ag-cs-crab-tucked="1"] .ag-cs-crab {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.ag-cs-crab-sprite {
+  position: absolute;
+  left: calc(var(--ag-cs-mascot-x, 0) * 2px);
+  top: calc(var(--ag-cs-mascot-y, 0) * 2px);
+  width: calc(var(--ag-cs-mascot-w, 0) * 2px);
+  height: calc(var(--ag-cs-mascot-h, 0) * 2px);
+  overflow: hidden;
+  contain: strict;
+}
+
+.ag-cs-crab-strip {
+  position: relative;
+  display: block;
+  width: calc(var(--ag-cs-mascot-cell-w, 0) * var(--ag-cs-mascot-columns, 8) * 2px);
+  height: calc(var(--ag-cs-mascot-strip-h, 0) * 2px);
+  background-image: var(--ag-cs-mascot-sheet, none);
+  background-repeat: no-repeat;
+  background-size: calc(var(--ag-cs-mascot-cell-w, 0) * var(--ag-cs-mascot-columns, 8) * 2px) auto;
+  image-rendering: pixelated;
+  will-change: transform;
+}
+
+.ag-cs-crab-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--muted-foreground, #88929f);
+  -webkit-mask: var(--ag-cs-crab-ink, none) no-repeat 0 0 / 100% 100%;
+  mask: var(--ag-cs-crab-ink, none) no-repeat 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+.ag-cs-crab-hit {
+  position: absolute;
+  left: 48px;
+  top: 40px;
+  width: 48px;
+  height: 32px;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.ag-cs-crab[data-mascot="gemini"] .ag-cs-crab-hit {
+  top: 34px;
+  height: 38px;
+  width: 52px;
+}
+.ag-cs-crab-hit:active {
+  cursor: grabbing;
+}
+
+/* Seasonal pixel-art Santa hat worn by both Clawd & Gemini Pixel Cat (Dec 2026 - Jan 1, 2027) */
+.ag-cs-crab-hat {
+  position: absolute;
+  left: 46px;
+  top: 22px;
+  width: 38px;
+  height: 20px;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: 65% 88%;
+  will-change: transform;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.22));
+}
+.ag-cs-crab[data-mascot="gemini"] .ag-cs-crab-hat {
+  left: 42px;
+  top: 22px;
+}
+.ag-cs-crab-hat-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  transform-origin: 65% 88%;
+  pointer-events: none;
+}
+[data-testid="agent-input-box"][data-ag-cs-crab-tucked="1"] .ag-cs-crab-hat {
+  pointer-events: none !important;
+}
+.ag-cs-crab-hat-burst {
+  position: absolute;
+  left: 68px;
+  top: 24px;
+  width: 0;
+  height: 0;
+  z-index: 4;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+.ag-cs-crab[data-mascot="gemini"] .ag-cs-crab-hat-burst {
+  left: 64px;
+}
+.ag-cs-crab-hat-particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Prevent Queued-Message ("排队中的消息 / 待发消息"), Q&A / Permission Takeover Card,
+   Side-Question Panel, and active Running-Tasks Panel from overlapping Clawd mascot.
+   Tagged in JS by syncCrabClearance() to avoid document-wide sibling :has() selectors. */
+html[data-ag-cs-style="1"] [data-ag-cs-queued="1"],
+html[data-ag-cs-style="1"] [data-ag-cs-takeover="1"] {
+  margin-bottom: 46px !important;
+  position: relative !important;
+  z-index: 12 !important;
+}
+
+/* ── 6b. Claude Semantic Working Dots (Live Conversation Status Row) ──── */
+@keyframes ag-cs-working-dots-in {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html[data-ag-cs-style][data-ag-cs-working-dots="on"] [data-ag-cs-working-dots-host="1"]:not(button):not(.flex) {
+  display: inline-flex;
+  align-items: center;
+}
+
+html[data-ag-cs-style][data-ag-cs-working-dots="on"] .ag-cs-working-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  order: -1;
+  margin-right: 6px;
+  color: var(--ag-cs-accent, #d97757);
+  pointer-events: none;
+  user-select: none;
+  animation: ag-cs-working-dots-in 160ms ease-out;
+}
+
+html[data-ag-cs-style][data-ag-cs-working-dots="on"] button[data-ag-cs-working-dots-host="1"] .ag-cs-working-dots {
+  margin-right: 4px;
+}
+
+html[data-ag-cs-style][data-ag-cs-working-dots="on"] .ag-cs-working-dots-svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+}
+
+/* Replace static wireframe step icon or leading native icon while live semantic dots are mounted on that row */
+html[data-ag-cs-style][data-ag-cs-working-dots="on"] [data-ag-cs-working-dots-host="1"][data-ag-cs-step-icon]::before,
+html[data-ag-cs-style][data-ag-cs-working-dots="on"] [data-ag-cs-working-dots-host="1"] [data-ag-cs-working-dots-native-icon="1"] {
+  display: none !important;
+}
+
+/* Hide native leading spinner inside agent-loading when semantic dots are active */
+html[data-ag-cs-style][data-ag-cs-working-dots="on"] [data-testid="agent-loading"][data-ag-cs-working-dots-host="1"] > svg.animate-spin,
+html[data-ag-cs-style][data-ag-cs-working-dots="on"] [data-testid="agent-loading"][data-ag-cs-working-dots-host="1"] > [data-testid="status-loading-spinner"] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ag-cs-style][data-ag-cs-working-dots="on"] .ag-cs-working-dots {
+    animation: none;
+  }
+}
+
+/* ── 7. Sidebar & Conversation Polish ───────────────────────────────────── */
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] [data-testid="new-conversation-button"],
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] [data-testid="automations-button"] {
+  height: 28px !important;
+  min-height: 28px !important;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+}
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] [data-testid="new-conversation-button"]:hover,
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] [data-testid="automations-button"]:hover {
+  background: var(--ag-cs-hover-wash) !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] [data-testid="conversation-row-sidebar"] {
+  min-height: 28px !important;
+  height: auto !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+}
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] button[data-testid="project-header"] {
+  min-height: 28px !important;
+  height: 28px !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+}
+html[data-ag-cs-style][data-ag-cs-sidebar-compact="on"] [data-testid="conversation-row-sidebar"] {
+  min-height: 24px !important;
+  height: auto !important;
+}
+html[data-ag-cs-style][data-ag-cs-sidebar-compact="on"] button[data-testid="project-header"] {
+  min-height: 24px !important;
+  height: 24px !important;
+}
+/* Adaptive height & padding for two-line conversation rows with project/workspace badge */
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] [data-testid="conversation-row-sidebar"][data-subtext]:not([data-subtext=""]),
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] [data-testid="conversation-row-sidebar"][data-ag-cs-has-glyph="1"],
+html[data-ag-cs-style][data-ag-cs-sidebar-compact="on"] [data-testid="conversation-row-sidebar"][data-subtext]:not([data-subtext=""]),
+html[data-ag-cs-style][data-ag-cs-sidebar-compact="on"] [data-testid="conversation-row-sidebar"][data-ag-cs-has-glyph="1"] {
+  min-height: 46px !important;
+  height: auto !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] [data-testid="conversation-row-sidebar"]:hover,
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] [data-testid="conversation-row-sidebar"][data-selected="true"],
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] .agy-sidebar-row:hover,
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] .agy-sidebar-row[data-selected="true"] {
+  background: var(--ag-cs-hover-wash) !important;
+  --row-bg: color-mix(in srgb, var(--foreground) 8%, var(--sidebar)) !important;
+  --sidebar-muted: color-mix(in srgb, var(--foreground) 8%, var(--sidebar)) !important;
+  box-shadow: none !important;
+}
+
+/* Override Antigravity compiled_tailwind.css triple-gradient backdrop on row action buttons */
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] body[data-agy-theme] .agy-sidebar-row .agy-row-actions,
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] .agy-sidebar-row .agy-row-actions,
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] [data-testid="conversation-row-sidebar"] .agy-row-actions {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Conversation bottom clearance so last turn / badges clear pixel crab cleanly */
+html[data-ag-cs-style] [data-testid="conversation-view"][data-ag-cs-convo-crab="1"] [data-testid="autoscroll-viewport"] > div.mx-auto.w-full {
+  padding-bottom: 44px !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] button[data-testid="project-header"],
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] button[data-testid="project-header"]:hover {
+  background: transparent !important;
+  color: var(--secondary-foreground) !important;
+  font-weight: 500 !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-sidebar="on"] [data-testid="section-header"] h2 {
+  opacity: 1 !important;
+  color: var(--muted-foreground) !important;
+}
+
+/* Conversation user bubble, process rows & prose polish (active only with a Claude/Obsidian palette) */
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="user-input-step"] {
+  --card: var(--ag-cs-bubble) !important;
+  --color-card: var(--ag-cs-bubble) !important;
+  --card-border: transparent !important;
+  --color-card-border: transparent !important;
+}
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) .agy-user-bubble-frame {
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="user-message-bubble"],
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) .agy-user-bubble {
+  background-color: var(--ag-cs-bubble) !important;
+  border: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 14px !important;
+}
+
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="worked-for-collapsible"],
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="thinking-collapsible-trigger"] {
+  color: var(--muted-foreground) !important;
+  border-radius: 8px !important;
+  transition: color 120ms ease, background-color 120ms ease !important;
+}
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="worked-for-collapsible"]:hover,
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="thinking-collapsible-trigger"]:hover {
+  color: var(--foreground) !important;
+  background-color: var(--ag-cs-hover-wash) !important;
+}
+
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="planner-response-text"] table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid var(--ag-cs-border-1) !important;
+  border-radius: 10px !important;
+}
+/* Round the outer corner cells instead of `overflow: hidden` on the table, so wide Markdown
+   tables keep scrolling horizontally inside the host's wrapper without clipping columns. */
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="planner-response-text"] table thead tr:first-child > :first-child {
+  border-top-left-radius: 9px;
+}
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="planner-response-text"] table thead tr:first-child > :last-child {
+  border-top-right-radius: 9px;
+}
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="planner-response-text"] table tbody tr:last-child > :first-child {
+  border-bottom-left-radius: 9px;
+}
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="planner-response-text"] table tbody tr:last-child > :last-child {
+  border-bottom-right-radius: 9px;
+}
+
+html[data-ag-cs-style]:not([data-ag-cs-palette="host"]) [data-testid="planner-response-text"] a {
+  color: var(--link) !important;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 55%, transparent);
+  text-underline-offset: 2px;
+}
+
+/* Compact conversation: use ordinary positive gaps and margins in native
+   message flow. Do not change list items, counters, code blocks or positioning. */
+html[data-ag-cs-style][data-ag-cs-compact-chat="1"] [data-testid="conversation-view"] [data-quotable-root] > .gap-y-3 {
+  row-gap: 0.45rem;
+}
+html[data-ag-cs-style][data-ag-cs-compact-chat="1"] [data-testid="conversation-view"] [data-step-rows="true"].gap-3 {
+  row-gap: 0.35rem;
+}
+html[data-ag-cs-style][data-ag-cs-compact-chat="1"] [data-testid="conversation-view"] [data-testid="user-input-step"] {
+  margin-block: 0.15rem;
+  padding-block: 0.3rem 0.1rem;
+}
+html[data-ag-cs-style][data-ag-cs-compact-chat="1"] [data-testid="conversation-view"] [data-testid="turn-cards-container"] {
+  row-gap: 0.2rem;
+  padding-block: 0.15rem;
+}
+html[data-ag-cs-style][data-ag-cs-compact-chat="1"] [data-testid="conversation-view"] [data-testid="planner-response-text"] {
+  padding-block: 0.125rem;
+}
+html[data-ag-cs-style][data-ag-cs-compact-chat="1"] [data-testid="conversation-view"] [data-testid="agent-response"] .select-text.md-divider-spacing {
+  row-gap: 0.25rem;
+}
+
+/* Custom conversation prose font (user bubbles + assistant Markdown prose only;
+   preserves host --font-sans fallback, beats descendant .font-sans utilities, and never touches icons, copy buttons, composer, or editors) */
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-bubble"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-bubble"] .font-sans,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-content"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-content"] .font-sans,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .agy-user-bubble,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .agy-user-bubble .font-sans,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="planner-response-text"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="planner-response-text"] .font-sans,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .planner-response-text,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .planner-response-text .font-sans,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="agent-response"] .select-text,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="agent-response"] .select-text .font-sans {
+  font-family: var(--ag-cs-chat-font), var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif) !important;
+}
+
+/* Keep chat code (including plain <pre>, inline <code>, .font-mono, and highlighted .code-block) on host monospace
+   when only chatFontFamily is active and codeFontFamily is unset */
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="user-message-bubble"] pre,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="user-message-bubble"] code,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="user-message-bubble"] .font-mono,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="user-message-bubble"] .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="user-message-bubble"] .md-code-surface .code-block .line-content,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="user-message-content"] pre,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="user-message-content"] code,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="user-message-content"] .font-mono,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="user-message-content"] .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="user-message-content"] .md-code-surface .code-block .line-content,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) .agy-user-bubble pre,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) .agy-user-bubble code,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) .agy-user-bubble .font-mono,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) .agy-user-bubble .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) .agy-user-bubble .md-code-surface .code-block .line-content,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="planner-response-text"] pre,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="planner-response-text"] code,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="planner-response-text"] .font-mono,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="planner-response-text"] .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="planner-response-text"] .md-code-surface .code-block .line-content,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) .planner-response-text pre,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) .planner-response-text code,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) .planner-response-text .font-mono,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) .planner-response-text .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) .planner-response-text .md-code-surface .code-block .line-content,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="agent-response"] .select-text pre,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="agent-response"] .select-text code,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="agent-response"] .select-text .font-mono,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="agent-response"] .select-text .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"]:not([data-ag-cs-code-font="on"]) [data-testid="agent-response"] .select-text .md-code-surface .code-block .line-content {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace) !important;
+}
+
+/* Custom conversation code font (inline code, plain <pre>, .font-mono, and fenced/highlighted code blocks in chat only;
+   preserves host --font-mono fallback and never touches copy buttons, headers, IDE editors, terminal, or home ripple) */
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] pre,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] code,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] .font-mono,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] .md-code-surface .code-block .line-content,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] pre,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] code,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] .font-mono,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] .md-code-surface .code-block .line-content,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble pre,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble code,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble .font-mono,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble .md-code-surface .code-block .line-content,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] pre,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] code,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] .font-mono,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] .md-code-surface .code-block .line-content,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text pre,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text code,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text .font-mono,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text .md-code-surface .code-block .line-content,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text pre,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text code,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text .font-mono,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text .md-code-surface .code-block,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text .md-code-surface .code-block .line-content {
+  font-family: var(--ag-cs-code-font), var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace) !important;
+}
+
+/* Keep buttons, toolbars, code-block headers, and Studio cards on host UI font (symmetric across all chat containers;
+   placed after prose & pre/code rules so headers/buttons inside <pre><div class="md-code-surface"> always stay native) */
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-bubble"] button,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-bubble"] [role="button"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-bubble"] [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-bubble"] .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-bubble"] .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-content"] button,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-content"] [role="button"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-content"] [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-content"] .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="user-message-content"] .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .agy-user-bubble button,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .agy-user-bubble [role="button"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .agy-user-bubble [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .agy-user-bubble .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .agy-user-bubble .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="planner-response-text"] button,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="planner-response-text"] [role="button"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="planner-response-text"] [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="planner-response-text"] .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="planner-response-text"] .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="planner-response-text"] .ag-cs-compact-plan-card,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .planner-response-text button,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .planner-response-text [role="button"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .planner-response-text [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .planner-response-text .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .planner-response-text .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] .planner-response-text .ag-cs-compact-plan-card,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="agent-response"] .select-text button,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="agent-response"] .select-text [role="button"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="agent-response"] .select-text [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="agent-response"] .select-text .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="agent-response"] .select-text .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-chat-font="on"] [data-testid="agent-response"] .select-text .ag-cs-compact-plan-card,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] .md-code-surface button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] .md-code-surface [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] .md-code-surface [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] pre button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] pre [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-bubble"] pre [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] .md-code-surface button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] .md-code-surface [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] .md-code-surface [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] pre button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] pre [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="user-message-content"] pre [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble .md-code-surface button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble .md-code-surface [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble .md-code-surface [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble pre button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble pre [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .agy-user-bubble pre [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] .md-code-surface button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] .md-code-surface [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] .md-code-surface [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] pre button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] pre [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="planner-response-text"] pre [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text .md-code-surface button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text .md-code-surface [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text .md-code-surface [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text pre button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text pre [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] .planner-response-text pre [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text .md-code-surface > :first-child:not(.code-block),
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text .md-code-surface > :first-child:not(.code-block) .font-sans,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text .md-code-surface button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text .md-code-surface [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text .md-code-surface [role="toolbar"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text pre button,
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text pre [role="button"],
+html[data-ag-cs-style][data-ag-cs-code-font="on"] [data-testid="agent-response"] .select-text pre [role="toolbar"] {
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif) !important;
+}

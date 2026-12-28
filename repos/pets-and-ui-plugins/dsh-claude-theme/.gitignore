@@ -1,0 +1,51 @@
+# OS junk
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Backups produced while editing skins/scripts in place
+*.bak-*
+*.orig
+*.rej
+
+# Market provenance stamp — written by the skin center when a skin is
+# installed from the official market. This skin is locally authored, so the
+# file should never be committed.
+dsh-market.provenance.json
+
+# Scratch files from claude/assets/fonts/build-fonts.sh
+.face.css
+.faces
+*.blocks
+*.files
+
+# /tmp working dir used by gen-cover.py
+
+# Publishable skin package produced by scripts/export-skin.py. Disposable: it is
+# rebuilt from claude/ on demand and is never read back.
+dist/
+
+# Local working notes. Long-running plans and in-progress ideas live here and
+# are pushed only when a batch is deliberately published.
+PLAN.local.md
+NOTES.local.md
+*.local.md
+node_modules/

@@ -1,0 +1,38 @@
+# Checks every push and every pull request: the mod loads, and all its tests pass. It has no secrets and needs no sign-in.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # The newer Macs are often all taken, and then the whole run counts as failed. This one is slow, but there.
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code
+      - name: Which version
+        run: claude --version
+      - name: Does he load, and are the types right
+        run: claude plugin validate --strict .
+      - name: All his tests
+        run: node .github/test.mjs

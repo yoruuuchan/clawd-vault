@@ -1,0 +1,50 @@
+{
+  "name": "dsh-claude-crab",
+  "version": "1.2.0",
+  "description": "输入框边缘一只可点的像素 Clawd：眼睛跟着鼠标转，闲着会眨眼，没人理它会犯困蜷起来睡，戳一下会应景地说句话。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "clawd",
+    "claude-code",
+    "mascot"
+  ],
+  "author": "aklnaaw",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aklnaaw/dsh-claude-theme.git",
+    "directory": "crab-plugin"
+  },
+  "homepage": "https://github.com/aklnaaw/dsh-claude-theme#readme",
+  "bugs": {
+    "url": "https://github.com/aklnaaw/dsh-claude-theme/issues"
+  }
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -25 45 45" width="500" height="500">
+  <defs>
+    <style>
+      .wbd-body { transform-origin: 7.5px 15px; animation: wbd-bob 0.5s infinite alternate ease-in-out; }
+      .wbd-ar { transform-origin: 13px 10px; animation: wbd-hit 0.5s infinite alternate ease-in; }
+      .wbd-b1 { animation: wbd-l1 4s infinite; }
+      .wbd-b2 { animation: wbd-l2 4s infinite; }
+      .wbd-b3 { animation: wbd-l3 4s infinite; }
+      .wbd-blink { transform-origin: 7.5px 9px; animation: wbd-bl 4s infinite; }
+      @keyframes wbd-bl { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+      @keyframes wbd-bob { from { transform: scale(1, 1); } to { transform: scale(1.02, 0.97); } }
+      @keyframes wbd-hit { from { transform: rotate(-10deg); } to { transform: rotate(35deg); } }
+      @keyframes wbd-l1 { 0%, 19%, 100% { opacity: 0; } 20%, 95% { opacity: 1; } }
+      @keyframes wbd-l2 { 0%, 44%, 100% { opacity: 0; } 45%, 95% { opacity: 1; } }
+      @keyframes wbd-l3 { 0%, 69%, 100% { opacity: 0; } 70%, 95% { opacity: 1; } }
+    </style>
+  </defs>
+  <rect x="3" y="15" width="9" height="1" fill="#000" opacity="0.5"/>
+  <rect class="wbd-b1" x="18" y="13" width="4" height="2" fill="#C0623A"/>
+  <rect class="wbd-b2" x="23" y="13" width="4" height="2" fill="#B5532E"/>
+  <rect class="wbd-b3" x="20" y="11" width="5" height="2" fill="#C0623A"/>
+  <g class="wbd-body">
+    <g fill="#DE886D">
+      <rect x="3" y="13" width="1" height="2"/>
+      <rect x="5" y="13" width="1" height="2"/>
+      <rect x="9" y="13" width="1" height="2"/>
+      <rect x="11" y="13" width="1" height="2"/>
+      <rect x="2" y="6" width="11" height="7"/>
+      <rect x="0" y="9" width="2" height="2"/>
+      <g class="wbd-ar">
+        <rect x="13" y="9" width="2" height="2"/>
+        <rect x="15" y="6" width="1" height="4" fill="#8D6E63"/>
+        <rect x="14" y="5" width="3" height="2" fill="#607D8B"/>
+      </g>
+    </g>
+    <g class="wbd-blink" fill="#000">
+      <rect x="4" y="8" width="1" height="2"/>
+      <rect x="10" y="8" width="1" height="2"/>
+    </g>
+    <g fill="#FFC107">
+      <rect x="5" y="3" width="5" height="1"/>
+      <rect x="4" y="4" width="7" height="1"/>
+      <rect x="2" y="5" width="11" height="1"/>
+    </g>
+    <rect x="7" y="3" width="1" height="2" fill="#FFA000"/>
+  </g>
+</svg>

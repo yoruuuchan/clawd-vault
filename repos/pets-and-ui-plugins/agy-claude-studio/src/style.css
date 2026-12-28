@@ -1,0 +1,730 @@
+/* ==========================================================================
+   Claude Studio (agy-claude-studio)
+   Replicates dsh-claude-style / Claude Code Desktop aesthetic for Antigravity
+   while preserving Antigravity's logo, controls, and existing plugins.
+   ========================================================================== */
+
+/* ── 1. Palette Tokens ──────────────────────────────────────────────────── */
+/* Specificity (0,3,1) on <html> and (0,3,2) on > body.* cleanly override
+   Claudized-Antigravity (0,1,2)/(0,2,2) and Antigravity's inline style on <html> when palette !== "host". */
+
+/* 1a. Obsidian Blue-Dark (Explicit Dark — forces dark regardless of host light/dark) */
+html[data-ag-cs-style][data-ag-cs-palette="obsidian-dark"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian-dark"][data-ag-cs-host-theme],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian-dark"] > body,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian-dark"] > body.theme-light,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian-dark"] > body.light-theme,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian-dark"] > body.light {
+  color-scheme: dark !important;
+
+  --background: #13161d !important;
+  --content: #13161d !important;
+  --shell: #13161d !important;
+  --shell-canvas: #13161d !important;
+  --body-background: #13161d !important;
+  --foreground: #f4f9ff !important;
+
+  --sidebar: #13161d !important;
+  --sidebar-secondary: #262b36 !important;
+  --sidebar-muted: #1b1e26 !important;
+
+  --card: #1b1e26 !important;
+  --card-border: #2c3038 !important;
+  --border: #23262e !important;
+  --popover: #1b1e26 !important;
+  --popover-foreground: #f4f9ff !important;
+  --glass: #1b1e26 !important;
+  --glass-border: #2c3038 !important;
+  --glass-shadow: 0 20px 44px -12px rgb(0 0 0 / 0.44), 0 3px 10px -2px rgb(0 0 0 / 0.30) !important;
+
+  --secondary: #22252d !important;
+  --secondary-foreground: #acb5c0 !important;
+  --muted: #1b1e26 !important;
+  --muted-foreground: #88929f !important;
+  --placeholder: #656e79 !important;
+
+  --primary: #4d6bfe !important;
+  --primary-foreground: #f2f7ff !important;
+  --link: #8fa4ff !important;
+  --error: #ef8585 !important;
+  --warning: #e2a45f !important;
+  --success: #63c59a !important;
+  --code-foreground: #eef1f8 !important;
+  --home-glow: transparent !important;
+  --scrim: rgba(7, 9, 13, 0.72) !important;
+  --glass-highlight: transparent !important;
+
+  /* Antigravity onyx internal surface tokens */
+  --onyx-frame: #0e1117 !important;
+  --onyx-well: #161922 !important;
+  --onyx-raised: #1b1e26 !important;
+  --onyx-selected: rgba(244, 249, 255, 0.08) !important;
+  --onyx-key: #383b45 !important;
+
+  /* Harmonize Claudized-Antigravity accent/caret/selection tokens */
+  --fg-cursor: #4d6bfe !important;
+  --ag-user-bubble: #262b36;
+  --ag-composer-border: #2c3038;
+  --ag-composer-border-focus: rgba(244, 249, 255, 0.22);
+  --ag-accent-fill: #4d6bfe;
+  --ag-accent-fill-hover: #6a84ff;
+  --ag-focus: rgba(77, 107, 254, 0.55);
+  --ag-selection: rgba(77, 107, 254, 0.28);
+  --ag-scroll-thumb: rgba(55, 59, 64, 0.9);
+  --ag-scroll-thumb-active: rgba(105, 109, 115, 0.9);
+  --ag-sidebar-text: #acb5c0;
+  --ag-sidebar-text-strong: #f4f9ff;
+  --ag-sidebar-label: #88929f;
+
+  --focus-ring-color: rgba(77, 107, 254, 0.45) !important;
+  --focus-ring-offset-color: #13161d !important;
+  --bg-selection: rgba(77, 107, 254, 0.28) !important;
+  --bg-selection-overlay: rgba(77, 107, 254, 0.24) !important;
+  --bg-cursor-line: rgba(244, 249, 255, 0.05) !important;
+
+  --ag-cs-canvas: #13161d;
+  --ag-cs-sidebar: #13161d;
+  --ag-cs-composer-bg: #0e1117;
+  --ag-cs-popover-bg: #1b1e26;
+  --ag-cs-panel-bg: rgba(42, 45, 54, 0.94);
+  --ag-cs-tile-bg: rgba(65, 70, 76, 0.86);
+  --ag-cs-tile-border: transparent;
+  --ag-cs-pill-bg: rgba(19, 22, 29, 0.65);
+  --ag-cs-pill-border: rgba(244, 249, 255, 0.14);
+  --ag-cs-tab-active: #383b45;
+  --ag-cs-bubble: #262b36;
+  --ag-cs-border-1: #23262e;
+  --ag-cs-border-2: #2c3038;
+  --ag-cs-hover-wash: rgba(244, 249, 255, 0.08);
+  --ag-cs-focus-ring: rgba(244, 249, 255, 0.22);
+  --ag-cs-focus-halo: rgba(244, 249, 255, 0.08);
+  --ag-cs-composer-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 1px 3px rgba(0, 0, 0, 0.18);
+  --ag-cs-accent: #4d6bfe;
+  --ag-cs-data-ink: #3b6ecf;
+  --ag-cs-heat-empty: #41444d;
+  --ag-cs-ripple-ink: #88929f;
+  --ag-cs-ripple-wave: #7fa6ff;
+  --ag-cs-effort-low: #4d6bfe;
+  --ag-cs-effort-med: #6b84ff;
+  --ag-cs-effort-high: #8fa4ff;
+  --ag-cs-effort-xhigh: #b0bfff;
+  --ag-cs-tip-bg: #f4f9ff;
+  --ag-cs-tip-fg: #13161d;
+  --ag-cs-warn-fg: #c28d40;
+  --ag-cs-warn-border: rgba(217, 155, 56, 0.32);
+  --ag-cs-warn-bg: rgba(217, 155, 56, 0.08);
+  --ag-cs-scroll: rgba(55, 59, 64, 0.9);
+  --ag-cs-scroll-hover: rgba(105, 109, 115, 0.9);
+
+  /* VS Code bridge overrides */
+  --vscode-editor-background: #13161d !important;
+  --vscode-editorGutter-background: #13161d !important;
+  --vscode-sideBar-background: #13161d !important;
+  --vscode-panel-background: #13161d !important;
+  --vscode-titleBar-activeBackground: #13161d !important;
+  --vscode-button-background: #4d6bfe !important;
+  --vscode-button-hoverBackground: #6a84ff !important;
+  --vscode-textLink-foreground: #8fa4ff !important;
+}
+
+/* 1b. Obsidian Cool-Light (Explicit Light — forces light regardless of host light/dark) */
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"][data-ag-cs-host-theme],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.theme-dark,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark-theme,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.theme-light,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.light-theme,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.light {
+  color-scheme: light !important;
+
+  --background: #fbfcff !important;
+  --content: #fbfcff !important;
+  --shell: #fbfcff !important;
+  --shell-canvas: #f7f9ff !important;
+  --body-background: #fbfcff !important;
+  --foreground: #131416 !important;
+
+  --sidebar: #f7f9ff !important;
+  --sidebar-secondary: #ecf0ff !important;
+  --sidebar-muted: #f0f1f4 !important;
+
+  --card: #ffffff !important;
+  --card-border: #d4d8e3 !important;
+  --border: #e3e6ef !important;
+  --popover: #ffffff !important;
+  --popover-foreground: #131416 !important;
+  --glass: #ffffff !important;
+  --glass-border: #d4d8e3 !important;
+  --glass-shadow: 0 20px 44px -12px rgb(15 23 42 / 0.14), 0 3px 10px -2px rgb(15 23 42 / 0.08) !important;
+
+  --secondary: #f0f1f4 !important;
+  --secondary-foreground: #4c515a !important;
+  --muted: #f4f5f9 !important;
+  --muted-foreground: #646871 !important;
+  --placeholder: #8e94a0 !important;
+
+  --primary: #4d6bfe !important;
+  --primary-foreground: #fbfcff !important;
+  --link: #3b56d9 !important;
+  --error: #dc3545 !important;
+  --warning: #ac830b !important;
+  --success: #1f8b4c !important;
+  --code-foreground: #1f2937 !important;
+  --home-glow: transparent !important;
+  --scrim: rgba(19, 20, 22, 0.36) !important;
+  --glass-highlight: transparent !important;
+
+  /* Antigravity onyx internal surface tokens */
+  --onyx-frame: #f7f9ff !important;
+  --onyx-well: #f0f1f4 !important;
+  --onyx-raised: #ffffff !important;
+  --onyx-selected: #ecf0ff !important;
+  --onyx-key: #ffffff !important;
+
+  /* Harmonize Claudized-Antigravity accent/caret/selection tokens */
+  --fg-cursor: #4d6bfe !important;
+  --ag-user-bubble: #ecf0ff;
+  --ag-composer-border: #d4d8e3;
+  --ag-composer-border-focus: rgba(19, 20, 22, 0.22);
+  --ag-accent-fill: #4d6bfe;
+  --ag-accent-fill-hover: #3b56d9;
+  --ag-focus: rgba(77, 107, 254, 0.55);
+  --ag-selection: rgba(77, 107, 254, 0.22);
+  --ag-scroll-thumb: rgba(209, 210, 213, 0.9);
+  --ag-scroll-thumb-active: rgba(134, 135, 138, 0.8);
+  --ag-sidebar-text: #4c515a;
+  --ag-sidebar-text-strong: #131416;
+  --ag-sidebar-label: #646871;
+
+  --focus-ring-color: rgba(77, 107, 254, 0.45) !important;
+  --focus-ring-offset-color: #fbfcff !important;
+  --bg-selection: rgba(77, 107, 254, 0.22) !important;
+  --bg-selection-overlay: rgba(77, 107, 254, 0.18) !important;
+  --bg-cursor-line: rgba(19, 20, 22, 0.04) !important;
+
+  --ag-cs-canvas: #fbfcff;
+  --ag-cs-sidebar: #f7f9ff;
+  --ag-cs-composer-bg: #ffffff;
+  --ag-cs-popover-bg: #ffffff;
+  --ag-cs-panel-bg: rgba(241, 243, 249, 0.94);
+  --ag-cs-tile-bg: rgba(226, 229, 238, 0.72);
+  --ag-cs-tile-border: transparent;
+  --ag-cs-pill-bg: rgba(255, 255, 255, 0.82);
+  --ag-cs-pill-border: rgba(19, 20, 22, 0.13);
+  --ag-cs-tab-active: rgba(19, 20, 22, 0.09);
+  --ag-cs-bubble: #ecf0ff;
+  --ag-cs-border-1: #e3e6ef;
+  --ag-cs-border-2: #d4d8e3;
+  --ag-cs-hover-wash: rgba(4, 4, 6, 0.07);
+  --ag-cs-focus-ring: rgba(19, 20, 22, 0.22);
+  --ag-cs-focus-halo: rgba(19, 20, 22, 0.06);
+  --ag-cs-composer-shadow: 0 4px 12px rgba(20, 20, 19, 0.04), 0 1px 3px rgba(20, 20, 19, 0.02);
+  --ag-cs-accent: #4d6bfe;
+  --ag-cs-data-ink: #3b6ecf;
+  --ag-cs-heat-empty: rgba(19, 20, 22, 0.09);
+  --ag-cs-ripple-ink: #848892;
+  --ag-cs-ripple-wave: #3b6ef0;
+  --ag-cs-effort-low: #4d6bfe;
+  --ag-cs-effort-med: #3b56d9;
+  --ag-cs-effort-high: #2e41c0;
+  --ag-cs-effort-xhigh: #1f2e9e;
+  --ag-cs-tip-bg: #131416;
+  --ag-cs-tip-fg: #fbfcff;
+  --ag-cs-warn-fg: #9a5b13;
+  --ag-cs-warn-border: rgba(154, 91, 19, 0.26);
+  --ag-cs-warn-bg: rgba(154, 91, 19, 0.06);
+  --ag-cs-scroll: rgba(209, 210, 213, 0.9);
+  --ag-cs-scroll-hover: rgba(134, 135, 138, 0.8);
+
+  /* VS Code bridge overrides */
+  --vscode-editor-background: #fbfcff !important;
+  --vscode-editorGutter-background: #fbfcff !important;
+  --vscode-sideBar-background: #f7f9ff !important;
+  --vscode-panel-background: #fbfcff !important;
+  --vscode-titleBar-activeBackground: #f7f9ff !important;
+  --vscode-button-background: #4d6bfe !important;
+  --vscode-button-hoverBackground: #3b56d9 !important;
+  --vscode-textLink-foreground: #3b56d9 !important;
+}
+
+/* 1c. Claude Charcoal-Dark (Explicit Dark — forces dark regardless of host light/dark) */
+html[data-ag-cs-style][data-ag-cs-palette="claude-dark"],
+html[data-ag-cs-style][data-ag-cs-palette="claude-dark"][data-ag-cs-host-theme],
+html[data-ag-cs-style][data-ag-cs-palette="claude-dark"] > body,
+html[data-ag-cs-style][data-ag-cs-palette="claude-dark"] > body.theme-light,
+html[data-ag-cs-style][data-ag-cs-palette="claude-dark"] > body.light-theme,
+html[data-ag-cs-style][data-ag-cs-palette="claude-dark"] > body.light {
+  color-scheme: dark !important;
+
+  --background: #191919 !important;
+  --content: #191919 !important;
+  --shell: #191919 !important;
+  --shell-canvas: #1f1f1f !important;
+  --body-background: #191919 !important;
+  --foreground: #fdfdfd !important;
+
+  --sidebar: #1f1f1f !important;
+  --sidebar-secondary: #2e2e2e !important;
+  --sidebar-muted: #262626 !important;
+
+  --card: #232323 !important;
+  --card-border: rgba(255, 255, 255, 0.14) !important;
+  --border: rgba(255, 255, 255, 0.09) !important;
+  --popover: #232323 !important;
+  --popover-foreground: #fdfdfd !important;
+  --glass: #232323 !important;
+  --glass-border: rgba(255, 255, 255, 0.14) !important;
+  --glass-shadow: 0 20px 44px -12px rgb(0 0 0 / 0.44), 0 3px 10px -2px rgb(0 0 0 / 0.30) !important;
+
+  --secondary: #282828 !important;
+  --secondary-foreground: #beb6b8 !important;
+  --muted: #212121 !important;
+  --muted-foreground: #9c9395 !important;
+  --placeholder: #776f71 !important;
+
+  --primary: #d97757 !important;
+  --primary-foreground: #ffffff !important;
+  --link: #8ab4f8 !important;
+  --error: #ef8585 !important;
+  --warning: #e2a45f !important;
+  --success: #63c59a !important;
+  --code-foreground: #f2eee9 !important;
+  --home-glow: transparent !important;
+  --scrim: rgba(0, 0, 0, 0.64) !important;
+  --glass-highlight: transparent !important;
+
+  /* Antigravity onyx internal surface tokens */
+  --onyx-frame: #141414 !important;
+  --onyx-well: #1f1f1f !important;
+  --onyx-raised: #232323 !important;
+  --onyx-selected: #2e2e2e !important;
+  --onyx-key: #3d3d3d !important;
+
+  /* Harmonize Claudized-Antigravity accent/caret/selection tokens */
+  --fg-cursor: #d97757 !important;
+  --ag-user-bubble: #292929;
+  --ag-composer-border: rgba(255, 255, 255, 0.14);
+  --ag-composer-border-focus: rgba(250, 249, 245, 0.22);
+  --ag-accent-fill: #d97757;
+  --ag-accent-fill-hover: #e08668;
+  --ag-focus: rgba(217, 119, 87, 0.6);
+  --ag-selection: rgba(217, 119, 87, 0.30);
+  --ag-scroll-thumb: rgba(62, 62, 62, 0.9);
+  --ag-scroll-thumb-active: rgba(113, 113, 113, 0.9);
+  --ag-sidebar-text: #beb6b8;
+  --ag-sidebar-text-strong: #fdfdfd;
+  --ag-sidebar-label: #9c9395;
+
+  --focus-ring-color: rgba(217, 119, 87, 0.45) !important;
+  --focus-ring-offset-color: #191919 !important;
+  --bg-selection: rgba(217, 119, 87, 0.30) !important;
+  --bg-selection-overlay: rgba(217, 119, 87, 0.24) !important;
+  --bg-cursor-line: rgba(255, 255, 255, 0.05) !important;
+
+  --ag-cs-canvas: #191919;
+  --ag-cs-sidebar: #1f1f1f;
+  --ag-cs-composer-bg: #141414;
+  --ag-cs-popover-bg: #232323;
+  --ag-cs-panel-bg: rgba(46, 46, 46, 0.94);
+  --ag-cs-tile-bg: rgba(68, 68, 68, 0.84);
+  --ag-cs-tile-border: transparent;
+  --ag-cs-pill-bg: rgba(20, 20, 20, 0.72);
+  --ag-cs-pill-border: rgba(255, 255, 255, 0.14);
+  --ag-cs-tab-active: #3d3d3d;
+  --ag-cs-bubble: rgba(255, 255, 255, 0.06);
+  --ag-cs-border-1: rgba(255, 255, 255, 0.09);
+  --ag-cs-border-2: rgba(255, 255, 255, 0.16);
+  --ag-cs-hover-wash: rgba(255, 255, 255, 0.08);
+  --ag-cs-focus-ring: rgba(250, 249, 245, 0.22);
+  --ag-cs-focus-halo: rgba(250, 249, 245, 0.09);
+  --ag-cs-composer-shadow: 0 4px 12px rgba(0, 0, 0, 0.30), 0 1px 3px rgba(0, 0, 0, 0.15);
+  --ag-cs-accent: #d97757;
+  --ag-cs-data-ink: #3b6ecf;
+  --ag-cs-heat-empty: rgba(255, 255, 255, 0.11);
+  --ag-cs-ripple-ink: #9c9395;
+  --ag-cs-ripple-wave: #7fa6ff;
+  --ag-cs-effort-low: #c9866e;
+  --ag-cs-effort-med: #d97757;
+  --ag-cs-effort-high: #e89578;
+  --ag-cs-effort-xhigh: #f2b097;
+  --ag-cs-tip-bg: #fdfdfd;
+  --ag-cs-tip-fg: #191919;
+  --ag-cs-warn-fg: #c28d40;
+  --ag-cs-warn-border: rgba(217, 155, 56, 0.32);
+  --ag-cs-warn-bg: rgba(217, 155, 56, 0.08);
+  --ag-cs-scroll: rgba(62, 62, 62, 0.9);
+  --ag-cs-scroll-hover: rgba(113, 113, 113, 0.9);
+
+  /* VS Code bridge overrides */
+  --vscode-editor-background: #191919 !important;
+  --vscode-editorGutter-background: #191919 !important;
+  --vscode-sideBar-background: #1f1f1f !important;
+  --vscode-panel-background: #191919 !important;
+  --vscode-titleBar-activeBackground: #191919 !important;
+  --vscode-button-background: #d97757 !important;
+  --vscode-button-hoverBackground: #e08668 !important;
+  --vscode-textLink-foreground: #8ab4f8 !important;
+}
+
+/* 1d. Claude Classic Light (Explicit Light — forces light regardless of host light/dark) */
+html[data-ag-cs-style][data-ag-cs-palette="claude"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"][data-ag-cs-host-theme],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.theme-dark,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark-theme,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.theme-light,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.light-theme,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.light {
+  color-scheme: light !important;
+
+  --background: #ffffff !important;
+  --content: #ffffff !important;
+  --shell: #ffffff !important;
+  --shell-canvas: #fafafa !important;
+  --body-background: #ffffff !important;
+  --foreground: #161616 !important;
+
+  --sidebar: #fafafa !important;
+  --sidebar-secondary: #ebebea !important;
+  --sidebar-muted: #f2f2f1 !important;
+
+  --card: #ffffff !important;
+  --card-border: #dedede !important;
+  --border: #e9e9e9 !important;
+  --popover: #ffffff !important;
+  --popover-foreground: #161616 !important;
+  --glass: #ffffff !important;
+  --glass-border: #dedede !important;
+  --glass-shadow: 0 20px 44px -12px rgb(15 23 42 / 0.14), 0 3px 10px -2px rgb(15 23 42 / 0.08) !important;
+
+  --secondary: #f4f4f4 !important;
+  --secondary-foreground: #504b4c !important;
+  --muted: #f7f7f7 !important;
+  --muted-foreground: #70696b !important;
+  --placeholder: #91888b !important;
+
+  --primary: #d97757 !important;
+  --primary-foreground: #ffffff !important;
+  --link: #184f95 !important;
+  --error: #dc3545 !important;
+  --warning: #ac830b !important;
+  --success: #1f8b4c !important;
+  --code-foreground: #2b2523 !important;
+  --home-glow: transparent !important;
+  --scrim: rgba(22, 22, 22, 0.32) !important;
+  --glass-highlight: transparent !important;
+
+  /* Antigravity onyx internal surface tokens */
+  --onyx-frame: #fafafa !important;
+  --onyx-well: #f4f4f4 !important;
+  --onyx-raised: #ffffff !important;
+  --onyx-selected: #ebebea !important;
+  --onyx-key: #ffffff !important;
+
+  /* Harmonize Claudized-Antigravity accent/caret/selection tokens */
+  --fg-cursor: #d97757 !important;
+  --ag-user-bubble: #f4f2f3;
+  --ag-composer-border: #dedede;
+  --ag-composer-border-focus: rgba(20, 20, 19, 0.18);
+  --ag-accent-fill: #d97757;
+  --ag-accent-fill-hover: #c6613f;
+  --ag-focus: rgba(217, 119, 87, 0.55);
+  --ag-selection: rgba(217, 119, 87, 0.22);
+  --ag-scroll-thumb: rgba(213, 213, 213, 0.9);
+  --ag-scroll-thumb-active: rgba(138, 138, 138, 0.8);
+  --ag-sidebar-text: #504b4c;
+  --ag-sidebar-text-strong: #161616;
+  --ag-sidebar-label: #70696b;
+
+  --focus-ring-color: rgba(217, 119, 87, 0.45) !important;
+  --focus-ring-offset-color: #ffffff !important;
+  --bg-selection: rgba(217, 119, 87, 0.22) !important;
+  --bg-selection-overlay: rgba(217, 119, 87, 0.18) !important;
+  --bg-cursor-line: rgba(22, 22, 22, 0.04) !important;
+
+  --ag-cs-canvas: #ffffff;
+  --ag-cs-sidebar: #fafafa;
+  --ag-cs-composer-bg: #ffffff;
+  --ag-cs-popover-bg: #ffffff;
+  --ag-cs-panel-bg: rgba(244, 244, 244, 0.94);
+  --ag-cs-tile-bg: rgba(224, 224, 224, 0.72);
+  --ag-cs-tile-border: transparent;
+  --ag-cs-pill-bg: rgba(255, 255, 255, 0.82);
+  --ag-cs-pill-border: rgba(22, 22, 22, 0.13);
+  --ag-cs-tab-active: rgba(22, 22, 22, 0.09);
+  --ag-cs-bubble: #f4f2f3;
+  --ag-cs-border-1: #e9e9e9;
+  --ag-cs-border-2: #dedede;
+  --ag-cs-hover-wash: rgba(6, 6, 6, 0.07);
+  --ag-cs-focus-ring: rgba(20, 20, 19, 0.18);
+  --ag-cs-focus-halo: rgba(20, 20, 19, 0.065);
+  --ag-cs-composer-shadow: 0 4px 12px rgba(20, 20, 19, 0.04), 0 1px 3px rgba(20, 20, 19, 0.02);
+  --ag-cs-accent: #d97757;
+  --ag-cs-data-ink: #3b6ecf;
+  --ag-cs-heat-empty: rgba(22, 22, 22, 0.09);
+  --ag-cs-ripple-ink: #91888b;
+  --ag-cs-ripple-wave: #3b6ef0;
+  --ag-cs-effort-low: #b86c52;
+  --ag-cs-effort-med: #c46343;
+  --ag-cs-effort-high: #d97757;
+  --ag-cs-effort-xhigh: #a34c30;
+  --ag-cs-tip-bg: #161616;
+  --ag-cs-tip-fg: #ffffff;
+  --ag-cs-warn-fg: #9a5b13;
+  --ag-cs-warn-border: rgba(154, 91, 19, 0.26);
+  --ag-cs-warn-bg: rgba(154, 91, 19, 0.06);
+  --ag-cs-scroll: rgba(213, 213, 213, 0.9);
+  --ag-cs-scroll-hover: rgba(138, 138, 138, 0.8);
+
+  /* VS Code bridge overrides */
+  --vscode-editor-background: #ffffff !important;
+  --vscode-editorGutter-background: #ffffff !important;
+  --vscode-sideBar-background: #fafafa !important;
+  --vscode-panel-background: #ffffff !important;
+  --vscode-titleBar-activeBackground: #fafafa !important;
+  --vscode-button-background: #d97757 !important;
+  --vscode-button-hoverBackground: #c6613f !important;
+  --vscode-textLink-foreground: #184f95 !important;
+}
+
+/* 1e. Host palette fallback variables */
+html[data-ag-cs-style][data-ag-cs-palette="host"] {
+  --ag-cs-canvas: var(--background, #191919);
+  --ag-cs-sidebar: var(--sidebar, #1f1f1f);
+  --ag-cs-composer-bg: var(--card, #232323);
+  --ag-cs-popover-bg: var(--card, #232323);
+  --ag-cs-panel-bg: color-mix(in srgb, var(--foreground, #fff) 6%, var(--secondary, #232323));
+  --ag-cs-tile-bg: color-mix(in srgb, var(--foreground, #fff) 14%, var(--secondary, #232323));
+  --ag-cs-tile-border: transparent;
+  --ag-cs-pill-bg: color-mix(in srgb, var(--background, #191919) 76%, transparent);
+  --ag-cs-pill-border: var(--border, rgba(255, 255, 255, 0.14));
+  --ag-cs-tab-active: color-mix(in srgb, var(--foreground, #fff) 11%, var(--card, #232323));
+  --ag-cs-bubble: var(--secondary, rgba(255, 255, 255, 0.06));
+  --ag-cs-border-1: var(--border, rgba(255, 255, 255, 0.1));
+  --ag-cs-border-2: var(--card-border, rgba(255, 255, 255, 0.16));
+  --ag-cs-hover-wash: color-mix(in srgb, var(--foreground, #fff) 8%, transparent);
+  --ag-cs-focus-ring: color-mix(in srgb, var(--foreground, #fff) 22%, transparent);
+  --ag-cs-focus-halo: color-mix(in srgb, var(--foreground, #fff) 8%, transparent);
+  --ag-cs-composer-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --ag-cs-accent: var(--primary, #d97757);
+  --ag-cs-data-ink: #3b6ecf;
+  --ag-cs-heat-empty: color-mix(in srgb, var(--foreground, #fff) 11%, transparent);
+  --ag-cs-ripple-ink: var(--muted-foreground, #88929f);
+  --ag-cs-ripple-wave: #7fa6ff;
+  --ag-cs-effort-low: var(--primary, #4d6bfe);
+  --ag-cs-effort-med: var(--primary, #4d6bfe);
+  --ag-cs-effort-high: var(--primary, #4d6bfe);
+  --ag-cs-effort-xhigh: var(--primary, #4d6bfe);
+  --ag-cs-tip-bg: var(--foreground, #fff);
+  --ag-cs-tip-fg: var(--background, #191919);
+  --ag-cs-warn-fg: #c28d40;
+  --ag-cs-warn-border: rgba(217, 155, 56, 0.32);
+  --ag-cs-warn-bg: rgba(217, 155, 56, 0.08);
+  --ag-cs-scroll: rgba(128, 128, 128, 0.35);
+  --ag-cs-scroll-hover: rgba(128, 128, 128, 0.55);
+}
+html[data-ag-cs-style][data-ag-cs-palette="host"][data-ag-cs-host-theme="light"],
+html[data-ag-cs-style][data-ag-cs-palette="host"] > body.theme-light,
+html[data-ag-cs-style][data-ag-cs-palette="host"] > body.light-theme,
+html[data-ag-cs-style][data-ag-cs-palette="host"] > body.light {
+  --ag-cs-warn-fg: #9a5b13;
+  --ag-cs-warn-border: rgba(154, 91, 19, 0.26);
+  --ag-cs-warn-bg: rgba(154, 91, 19, 0.06);
+}
+
+/* Categorical data palette for Models stacked chart */
+html[data-ag-cs-style] {
+  --ag-cs-data-0: #3366b3;
+  --ag-cs-data-1: #c4571f;
+  --ag-cs-data-2: #167552;
+  --ag-cs-data-3: #7651a8;
+  --ag-cs-data-4: #08798c;
+  --ag-cs-data-5: #a43b68;
+  --ag-cs-data-6: #806000;
+  --ag-cs-data-7: #ad4040;
+  --ag-cs-data-8: #326b67;
+  --ag-cs-data-9: #65616c;
+  --ag-cs-quota-inner: #4d7063;
+  --ag-cs-quota-outer: #82654e;
+  --ag-cs-quota-warn: #b45309;
+  --ag-cs-quota-danger: #dc2626;
+  --ag-cs-col-max: max(30vw, var(--max-conversation-width, 48rem));
+}
+html[data-ag-cs-style][data-ag-cs-palette="host"][data-ag-cs-host-theme="dark"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian-dark"],
+html[data-ag-cs-style][data-ag-cs-palette="claude-dark"] {
+  --ag-cs-data-0: #82aaff;
+  --ag-cs-data-1: #f0a35e;
+  --ag-cs-data-2: #63c59a;
+  --ag-cs-data-3: #c5a3e0;
+  --ag-cs-data-4: #55c5d8;
+  --ag-cs-data-5: #f08db6;
+  --ag-cs-data-6: #e3bd54;
+  --ag-cs-data-7: #ef8585;
+  --ag-cs-data-8: #83c8be;
+  --ag-cs-data-9: #b8b3bf;
+  --ag-cs-quota-inner: #91b2a4;
+  --ag-cs-quota-outer: #c0a389;
+  --ag-cs-quota-warn: #fbb315;
+  --ag-cs-quota-danger: #f87171;
+}
+html[data-ag-cs-style][data-ag-cs-quota-ring-style="apple"] {
+  --ag-cs-quota-inner: #0d9488;
+  --ag-cs-quota-outer: #257de0;
+}
+html[data-ag-cs-style][data-ag-cs-palette="host"][data-ag-cs-host-theme="dark"][data-ag-cs-quota-ring-style="apple"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian-dark"][data-ag-cs-quota-ring-style="apple"],
+html[data-ag-cs-style][data-ag-cs-palette="claude-dark"][data-ag-cs-quota-ring-style="apple"] {
+  --ag-cs-quota-inner: #2dd4bf;
+  --ag-cs-quota-outer: #60a5fa;
+}
+
+/* 1f. Forced-dark neutralization of host .theme-light Prism syntax & code block styles */
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.theme-light,
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light-theme,
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light {
+  --syntax-default-fg: #f8f8f2 !important;
+  --syntax-comment: #8292a2 !important;
+  --syntax-punctuation: #f8f8f2 !important;
+  --syntax-property: #f92672 !important;
+  --syntax-deleted: #f92672 !important;
+  --syntax-inserted: #a6e22e !important;
+  --syntax-tag: #f92672 !important;
+  --syntax-constant: #f92672 !important;
+  --syntax-number: #ae81ff !important;
+  --syntax-string: #a6e22e !important;
+  --syntax-attr-name: #a6e22e !important;
+  --syntax-builtin: #a6e22e !important;
+  --syntax-operator: #f8f8f2 !important;
+  --syntax-variable: #f8f8f2 !important;
+  --syntax-attr-value: #e6db74 !important;
+  --syntax-keyword: #66d9ef !important;
+  --syntax-function: #e6db74 !important;
+  --syntax-class-name: #e6db74 !important;
+  --syntax-regex: #fd971f !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.theme-light code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.theme-light pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light-theme code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light-theme pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light pre[class*="language-"] {
+  color: var(--syntax-default-fg) !important;
+  text-shadow: rgba(0, 0, 0, 0.3) 0px 1px !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.theme-light :not(pre) > code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.theme-light pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light-theme :not(pre) > code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light-theme pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light :not(pre) > code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light pre[class*="language-"] {
+  background: var(--secondary) !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.theme-light .token.reference,
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light-theme .token.reference,
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light .token.reference {
+  color: rgb(249, 38, 114) !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.theme-light .token.type,
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.theme-light .token.definition,
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light-theme .token.type,
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light-theme .token.definition,
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light .token.type,
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light .token.definition {
+  color: rgb(230, 219, 116) !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.theme-light .token.macro,
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light-theme .token.macro,
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] > body.light .token.macro {
+  color: rgb(253, 151, 31) !important;
+}
+
+/* 1g. Forced-light neutralization of host .theme-dark Prism syntax & code block styles */
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.theme-dark,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark-theme,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.theme-dark,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark-theme,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark {
+  --syntax-default-fg: var(--foreground) !important;
+  --syntax-comment: slategray !important;
+  --syntax-punctuation: #71717a !important;
+  --syntax-property: #905 !important;
+  --syntax-deleted: #905 !important;
+  --syntax-inserted: #5c8a00 !important;
+  --syntax-tag: #905 !important;
+  --syntax-constant: #905 !important;
+  --syntax-number: #905 !important;
+  --syntax-string: #5c8a00 !important;
+  --syntax-attr-name: #5c8a00 !important;
+  --syntax-builtin: #5c8a00 !important;
+  --syntax-operator: #9a6e3a !important;
+  --syntax-variable: #b45309 !important;
+  --syntax-attr-value: #07a !important;
+  --syntax-keyword: #07a !important;
+  --syntax-function: #dd4a68 !important;
+  --syntax-class-name: #dd4a68 !important;
+  --syntax-regex: #b45309 !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.theme-dark code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.theme-dark pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark-theme code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark-theme pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.theme-dark code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.theme-dark pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark-theme code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark-theme pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark pre[class*="language-"] {
+  color: var(--syntax-default-fg) !important;
+  text-shadow: none !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.theme-dark :not(pre) > code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.theme-dark pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark-theme :not(pre) > code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark-theme pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark :not(pre) > code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.theme-dark :not(pre) > code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.theme-dark pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark-theme :not(pre) > code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark-theme pre[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark :not(pre) > code[class*="language-"],
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark pre[class*="language-"] {
+  background: var(--secondary) !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.theme-dark .token.reference,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark-theme .token.reference,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark .token.reference,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.theme-dark .token.reference,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark-theme .token.reference,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark .token.reference {
+  color: #905 !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.theme-dark .token.type,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.theme-dark .token.definition,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark-theme .token.type,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark-theme .token.definition,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark .token.type,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark .token.definition,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.theme-dark .token.type,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.theme-dark .token.definition,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark-theme .token.type,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark-theme .token.definition,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark .token.type,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark .token.definition {
+  color: #dd4a68 !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.theme-dark .token.macro,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark-theme .token.macro,
+html[data-ag-cs-style][data-ag-cs-palette="obsidian"] > body.dark .token.macro,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.theme-dark .token.macro,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark-theme .token.macro,
+html[data-ag-cs-style][data-ag-cs-palette="claude"] > body.dark .token.macro {
+  color: #b45309 !important;
+}

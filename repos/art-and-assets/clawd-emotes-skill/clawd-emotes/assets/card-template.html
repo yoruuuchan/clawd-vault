@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Clawd 图鉴</title>
+<style>
+  /* ---- shared scaffold: copy this whole block into every catalog page ---- */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#0d0d0d; color:#e0e0e0;
+    font-family:'Segoe UI',system-ui,sans-serif;
+    min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; padding:48px 24px 64px; gap:40px;
+  }
+  h1 {
+    font-size:2rem; font-weight:700;
+    background:linear-gradient(135deg,#ff9500,#ff6b6b,#ffcc44);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .subtitle { color:#555; font-size:.85rem; margin-top:6px; }
+  .grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:24px; width:100%; max-width:1180px;
+  }
+  .card {
+    background:#111; border:1px solid #1e1e1e; border-radius:18px;
+    overflow:hidden; transition:border-color .2s,transform .2s,box-shadow .2s;
+  }
+  .card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 12px 40px var(--glow,rgba(255,149,0,.12));
+    border-color:var(--bd,rgba(255,149,0,.5));
+  }
+  .card-view {
+    display:flex; align-items:center; justify-content:center;
+    padding:20px 0; min-height:180px; background:var(--bg,#080808); position:relative;
+  }
+  .card-view svg { width:150px; height:150px; }
+  .card-info { padding:16px 18px 18px; border-top:1px solid #1a1a1a; }
+  .card-emoji { font-size:1.1rem; margin-bottom:4px; }
+  .card-name  { font-size:1rem; font-weight:700; }
+  .card-desc  { font-size:.72rem; color:#666; margin-top:5px; line-height:1.6; }
+  .tag {
+    display:inline-block; font-size:.65rem; padding:2px 8px; border-radius:10px;
+    margin-top:8px; font-family:monospace;
+    background:var(--tagbg,rgba(255,149,0,.12)); color:var(--tagfg,#ff9500);
+  }
+</style>
+</head>
+<body>
+
+<div style="text-align:center">
+  <h1>Clawd 图鉴</h1>
+  <p class="subtitle">纯 SVG + CSS keyframes · 像素螃蟹</p>
+</div>
+
+<div class="grid">
+
+<!-- ════════ EXAMPLE CARD: 喝咖啡 COFFEE (Technique A — held prop) ════════
+     Copy this block per emote. Change:
+       • the --glow/--bd/--bg/--tagbg/--tagfg theme on .card
+       • the data-name (used to name the exported GIF)
+       • the prefix cf- -> your own unique 2-letter prefix (rule 5!)
+       • the prop, hat, particles, and hero-motion keyframes
+     Note: feet are INSIDE .cf-body; shadow is separate; mug is drawn LAST. -->
+<div class="card" data-name="coffee"
+     style="--glow:rgba(180,120,70,.2);--bd:rgba(180,120,70,.5);--bg:linear-gradient(180deg,#140d06,#080808);--tagbg:rgba(180,120,70,.14);--tagfg:#c8915a">
+  <div class="card-view">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -25 45 45">
+    <defs><style>
+      .cf-body{transform-origin:7.5px 13px;animation:cf-sip 3.4s infinite ease-in-out;}
+      .cf-shad{transform-origin:7.5px 15.5px;animation:cf-shadow 3.4s infinite ease-in-out;}
+      .cf-eye {transform-origin:7.5px 9px;animation:cf-blink 3s infinite;}
+      .cf-steam{opacity:0;animation:cf-steam 2.4s var(--sd,0s) infinite ease-in;}
+      @keyframes cf-sip{0%,55%,100%{transform:rotate(0) translateY(0);}72%{transform:rotate(-7deg) translateY(-1px);}88%{transform:rotate(0) translateY(0);}}
+      @keyframes cf-shadow{0%,100%{transform:scaleX(1);opacity:.5;}72%{transform:scaleX(.93);opacity:.44;}}
+      @keyframes cf-blink{0%,46%,54%,100%{transform:scaleY(1);}50%{transform:scaleY(.1);}}
+      @keyframes cf-steam{0%{opacity:0;transform:translate(0,0) scaleX(1);}30%{opacity:.6;}100%{opacity:0;transform:translate(var(--tx,1px),-8px) scaleX(.5);}}
+    </style></defs>
+
+    <rect class="cf-shad" x="3" y="15" width="9" height="1" fill="#000" opacity=".5"/>
+    <g class="cf-body">
+      <g fill="#DE886D">
+        <rect x="3" y="13" width="1" height="2"/><rect x="5" y="13" width="1" height="2"/>
+        <rect x="9" y="13" width="1" height="2"/><rect x="11" y="13" width="1" height="2"/>
+      </g>
+      <rect x="2" y="6" width="11" height="7" fill="#DE886D"/>
+      <g class="cf-eye" fill="#000"><rect x="4" y="8" width="1" height="2"/><rect x="10" y="8" width="1" height="2"/></g>
+      <rect x="6.4" y="10.8" width="2.2" height="1" rx=".5" fill="#7a2230"/>
+      <!-- arms cupping the mug -->
+      <rect x="0.4" y="10" width="2" height="2.2" rx=".3" fill="#DE886D" transform="rotate(40,1.4,11)"/>
+      <rect x="12.6" y="10" width="2" height="2.2" rx=".3" fill="#DE886D" transform="rotate(-40,13.6,11)"/>
+      <!-- steam particles (behind the mug) -->
+      <g fill="#fff">
+        <rect class="cf-steam" style="--sd:0s;--tx:-1px"   x="5.6" y="8.2" width=".7" height="2.4" rx=".35"/>
+        <rect class="cf-steam" style="--sd:-1.2s;--tx:1px" x="8"   y="8.2" width=".7" height="2.4" rx=".35"/>
+      </g>
+      <!-- mug: drawn LAST so it sits in front -->
+      <g>
+        <path d="M11 11 q2.4 .2 2.4 1.6 q0 1.5 -2.4 1.4" fill="none" stroke="#efe9df" stroke-width=".9"/>
+        <rect x="4" y="10.4" width="7" height="3.6" rx=".7" fill="#efe9df"/>
+        <rect x="4" y="10.4" width="7" height="1" rx=".7" fill="#fff"/>
+        <ellipse cx="7.5" cy="10.7" rx="2.9" ry=".8" fill="#5b3a22"/>
+      </g>
+    </g>
+    </svg>
+  </div>
+  <div class="card-info">
+    <div class="card-emoji">☕</div><div class="card-name">喝咖啡</div>
+    <div class="card-desc">双钳捧杯 · 热气袅袅升腾<br>仰头轻啜 · 提神回血</div>
+    <div class="tag">Coffee</div>
+  </div>
+</div>
+
+<!-- add more <div class="card"> … </div> here -->
+
+</div><!-- /grid -->
+
+<p style="color:#2a2a2a;font-size:.7rem;padding-bottom:8px">纯 SVG + CSS · 像素螃蟹原创动画</p>
+
+</body>
+</html>

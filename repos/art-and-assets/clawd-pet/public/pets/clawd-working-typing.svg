@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -25 45 45" width="500" height="500">
+  <defs>
+    <style>
+      .wty-eyes { animation: wty-read 1.6s infinite linear; }
+      .wty-al { animation: wty-tap 0.2s infinite alternate; }
+      .wty-ar { animation: wty-tap 0.2s infinite alternate-reverse; }
+      .wty-k1, .wty-k2, .wty-k3 { animation: wty-key 0.6s infinite; }
+      .wty-k2 { animation-delay: -0.2s; }
+      .wty-k3 { animation-delay: -0.4s; }
+      .wty-c1, .wty-c2, .wty-c3 { animation: wty-code 2.4s infinite ease-out; }
+      .wty-c2 { animation-delay: -0.8s; }
+      .wty-c3 { animation-delay: -1.6s; }
+      .wty-blink { transform-origin: 7.5px 9px; animation: wty-bl 4s infinite; }
+      @keyframes wty-bl { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+      @keyframes wty-read { 0%, 100% { transform: translateX(-1px); } 90% { transform: translateX(1px); } }
+      @keyframes wty-tap { from { transform: translateY(0); } to { transform: translateY(1px); } }
+      @keyframes wty-key { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+      @keyframes wty-code { 0% { opacity: 0; transform: translateY(3px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-5px); } }
+    </style>
+  </defs>
+  <rect x="-1" y="16" width="17" height="1" fill="#000" opacity="0.5"/>
+  <g class="wty-c1" fill="#26C6DA">
+    <rect x="-5" y="3" width="1" height="1"/>
+    <rect x="-6" y="4" width="1" height="1"/>
+    <rect x="-5" y="5" width="1" height="1"/>
+  </g>
+  <g class="wty-c2" fill="#66BB6A">
+    <rect x="21" y="1" width="1" height="1"/>
+    <rect x="20" y="2" width="1" height="1"/>
+    <rect x="19" y="3" width="1" height="1"/>
+  </g>
+  <g class="wty-c3" fill="#FFCA28">
+    <rect x="-9" y="-3" width="1" height="1"/>
+    <rect x="-8" y="-2" width="1" height="1"/>
+    <rect x="-9" y="-1" width="1" height="1"/>
+  </g>
+  <g fill="#DE886D">
+    <rect x="3" y="13" width="1" height="2"/>
+    <rect x="5" y="13" width="1" height="2"/>
+    <rect x="9" y="13" width="1" height="2"/>
+    <rect x="11" y="13" width="1" height="2"/>
+    <rect x="2" y="6" width="11" height="7"/>
+    <g class="wty-al">
+      <rect x="0" y="10" width="2" height="2"/>
+    </g>
+    <g class="wty-ar">
+      <rect x="13" y="10" width="2" height="2"/>
+    </g>
+  </g>
+  <g class="wty-eyes">
+    <g class="wty-blink" fill="#000">
+      <rect x="4" y="8" width="1" height="2"/>
+      <rect x="10" y="8" width="1" height="2"/>
+    </g>
+  </g>
+  <rect x="-1" y="13" width="17" height="3" fill="#455A64"/>
+  <g fill="#90A4AE">
+    <rect x="0" y="14" width="1" height="1"/>
+    <rect x="2" y="14" width="1" height="1"/>
+    <rect x="4" y="14" width="1" height="1"/>
+    <rect x="6" y="14" width="1" height="1"/>
+    <rect x="8" y="14" width="1" height="1"/>
+    <rect x="10" y="14" width="1" height="1"/>
+    <rect x="12" y="14" width="1" height="1"/>
+    <rect x="14" y="14" width="1" height="1"/>
+  </g>
+  <g fill="#FFF">
+    <rect class="wty-k1" x="4" y="14" width="1" height="1"/>
+    <rect class="wty-k2" x="10" y="14" width="1" height="1"/>
+    <rect class="wty-k3" x="6" y="14" width="1" height="1"/>
+  </g>
+</svg>

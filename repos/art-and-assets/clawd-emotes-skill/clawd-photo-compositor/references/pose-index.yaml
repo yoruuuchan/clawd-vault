@@ -1,0 +1,120 @@
+version: 3
+
+prompt_constants:
+  identity_lock: "照片环境保持写实，但Clawd本身必须严格保持图2中的二维扁平方块风格、轮廓和长宽比例：保留宽矩形身体、左右两只方块手和下方四条短矩形腿，并保持各部件相对尺寸与间距；只允许整体等比缩放和旋转，不要写实化、3D化、圆润化、添加真实材质，或拉伸压扁变形。"
+  proxy_exclusion: "图2中的灰色物体、灰色平台、灰色线条和阴影只用于说明动作与接触关系，不是要加入图1的素材；不要生成、复制或保留它们，请用图1中的真实目标物体替代。"
+
+# Only these positive references may be passed to image generation.
+# Paths are relative to the skill directory.
+poses:
+  a1-front:
+    file: assets/poses/clawd-a1-front.png
+    keywords: [正面, 站着, 站在, front, stand]
+    objects: [desk, floor, platform, open-space]
+    interaction: "正面站在{target}"
+    relation_hint: ""
+
+  a2-threequarter:
+    file: assets/poses/clawd-a2-threequarter.png
+    keywords: [侧一点, 四分之三, 看向, three-quarter, turn]
+    objects: [desk, floor, platform, open-space]
+    interaction: "以四分之三角度站在{target}并看向场景主体"
+    relation_hint: ""
+
+  a3-side:
+    file: assets/poses/clawd-a3-side.png
+    keywords: [侧面, 面向, side, profile]
+    objects: [desk, floor, platform, open-space]
+    interaction: "侧身站在{target}并面向互动对象"
+    relation_hint: ""
+
+  a4-back:
+    file: assets/poses/clawd-a4-back.png
+    keywords: [背面, 背对镜头, 面向屏幕, back]
+    objects: [screen, wall, display, surface]
+    interaction: "背对镜头站在{target}并面向物体"
+    relation_hint: ""
+
+  b3-edge-sit:
+    file: assets/poses/clawd-b3-edge-sit.png
+    keywords: [坐, 坐在边缘, 垂腿, sit, dangle]
+    objects: [edge, shelf, box, device, platform]
+    interaction: "坐在{target}边缘"
+    relation_hint: "让身体落在上沿，腿自然垂在物体前面。"
+
+  b4-peek-edge:
+    file: assets/poses/clawd-b4-peek-edge.png
+    keywords: [探头, 扒边, 躲在后面, peek, peek-over]
+    objects: [computer, box, device, platform, horizontal-edge]
+    interaction: "躲在{target}后面并从边缘探出头"
+    relation_hint: "让物体遮住Clawd下半身，只露出头和扒在边缘上的手。"
+
+  b5-hang:
+    file: assets/poses/clawd-b5-hang.png
+    keywords: [挂, 吊, 扒住上沿, hang, hanging]
+    objects: [screen, shelf, horizontal-edge, rail]
+    interaction: "挂在{target}上沿"
+    relation_hint: "让双手扒住上沿，身体悬挂在物体前面。"
+
+  b6-peek-behind:
+    file: assets/poses/clawd-b6-peek-behind.png
+    keywords: [侧后方探身, 躲在旁边, 从后面探出, peek-behind, corner]
+    objects: [monitor, box, appliance, bottle, vertical-edge]
+    interaction: "躲在{target}侧后方并从旁边探出身"
+    relation_hint: "让物体遮住Clawd的一部分身体，只露出一侧脸和一只手。"
+
+  b7-climb:
+    file: assets/poses/clawd-b7-climb.png
+    keywords: [爬, 攀爬, 贴在墙上, climb]
+    objects: [wall, cabinet, case, vertical-surface]
+    interaction: "攀爬{target}的垂直表面"
+    relation_hint: "让Clawd贴住表面，手脚形成一高一低的攀爬接触。"
+
+  b9-hug:
+    file: assets/poses/clawd-b9-hug.png
+    keywords: [抱, 抱住, 抱着, hug, cuddle]
+    objects: [cable, wire, rod, pipe, bottle, pole]
+    interaction: "在{target}后面抱住它"
+    relation_hint: "让Clawd身体在物体后面，物体挡在身体中央，双手从两侧抱到物体前面。"
+
+  b10-push:
+    file: assets/poses/clawd-b10-push.png
+    keywords: [推, 推动, push]
+    objects: [box, keyboard, device, block]
+    interaction: "用力推动{target}"
+    relation_hint: "让双手抵住物体侧面，身体前倾、后腿蹬地。"
+
+  b12-stand-top:
+    file: assets/poses/clawd-b12-stand-top.png
+    keywords: [站在上面, 站到顶部, stand-on-top]
+    objects: [box, computer, device, shelf, platform]
+    interaction: "站在{target}顶部"
+    relation_hint: "让脚与物体上表面接触。"
+
+  b13-sleep-top:
+    file: assets/poses/clawd-b13-sleep-top.png
+    keywords: [睡, 趴着睡, 休息, sleep, nap]
+    objects: [box, computer, device, shelf, platform]
+    interaction: "趴在{target}顶部睡觉"
+    relation_hint: "让身体贴在物体上表面。"
+
+  b14-tiptoe-reach:
+    file: assets/poses/clawd-b14-tiptoe-reach.png
+    keywords: [踮脚, 伸手够, 够不到, reach, tiptoe]
+    objects: [shelf, switch, handle, tall-object]
+    interaction: "踮脚伸手去够{target}"
+    relation_hint: "让抬起的手接近目标，脚落在下方表面。"
+
+  b15-lean:
+    file: assets/poses/clawd-b15-lean.png
+    keywords: [靠着, 倚着, lean]
+    objects: [box, wall, device, vertical-surface]
+    interaction: "侧身倚靠在{target}上"
+    relation_hint: "让一侧身体和手与物体侧面接触。"
+
+  b16-pull:
+    file: assets/poses/clawd-b16-pull.png
+    keywords: [拉, 拽, 拖, pull, drag]
+    objects: [cable, rope, box, drawer, handle]
+    interaction: "向后用力拉动{target}"
+    relation_hint: "让手与目标连接，身体向后倾并保持脚落地。"

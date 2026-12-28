@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "agyVersion": "2.42.0",
+  "updatedAt": "2026-12-18",
+  "locales": {
+    "zh-CN": {
+      "file": "zh-CN.json",
+      "label": "简体中文",
+      "bundled": true,
+      "dictCount": 2840,
+      "ruleCount": 229,
+      "timeRuleCount": 9,
+      "sentenceCount": 6,
+      "bytes": 207926,
+      "sha256": "1fed3f41c8feee67300b6eaf8648a1dda07c36d33931dd117547fad50c50a292"
+    },
+    "zh-TW": {
+      "file": "zh-TW.json",
+      "label": "繁體中文",
+      "bundled": false,
+      "dictCount": 2840,
+      "ruleCount": 229,
+      "timeRuleCount": 9,
+      "sentenceCount": 6,
+      "bytes": 209679,
+      "sha256": "5f5936961a621266f3ee8a5eedd678bce0bd75fcbc6bb9386f11ddd78e74811c"
+    },
+    "yue": {
+      "file": "yue.json",
+      "label": "粵語",
+      "bundled": false,
+      "dictCount": 2840,
+      "ruleCount": 229,
+      "timeRuleCount": 9,
+      "sentenceCount": 6,
+      "bytes": 206487,
+      "sha256": "d3a9eea86084e1b52b7af3bdf2d86439689fbaec4cbd37c94eca03259b8637e8"
+    },
+    "ja": {
+      "file": "ja.json",
+      "label": "日本語",
+      "bundled": false,
+      "dictCount": 2840,
+      "ruleCount": 229,
+      "timeRuleCount": 9,
+      "sentenceCount": 6,
+      "bytes": 251807,
+      "sha256": "c5546c35945bd90cc2e18da8997a3c0654e8bf7d33146072c55da51e8597af4f"
+    }
+  }
+}

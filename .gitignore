@@ -1,0 +1,13 @@
+# Local-only backups (e.g. repos whose artwork is All Rights Reserved)
+local-only/
+
+# Local caches and temporary sync staging
+_staging_*/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+node_modules/
+.next/
+dist/
+.venv/

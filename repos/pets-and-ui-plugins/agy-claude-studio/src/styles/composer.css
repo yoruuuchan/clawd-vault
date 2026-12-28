@@ -1,0 +1,1351 @@
+
+/* ── 5. Composer Restyle (Home & Conversation — matches Figure 1) ───────── */
+/* Hide antigravity-token-hud duplicate bars when our clean Claude composer is active */
+html[data-ag-cs-style][data-ag-cs-composer="on"] :is(.ag-th-top-bar, .ag-th-bottom-bar, .ag-th-rim-progress, .ag-th-footer-chip) {
+  display: none !important;
+}
+
+/* Strip outer border shell around composer */
+html[data-ag-cs-style][data-ag-cs-composer="on"] #antigravity\.agentSidePanelInputBox {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+/* Home top workspace/environment bar -> crisp 28px hairline pills above input box */
+html[data-ag-cs-style][data-ag-cs-composer="on"] #antigravity\.agentSidePanelInputBox [data-testid="input-box-bottom-toolbar"] {
+  padding: 0 0 8px 0 !important;
+  gap: 8px !important;
+  justify-content: flex-start !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] #antigravity\.agentSidePanelInputBox [data-testid="input-box-bottom-toolbar"] .ml-auto {
+  margin-left: 0 !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] #antigravity\.agentSidePanelInputBox [data-testid="input-box-bottom-toolbar"] > div > div > div {
+  gap: 8px !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] #antigravity\.agentSidePanelInputBox [data-testid="input-box-bottom-toolbar"] button {
+  box-sizing: border-box !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--ag-cs-pill-border, var(--ag-cs-border-2)) !important;
+  background: var(--ag-cs-pill-bg) !important;
+  color: var(--foreground) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  gap: 6px !important;
+  transition: background-color 120ms ease, border-color 120ms ease !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] #antigravity\.agentSidePanelInputBox [data-testid="input-box-bottom-toolbar"] button > svg + span + svg:last-child {
+  display: none !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] #antigravity\.agentSidePanelInputBox [data-testid="input-box-bottom-toolbar"] button:hover {
+  background: var(--ag-cs-hover-wash) !important;
+  border-color: var(--ag-cs-focus-ring) !important;
+}
+
+/* Surface composer card becomes transparent wrapper separating input box & bottom row */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card {
+  --ag-cs-composer-gap: 6px;
+  --ag-cs-composer-footer-h: 28px;
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: var(--ag-cs-composer-gap) !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+/* Maximized side panel: Antigravity renders a single-line collapsed floating composer pill whose
+   own `.surface-composer-card` carries the pill chrome. Keep that native pill look instead of the
+   transparent two-tier wrapper above (no `:has()`). Inner box reset lives after Section 13 glass
+   rules so dark-host / `:focus-within` glass halos never override it. */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-floating-composer-pill > .surface-composer-card,
+html[data-ag-cs-style][data-ag-cs-composer="on"] [data-testid="aux-pane-floating-composer"][data-mode="collapsed"] > .surface-composer-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  background: var(--ag-cs-composer-bg) !important;
+  border: 1px solid var(--ag-cs-border-2) !important;
+  border-radius: 21px !important;
+  padding: 0 6px 0 14px !important;
+  gap: 6px !important;
+  overflow: hidden !important;
+}
+
+/* Align v2.37.0 drag-over highlight (sidebar conversation mention & media drop) with Tier-1 rounded input box */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card > [data-testid="input-card-drag-highlight"] {
+  border-radius: 14px !important;
+  bottom: calc(var(--ag-cs-composer-footer-h, 28px) + var(--ag-cs-composer-gap, 6px)) !important;
+}
+
+/* Align v2.38.0 seasonal snow & frost overlays with Tier-1 rounded input box under multi-tier composerRestyle
+   (adapted from 0DNANCY/agy-claude-style, Copyright (c) 2026 0DNANCY, MIT License) */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer > [data-testid="holiday-snow-overlay"] {
+  top: var(--ag-cs-snow-top, 0px) !important;
+  bottom: var(--ag-cs-snow-bottom, calc(var(--ag-cs-composer-footer-h, 28px) + var(--ag-cs-composer-gap, 6px))) !important;
+  overflow: visible !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card > [data-testid="holiday-frost-overlay"] {
+  border-radius: 14px !important;
+  top: var(--ag-cs-frost-top, 0px) !important;
+  bottom: var(--ag-cs-frost-bottom, calc(var(--ag-cs-composer-footer-h, 28px) + var(--ag-cs-composer-gap, 6px))) !important;
+  z-index: 1 !important;
+}
+/* Collapsed floating composer pill has no Tier-2 footer below: restore full-pill seasonal overlay bounds */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-floating-composer-pill > [data-testid="holiday-snow-overlay"],
+html[data-ag-cs-style][data-ag-cs-composer="on"] [data-testid="aux-pane-floating-composer"][data-mode="collapsed"] > [data-testid="holiday-snow-overlay"] {
+  top: 0 !important;
+  bottom: 0 !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-floating-composer-pill > .surface-composer-card > [data-testid="holiday-frost-overlay"],
+html[data-ag-cs-style][data-ag-cs-composer="on"] [data-testid="aux-pane-floating-composer"][data-mode="collapsed"] > .surface-composer-card > [data-testid="holiday-frost-overlay"] {
+  border-radius: inherit !important;
+  top: 0 !important;
+  bottom: 0 !important;
+}
+/* Cross-polarity theme adaptation: keep seasonal snow & frost legible when Studio palette polarity differs from host */
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-host-theme="light"][data-ag-cs-palette$="-dark"] .surface-composer > [data-testid="holiday-snow-overlay"] > canvas,
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-host-theme="light"][data-ag-cs-palette$="-dark"] .surface-composer-card > [data-testid="holiday-frost-overlay"] > canvas {
+  filter: brightness(1.38) contrast(1.06) !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-host-theme="dark"]:not([data-ag-cs-palette="host"]):not([data-ag-cs-palette$="-dark"]) .surface-composer > [data-testid="holiday-snow-overlay"] > canvas,
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-host-theme="dark"]:not([data-ag-cs-palette="host"]):not([data-ag-cs-palette$="-dark"]) .surface-composer-card > [data-testid="holiday-frost-overlay"] > canvas {
+  filter: brightness(0.72) sepia(0.28) hue-rotate(175deg) saturate(2.4) !important;
+}
+
+/* Tier 1: Rounded input box (+ on left, voice/mic + send/cancel on right inside pill) */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card > div.relative.w-full {
+  position: relative !important;
+  background: var(--ag-cs-composer-bg) !important;
+  border: 1px solid var(--ag-cs-border-2) !important;
+  border-radius: 14px !important;
+  padding: 6px 104px 6px 40px !important;
+  box-sizing: border-box !important;
+  box-shadow: var(--ag-cs-composer-shadow) !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card > div.relative.w-full p.pointer-events-none {
+  line-height: 22px !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card:focus-within > div.relative.w-full {
+  border-color: var(--ag-cs-focus-ring) !important;
+  box-shadow: 0 0 0 1px var(--ag-cs-focus-halo), var(--ag-cs-composer-shadow) !important;
+}
+
+/* Studio placeholder override via ::before so React/i18n text nodes are untouched */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card p[data-ag-cs-placeholder] {
+  color: transparent !important;
+  opacity: 1 !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card p[data-ag-cs-placeholder]::before {
+  content: attr(data-ag-cs-placeholder);
+  color: var(--placeholder);
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+html[data-ag-cs-style] .surface-composer-card .ag-cs-compact-hint {
+  position: absolute !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  z-index: 1 !important;
+  display: block !important;
+  color: var(--placeholder, var(--muted-foreground, #8e94a0)) !important;
+  opacity: 0.78 !important;
+  font-family: var(--font-sans, system-ui, sans-serif) !important;
+  font-size: 13.5px !important;
+  line-height: 22px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card [data-lexical-editor="true"] {
+  min-height: 38px !important;
+  font-size: 14px !important;
+  line-height: 22px !important;
+}
+
+/* Quiet return ↵ hint when empty & Antigravity swaps send-button for voice-live-pill */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card:not(:has([data-testid="send-button"], [data-testid="input-cancel-button"])) > div.relative.w-full::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 18px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  background: var(--placeholder);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M8 3.75h5.25v7H3M6 7.75l-3 3 3 3'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M8 3.75h5.25v7H3M6 7.75l-3 3 3 3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Send button & Cancel button: stay inline inside the Tier-1 right action cluster */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card [data-testid="send-button"],
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card [data-testid="input-cancel-button"] {
+  position: static !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--foreground) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card [data-testid="send-button"]:disabled {
+  color: var(--placeholder) !important;
+  opacity: 0.75 !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card [data-testid="send-button"]:not(:disabled):hover,
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card [data-testid="input-cancel-button"]:hover {
+  background: var(--ag-cs-hover-wash) !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card [data-testid="send-button"] svg {
+  display: none !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] .surface-composer-card [data-testid="send-button"]::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M8 3.75h5.25v7H3M6 7.75l-3 3 3 3'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='miter'%3E%3Cpath d='M8 3.75h5.25v7H3M6 7.75l-3 3 3 3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Tier 2: Footer controls directly on canvas below Tier 1.
+   position: relative lets Tier-1 inline buttons (+ on left, mic/voice/send on right) anchor
+   precisely to the top edge of the footer (6px below Tier 1), immune to top/bottom HUD bars. */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer {
+  position: relative !important;
+  height: var(--ag-cs-composer-footer-h, 28px) !important;
+  min-height: var(--ag-cs-composer-footer-h, 28px) !important;
+  padding: 0 2px !important;
+  gap: 5px !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Flatten inner wrappers cleanly without touching React nodes */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(1),
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(1) > div.flex,
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(1) > div.flex > div.flex,
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(2) {
+  display: contents !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(1) > input[type="file"] {
+  display: none !important;
+}
+
+/* Claude layout footer order: [Stats (optional)] ... [✦] [Model Effort] [协作] [Perm/Turbo] [CtxRing] */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="permissions-selector-trigger"] {
+  order: 9 !important;
+  height: 24px !important;
+  padding: 0 6px !important;
+  border-radius: 7px !important;
+  font-size: 12.5px !important;
+  line-height: 1 !important;
+  color: var(--secondary-foreground) !important;
+  background: transparent !important;
+  flex-shrink: 0 !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="permissions-selector-trigger"]:hover {
+  background: var(--ag-cs-hover-wash) !important;
+  color: var(--foreground) !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="permissions-selector-trigger"] svg:last-child {
+  display: none !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="permissions-selector-trigger"] > span {
+  text-box: normal !important;
+  text-box-trim: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  line-height: 1 !important;
+}
+
+/* Antigravity v2.38+ native Context and quota indicator: keep anchored on right (between Turbo & Studio ring) */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="context-usage-indicator"] {
+  order: 10 !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+  color: var(--secondary-foreground) !important;
+  background: transparent !important;
+  flex-shrink: 0 !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="context-usage-indicator"]:hover {
+  background: var(--ag-cs-hover-wash) !important;
+  color: var(--foreground) !important;
+}
+
+/* Plan A deduplication: hide duplicate native context ring when Studio ring owns it */
+html[data-ag-cs-style][data-ag-cs-native-ctx-ring="hide"] .agy-composer-footer [data-testid="context-usage-indicator"] {
+  display: none !important;
+}
+
+/* Only during Studio's synthetic refresh. The real, attributed host panel
+   stays mounted to start its own query; other panes and manual openings do not hide. */
+html[data-ag-cs-style] [data-testid="context-usage-panel"][data-ag-cs-native-quiet="1"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* The native button owns focus, popover opening and quota refresh. Its label
+   stays generated content, never a child of the React-managed indicator. */
+html[data-ag-cs-style][data-ag-cs-native-ctx-ring="show"] .agy-composer-footer [data-testid="context-usage-indicator"][data-ag-cs-native-ctx-pct] {
+  width: auto !important;
+  padding-inline: 4px !important;
+  white-space: nowrap;
+}
+html[data-ag-cs-style][data-ag-cs-native-ctx-ring="show"] .agy-composer-footer [data-testid="context-usage-indicator"][data-ag-cs-native-ctx-pct]::after {
+  content: attr(data-ag-cs-native-ctx-pct);
+  margin-inline-start: 3px;
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+html[data-ag-cs-style][data-ag-cs-native-ctx-ring="show"] .agy-composer-footer [data-testid="context-usage-indicator"][data-ag-cs-native-ctx-level="warn"] {
+  color: var(--ag-cs-quota-warn, #9a5b13) !important;
+}
+html[data-ag-cs-style][data-ag-cs-native-ctx-ring="show"] .agy-composer-footer [data-testid="context-usage-indicator"][data-ag-cs-native-ctx-level="danger"] {
+  color: var(--ag-cs-quota-danger, #b43c40) !important;
+}
+html[data-ag-cs-style][data-ag-cs-native-ctx-ring="show"] [data-testid="context-usage-panel"] > .ag-cs-native-compact {
+  display: block;
+  order: 99;
+  margin-block-start: 6px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--secondary-foreground);
+  font: inherit;
+  cursor: pointer;
+}
+html[data-ag-cs-style][data-ag-cs-native-ctx-ring="show"] [data-testid="context-usage-panel"] > .ag-cs-native-compact:hover {
+  background: var(--ag-cs-hover-wash);
+  color: var(--foreground);
+}
+
+/* "+" Add context button: pinned inside Tier 1 left edge (Claude layout) */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(1) > button[aria-haspopup="menu"] {
+  position: absolute !important;
+  left: 10px !important;
+  bottom: calc(100% + 18px) !important;
+  z-index: 6 !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--secondary-foreground) !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(1) > button[aria-haspopup="menu"]:hover {
+  background: var(--ag-cs-hover-wash) !important;
+  color: var(--foreground) !important;
+}
+
+/* Any environment / agent selector inside footer */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(1) > div.flex > button,
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(1) > div.flex > div:not(.flex) {
+  order: 3 !important;
+}
+
+/* Mic, Voice & Send/Cancel action cluster: pinned inside Tier 1 right edge (Claude layout) */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(2) > div.flex {
+  position: absolute !important;
+  right: 38px !important;
+  bottom: calc(100% + 18px) !important;
+  z-index: 6 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(2) > div.flex:has([data-testid="send-button"], [data-testid="input-cancel-button"]) {
+  right: 10px !important;
+  bottom: calc(100% + 18px) !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="voice-live-pill"] {
+  height: 28px !important;
+  width: 28px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--muted-foreground) !important;
+  border-radius: 7px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="voice-live-pill"]:hover {
+  background: var(--ag-cs-hover-wash) !important;
+  color: var(--foreground) !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="voice-live-pill"] > span:nth-child(2) {
+  width: 28px !important;
+  height: 28px !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="voice-live-pill"] svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: block !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="voice-start-button"] {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-tooltip-id="input-send-button-record-tooltip"] {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--muted-foreground) !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-tooltip-id="input-send-button-record-tooltip"]:hover {
+  background: var(--ag-cs-hover-wash) !important;
+  color: var(--foreground) !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-tooltip-id="input-send-button-record-tooltip"] svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+/* Inline stats in conversation footer */
+.ag-cs-inline-stats {
+  order: 4;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: 2px;
+  padding: 0 6px;
+  height: 24px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.ag-cs-inline-stats:hover {
+  background: var(--ag-cs-hover-wash);
+  color: var(--foreground);
+}
+.ag-cs-inline-stats strong {
+  font-weight: 500;
+  color: var(--secondary-foreground);
+}
+/* Optional 3-tier 5-minute Prompt Cache TTL freshness color (cacheTtlHint: true)
+   Adapted from WhiteBr1ck/agy-powertools (Copyright (c) 2026 WhiteBr1ck and contributors, MIT License). */
+.ag-cs-inline-stats .ag-cs-stat-cache {
+  transition: color 180ms ease;
+}
+.ag-cs-inline-stats .ag-cs-stat-cache[data-ag-cs-cache-ttl="hot"] {
+  color: #16a34a !important;
+  font-weight: 500;
+}
+.ag-cs-inline-stats .ag-cs-stat-cache[data-ag-cs-cache-ttl="warn"] {
+  color: var(--ag-cs-warn-fg, #b45309) !important;
+  font-weight: 600;
+}
+.ag-cs-inline-stats .ag-cs-stat-cache[data-ag-cs-cache-ttl="cold"] {
+  color: #dc3c3d !important;
+  font-weight: 600;
+}
+html[data-ag-cs-style][data-ag-cs-palette="host"][data-ag-cs-host-theme="dark"] .ag-cs-inline-stats .ag-cs-stat-cache[data-ag-cs-cache-ttl="hot"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] .ag-cs-inline-stats .ag-cs-stat-cache[data-ag-cs-cache-ttl="hot"] {
+  color: #34d399 !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette="host"][data-ag-cs-host-theme="dark"] .ag-cs-inline-stats .ag-cs-stat-cache[data-ag-cs-cache-ttl="warn"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] .ag-cs-inline-stats .ag-cs-stat-cache[data-ag-cs-cache-ttl="warn"] {
+  color: #fbb315 !important;
+}
+html[data-ag-cs-style][data-ag-cs-palette="host"][data-ag-cs-host-theme="dark"] .ag-cs-inline-stats .ag-cs-stat-cache[data-ag-cs-cache-ttl="cold"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] .ag-cs-inline-stats .ag-cs-stat-cache[data-ag-cs-cache-ttl="cold"] {
+  color: #f87171 !important;
+}
+html[data-ag-cs-hud-polish="on"] .ag-cs-inline-stats {
+  gap: 10px;
+  margin-left: 0;
+  padding: 0 4px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  line-height: 1;
+  text-overflow: clip;
+}
+:where(html[data-ag-cs-hud-polish="on"] .ag-cs-inline-stats > span) {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.ag-cs-stat-ico {
+  display: inline-flex;
+  align-items: center;
+}
+.ag-cs-stat-svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transform: translateY(-0.5px);
+}
+.ag-cs-stat-svg.is-speed { color: #f59e0b; opacity: 0.88; }
+.ag-cs-stat-svg.is-cache { color: #34d399; opacity: 0.84; }
+.ag-cs-inline-stats .ag-cs-stat-cache[data-ag-cs-cache-ttl] .ag-cs-stat-svg.is-cache {
+  color: currentColor;
+}
+
+/* Orchestrator quick toggle chip — pinned between model selector and right context ring (0px jump!) */
+.ag-cs-orch-switch {
+  order: 8;
+  margin-left: 2px;
+  margin-right: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  height: 26px;
+  padding: 0 5.5px;
+  border-radius: 6px;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--secondary-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.ag-cs-orch-switch:hover {
+  background: var(--ag-cs-hover-wash) !important;
+  color: var(--foreground);
+}
+.ag-cs-orch-switch.is-active {
+  background: color-mix(in srgb, #d97757 12%, transparent) !important;
+  color: #d97757 !important;
+  font-weight: 600;
+}
+.ag-cs-orch-switch.is-active:hover {
+  background: color-mix(in srgb, #d97757 18%, transparent) !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-orch-switch {
+  margin-left: 0;
+  margin-right: 0;
+  gap: 4px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 7px;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-orch-switch.is-active {
+  background: color-mix(in srgb, #d97757 13%, transparent) !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-orch-switch.is-active:hover {
+  background: color-mix(in srgb, #d97757 20%, transparent) !important;
+}
+.ag-cs-orch-switch.is-disabled,
+.ag-cs-orch-switch[aria-disabled="true"] {
+  opacity: 0.42 !important;
+  cursor: not-allowed !important;
+}
+.ag-cs-orch-switch.is-disabled:hover,
+.ag-cs-orch-switch[aria-disabled="true"]:hover {
+  background: transparent !important;
+  color: var(--secondary-foreground);
+}
+.ag-cs-orch-switch.is-active.is-disabled:hover,
+.ag-cs-orch-switch.is-active[aria-disabled="true"]:hover {
+  background: color-mix(in srgb, #d97757 12%, transparent) !important;
+  color: #d97757 !important;
+}
+.ag-cs-orch-switch.is-inline {
+  order: initial;
+  margin-left: 0;
+  margin-right: 2px;
+}
+.ag-cs-orch-ico {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  opacity: 0.78;
+}
+.ag-cs-orch-switch.is-active .ag-cs-orch-ico {
+  opacity: 1;
+}
+.ag-cs-orch-lbl {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: 0.01em;
+}
+/* Docked reasoning-effort trigger: soft-tinted official pill right after Orch */
+.ag-cs-effort-switch {
+  --ag-cs-effort-pill: var(--ag-cs-effort-high, #d97757);
+  order: 8; /* same slot as .ag-cs-orch-switch; DOM order places it right after Orch */
+  margin-left: 0;
+  margin-right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 0 !important;
+  background: color-mix(in srgb, var(--ag-cs-effort-pill) 13%, transparent) !important;
+  box-shadow: none !important;
+  color: var(--ag-cs-effort-pill) !important;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.ag-cs-effort-switch:hover,
+.ag-cs-effort-switch.is-open {
+  background: color-mix(in srgb, var(--ag-cs-effort-pill) 20%, transparent) !important;
+}
+.ag-cs-effort-switch.is-disabled,
+.ag-cs-effort-switch[aria-disabled="true"] {
+  opacity: 0.42 !important;
+  cursor: not-allowed !important;
+}
+.ag-cs-effort-switch.is-disabled:hover,
+.ag-cs-effort-switch[aria-disabled="true"]:hover {
+  background: color-mix(in srgb, var(--ag-cs-effort-pill) 10%, transparent) !important;
+}
+.ag-cs-effort-switch[data-ag-cs-effort-tier="low"] { --ag-cs-effort-pill: var(--ag-cs-effort-low); }
+.ag-cs-effort-switch[data-ag-cs-effort-tier="medium"] { --ag-cs-effort-pill: var(--ag-cs-effort-med); }
+.ag-cs-effort-switch[data-ag-cs-effort-tier="high"] { --ag-cs-effort-pill: var(--ag-cs-effort-high); }
+.ag-cs-effort-switch[data-ag-cs-effort-tier="xhigh"],
+.ag-cs-effort-switch[data-ag-cs-effort-tier="max"],
+.ag-cs-effort-switch[data-ag-cs-effort-tier="extra"] { --ag-cs-effort-pill: var(--ag-cs-effort-xhigh); }
+html[data-ag-cs-effort-accent="off"] .ag-cs-effort-switch {
+  background: var(--ag-cs-pill-bg) !important;
+  color: var(--secondary-foreground) !important;
+}
+html[data-ag-cs-effort-accent="off"] .ag-cs-effort-switch:hover,
+html[data-ag-cs-effort-accent="off"] .ag-cs-effort-switch.is-open {
+  background: var(--ag-cs-hover-wash) !important;
+  color: var(--foreground) !important;
+}
+.ag-cs-effort-ico {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+.ag-cs-effort-switch-val {
+  font-weight: 600;
+}
+.ag-cs-orch-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.28;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+.ag-cs-orch-switch.is-active .ag-cs-orch-dot {
+  opacity: 1;
+  transform: scale(1.1);
+}
+.ag-cs-ps-orch-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--ps-outline) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ps-text-var);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.ag-cs-ps-orch-toggle:hover {
+  background: var(--ps-hover) !important;
+  color: var(--ps-text);
+}
+.ag-cs-ps-orch-toggle.is-active {
+  border-color: var(--ps-accent) !important;
+  background: color-mix(in srgb, var(--ps-accent) 16%, transparent) !important;
+  color: var(--ps-text);
+  font-weight: 600;
+}
+.ag-cs-ps-orch-toggle .ag-cs-ps-orch-label {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+.ag-cs-ps-orch-toggle.is-active .ag-cs-orch-dot {
+  opacity: 1;
+  background: var(--ps-accent);
+  transform: scale(1.1);
+}
+
+/* Model selector: right-aligned, clean text, chevron hidden, effort colored */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer > div:nth-child(1) > div.flex > div.flex > div.no-focus-agent-input {
+  order: 7 !important;
+  margin-left: auto !important;
+  flex: 0 1 auto !important;
+  min-width: 72px !important;
+}
+
+html[data-ag-cs-style]:is([data-ag-cs-composer="on"], [data-ag-cs-effort-slider="on"]) [data-testid="model-selector-trigger"] {
+  position: relative !important;
+  isolation: isolate !important;
+  height: 26px !important;
+  padding: 0 6px !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="model-selector-trigger"] {
+  height: 24px !important;
+  border-radius: 7px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: var(--foreground) !important;
+  gap: 5px !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-testid="model-selector-trigger"][data-ag-cs-has-effort="1"] {
+  padding: 0 2px 0 6px !important;
+}
+html[data-ag-cs-style]:is([data-ag-cs-composer="on"], [data-ag-cs-effort-slider="on"]) [data-testid="model-selector-trigger"]:hover {
+  background: transparent !important;
+}
+html[data-ag-cs-style]:is([data-ag-cs-composer="on"], [data-ag-cs-effort-slider="on"]) [data-testid="model-selector-trigger"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: var(--ag-cs-effort-cut, 0px);
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 6px;
+  background: transparent;
+  transition: background-color 140ms ease;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="model-selector-trigger"]::before {
+  border-radius: 7px;
+}
+/* Icons adapted from Lucide (https://lucide.dev), ISC License */
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-testid="model-selector-trigger"][data-ag-cs-orch-compact="1"]::after,
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-testid="model-selector-trigger"][data-ag-cs-orch-trigger-icon="1"]::after,
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-ag-cs-orch-menu-icon="1"],
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-ag-cs-orch-menu-item="inline"]::before,
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-ag-cs-orch-menu-item="inset"]::before {
+  background: #e08261;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Ccircle cx='19' cy='5' r='2'/%3E%3Ccircle cx='5' cy='19' r='2'/%3E%3Cpath d='M10.4 21.9a10 10 0 0 0 9.941-15.416'/%3E%3Cpath d='M13.5 2.1a10 10 0 0 0-9.841 15.416'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Ccircle cx='19' cy='5' r='2'/%3E%3Ccircle cx='5' cy='19' r='2'/%3E%3Cpath d='M10.4 21.9a10 10 0 0 0 9.941-15.416'/%3E%3Cpath d='M13.5 2.1a10 10 0 0 0-9.841 15.416'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-testid="model-selector-trigger"][data-ag-cs-orch-compact="1"]::after,
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-testid="model-selector-trigger"][data-ag-cs-orch-trigger-icon="1"]::after {
+  content: "";
+  order: -1;
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-ag-cs-orch-menu-icon="1"] {
+  min-width: 13px;
+  min-height: 13px;
+  flex-shrink: 0;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-ag-cs-orch-menu-item="inline"]::before {
+  content: "";
+  order: -1;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-ag-cs-orch-menu-item="inset"] {
+  position: relative;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-ag-cs-orch-menu-item="inset"]::before {
+  content: "";
+  position: absolute;
+  left: var(--ag-cs-orch-ico-left, 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+html[data-ag-cs-style]:is([data-ag-cs-composer="on"], [data-ag-cs-effort-slider="on"]) [data-testid="model-selector-trigger"]:not(:disabled):not([aria-disabled="true"]):hover:not(:has([data-ag-cs-effort]:hover)),
+html[data-ag-cs-style]:is([data-ag-cs-composer="on"], [data-ag-cs-effort-slider="on"]) .agy-composer-footer[data-ag-cs-periodic-open="1"] [data-testid="model-selector-trigger"],
+html[data-ag-cs-style]:is([data-ag-cs-composer="on"], [data-ag-cs-effort-slider="on"]) [data-testid="model-selector-trigger"][data-ag-cs-periodic-open="1"] {
+  color: var(--foreground) !important;
+}
+html[data-ag-cs-style]:is([data-ag-cs-composer="on"], [data-ag-cs-effort-slider="on"]) [data-testid="model-selector-trigger"]:not(:disabled):not([aria-disabled="true"]):hover:not(:has([data-ag-cs-effort]:hover))::before,
+html[data-ag-cs-style]:is([data-ag-cs-composer="on"], [data-ag-cs-effort-slider="on"]) .agy-composer-footer[data-ag-cs-periodic-open="1"] [data-testid="model-selector-trigger"]::before,
+html[data-ag-cs-style]:is([data-ag-cs-composer="on"], [data-ag-cs-effort-slider="on"]) [data-testid="model-selector-trigger"][data-ag-cs-periodic-open="1"]::before {
+  background: var(--ag-cs-hover-wash) !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="model-selector-trigger"] > svg:not([data-testid="model-selector-icon"]) {
+  display: none !important;
+}
+/* Neutralize Antigravity's native text-box: trim-both cap alphabetic and my-[calc((1lh-1cap)/2)]
+   so the line-box stays vertically centered instead of pinning text to the top edge. */
+html[data-ag-cs-style]:is([data-ag-cs-composer="on"], [data-ag-cs-effort-slider="on"]) [data-testid="model-selector-trigger"] > span {
+  height: 26px !important;
+  line-height: 26px !important;
+  text-box: normal !important;
+  text-box-trim: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="model-selector-trigger"] > span {
+  height: 24px !important;
+  line-height: 24px !important;
+}
+
+/* Hide ONLY the tagged native effort suffix span while the docked Effort pill owns the tier display. */
+html[data-ag-cs-style][data-ag-cs-composer="on"] [data-testid="model-selector-trigger"][data-ag-cs-effort-docked="1"] [data-ag-cs-effort-dock-hidden="1"] {
+  display: none !important;
+}
+
+/* Hide the redundant "Orchestrator" text prefix while the Orch switch sits beside the model name.
+   The host label text node stays untouched; only its font-size is collapsed. */
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-testid="model-selector-trigger"][data-ag-cs-orch-compact="1"] > [data-testid="model-selector-trigger-label"] {
+  font-size: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-orch-icon="on"] [data-testid="model-selector-trigger"][data-ag-cs-orch-compact="1"] > [data-testid="model-selector-trigger-label"] > span {
+  font-size: 12.5px !important;
+  /* Use the full label line box so ellipsis clipping leaves room for descenders. */
+  line-height: inherit !important;
+  opacity: 1 !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Effort level colors & interactive effort badge pill.
+   Keep display: inline (NOT inline-flex) so Chromium's text-overflow: ellipsis on the parent
+   span truncates smoothly character-by-character instead of hiding the entire span atomically. */
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-ag-cs-effort] {
+  opacity: 1 !important;
+  font-weight: 600;
+  display: inline;
+  padding: 5px 7px 5px 4px;
+  margin-left: 10px !important;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-ag-cs-effort]:hover {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent);
+}
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-testid="model-selector-trigger"]:disabled [data-ag-cs-effort],
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-testid="model-selector-trigger"][aria-disabled="true"] [data-ag-cs-effort] {
+  cursor: not-allowed !important;
+  opacity: 0.65 !important;
+  filter: saturate(0.35);
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-testid="model-selector-trigger"]:disabled [data-ag-cs-effort]:hover,
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-testid="model-selector-trigger"][aria-disabled="true"] [data-ag-cs-effort]:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-ag-cs-effort="low"] { color: var(--ag-cs-effort-low) !important; }
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-ag-cs-effort="medium"] { color: var(--ag-cs-effort-med) !important; }
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-ag-cs-effort="high"] { color: var(--ag-cs-effort-high) !important; }
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-ag-cs-effort="xhigh"],
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-ag-cs-effort="max"],
+html[data-ag-cs-style][data-ag-cs-effort-slider="on"] [data-ag-cs-effort="extra"] { color: var(--ag-cs-effort-xhigh) !important; }
+
+/* Context meter mini ring on far right (conversation mode) */
+.ag-cs-context-ring {
+  order: 11;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--secondary-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-context-ring {
+  height: 24px;
+  border-radius: 7px;
+  line-height: 1;
+}
+.ag-cs-context-ring:hover {
+  background: var(--ag-cs-hover-wash);
+  color: var(--foreground);
+}
+.ag-cs-context-ring svg {
+  width: 14px;
+  height: 14px;
+  transform: rotate(-90deg);
+}
+.ag-cs-context-ring[data-ring-dual="1"] svg {
+  width: 18px;
+  height: 18px;
+}
+html[data-ag-cs-quota-ring-style="apple"] .ag-cs-context-ring[data-ring-dual="1"] svg {
+  width: 22px;
+  height: 22px;
+}
+.ag-cs-ctx-quota-top svg,
+.ag-cs-hud-quota-pill svg {
+  flex: none;
+  transform: rotate(-90deg);
+}
+.ag-cs-context-ring[data-ctx-low="warn"] {
+  background: transparent;
+  color: var(--ag-cs-warn-fg, #9a5b13);
+}
+.ag-cs-context-ring[data-ctx-low="danger"] {
+  background: rgba(220, 60, 61, 0.16);
+  color: #f87171;
+  box-shadow: 0 0 0 1px rgba(220, 60, 61, 0.35);
+}
+
+/* Standalone animated icon-only /compact button — docks seamlessly onto the context ring as a unified capsule */
+.ag-cs-compact-pill {
+  --ag-cs-cp-accent: var(--ag-cs-accent, #d97757);
+  order: 12;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin-left: 2px;
+  margin-right: 0;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--secondary-foreground);
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+  transition: width 210ms cubic-bezier(0.22, 1, 0.36, 1), margin-left 210ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 180ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Order matching so the docked /compact wing always sits immediately to the right of its host context ring */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-compact-dock="native"] {
+  order: 10;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-ring-order="studio-left"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-compact-dock="native"] {
+  order: 11;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-compact-dock="studio"] {
+  order: 11;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-ring-order="studio-left"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-compact-dock="studio"] {
+  order: 10;
+}
+/* Collapsed resting state when docked to a ring: zero visual footprint, zero stray icon */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-compact-dock="native"],
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-compact-dock="studio"] {
+  width: 0;
+  min-width: 0;
+  margin-left: -5px;
+  border-width: 0;
+  border-radius: 0 999px 999px 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-compact-dock="native"],
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-compact-dock="studio"] {
+  margin-left: -2px;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-compact-dock="native"] .ag-cs-compact-pill-ico,
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-compact-dock="studio"] .ag-cs-compact-pill-ico {
+  transform: translateX(-5px) scale(0.84);
+  transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+/* Unified docked capsule: stays gently visible by default and brightens on hover or high context */
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="context-usage-indicator"][data-ag-cs-ctx-dock="open"],
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-context-ring[data-ag-cs-ctx-dock="open"] {
+  border-radius: 999px 0 0 999px !important;
+  background: color-mix(in srgb, var(--foreground) 3.5%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--ag-cs-border-1) 85%, transparent) !important;
+  border-right-width: 0 !important;
+  padding-inline: 7px 6px !important;
+  box-sizing: border-box !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="context-usage-indicator"][data-ag-cs-ctx-dock="open"]:hover,
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-context-ring[data-ag-cs-ctx-dock="open"]:hover {
+  background: var(--ag-cs-hover-wash) !important;
+  color: var(--foreground) !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-ctx-dock="open"] {
+  width: 26px;
+  padding: 0 1px 0 0;
+  border-width: 1px;
+  border-style: solid;
+  opacity: 1;
+  overflow: visible;
+  pointer-events: auto;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer .ag-cs-compact-pill[data-ag-cs-ctx-dock="open"] .ag-cs-compact-pill-ico {
+  transform: translateX(0) scale(1);
+  opacity: 0.78;
+}
+:where(html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer) .ag-cs-compact-pill[data-ag-cs-ctx-dock="open"] {
+  border-color: color-mix(in srgb, var(--ag-cs-border-1) 85%, transparent);
+  border-left-color: color-mix(in srgb, var(--foreground) 10%, transparent);
+  background: color-mix(in srgb, var(--foreground) 3.5%, transparent);
+}
+:where(html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer) .ag-cs-compact-pill[data-ag-cs-ctx-dock="open"]:hover {
+  background: color-mix(in srgb, var(--ag-cs-cp-accent) 13%, var(--ag-cs-hover-wash));
+  border-color: color-mix(in srgb, var(--ag-cs-cp-accent) 34%, var(--ag-cs-border-1));
+  color: var(--ag-cs-cp-accent);
+}
+.ag-cs-compact-pill:hover {
+  background: var(--ag-cs-hover-wash);
+  border-color: var(--ag-cs-border-1);
+  color: var(--foreground);
+}
+.ag-cs-compact-pill:active {
+  transform: scale(0.95);
+}
+.ag-cs-compact-pill:focus-visible {
+  outline: 2px solid var(--ag-cs-cp-accent);
+  outline-offset: 1px;
+}
+.ag-cs-compact-pill-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: opacity 160ms ease;
+}
+.ag-cs-compact-pill:hover .ag-cs-compact-pill-ico,
+.ag-cs-compact-pill:focus-visible .ag-cs-compact-pill-ico,
+.ag-cs-compact-pill[data-ctx-low] .ag-cs-compact-pill-ico,
+.ag-cs-compact-pill[data-ag-cs-compact-state] .ag-cs-compact-pill-ico {
+  opacity: 1;
+}
+.ag-cs-compact-pill-ico svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  overflow: visible;
+}
+.ag-cs-cp-top,
+.ag-cs-cp-mid,
+.ag-cs-cp-bot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+/* Inward compression fold on hover / keyboard focus */
+.ag-cs-compact-pill:hover .ag-cs-cp-top,
+.ag-cs-compact-pill:focus-visible .ag-cs-cp-top {
+  transform: translateY(1.25px);
+}
+.ag-cs-compact-pill:hover .ag-cs-cp-bot,
+.ag-cs-compact-pill:focus-visible .ag-cs-cp-bot {
+  transform: translateY(-1.25px);
+}
+.ag-cs-compact-pill:hover .ag-cs-cp-mid,
+.ag-cs-compact-pill:focus-visible .ag-cs-cp-mid {
+  transform: scaleX(0.84);
+}
+/* High-context warning (>=75% used): warm Claude terracotta-amber breath */
+.ag-cs-compact-pill[data-ctx-low="warn"] {
+  border-color: color-mix(in srgb, var(--ag-cs-warn-fg, #b45309) 34%, transparent);
+  background: color-mix(in srgb, var(--ag-cs-cp-accent) 11%, transparent);
+  color: var(--ag-cs-warn-fg, #9a5b13);
+  font-weight: 600;
+}
+html[data-ag-cs-style][data-ag-cs-palette="host"][data-ag-cs-host-theme="dark"] .ag-cs-compact-pill[data-ctx-low="warn"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] .ag-cs-compact-pill[data-ctx-low="warn"] {
+  border-color: color-mix(in srgb, #e89c54 38%, transparent);
+  background: color-mix(in srgb, #d97757 14%, transparent);
+  color: #f0b068;
+}
+.ag-cs-compact-pill[data-ctx-low="warn"]:hover {
+  border-color: color-mix(in srgb, var(--ag-cs-warn-fg, #b45309) 52%, transparent);
+  background: color-mix(in srgb, var(--ag-cs-cp-accent) 18%, transparent);
+}
+.ag-cs-compact-pill[data-ctx-low="warn"]:not([data-ag-cs-compact-state]) {
+  animation: ag-cs-cp-breathe-warn 3.2s ease-in-out infinite;
+}
+.ag-cs-compact-pill[data-ctx-low="warn"]:not([data-ag-cs-compact-state]) .ag-cs-cp-top {
+  animation: ag-cs-cp-nudge-top 3.2s ease-in-out infinite;
+}
+.ag-cs-compact-pill[data-ctx-low="warn"]:not([data-ag-cs-compact-state]) .ag-cs-cp-bot {
+  animation: ag-cs-cp-nudge-bot 3.2s ease-in-out infinite;
+}
+/* Critical context (>=90% used): focused coral-terracotta pulse */
+.ag-cs-compact-pill[data-ctx-low="danger"] {
+  border-color: color-mix(in srgb, var(--ag-cs-quota-danger, #dc3c3d) 48%, transparent);
+  background: rgba(220, 60, 61, 0.12);
+  color: var(--ag-cs-quota-danger, #c83334);
+  font-weight: 600;
+}
+html[data-ag-cs-style][data-ag-cs-palette="host"][data-ag-cs-host-theme="dark"] .ag-cs-compact-pill[data-ctx-low="danger"],
+html[data-ag-cs-style][data-ag-cs-palette$="-dark"] .ag-cs-compact-pill[data-ctx-low="danger"] {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(220, 60, 61, 0.16);
+  color: #f87171;
+}
+.ag-cs-compact-pill[data-ctx-low="danger"]:hover {
+  border-color: rgba(220, 60, 61, 0.65);
+  background: rgba(220, 60, 61, 0.22);
+}
+.ag-cs-compact-pill[data-ctx-low="danger"]:not([data-ag-cs-compact-state]) {
+  animation: ag-cs-cp-breathe-danger 2.1s ease-in-out infinite;
+}
+.ag-cs-compact-pill[data-ctx-low="danger"]:not([data-ag-cs-compact-state]) .ag-cs-cp-top {
+  animation: ag-cs-cp-nudge-top 2.1s ease-in-out infinite;
+}
+.ag-cs-compact-pill[data-ctx-low="danger"]:not([data-ag-cs-compact-state]) .ag-cs-cp-bot {
+  animation: ag-cs-cp-nudge-bot 2.1s ease-in-out infinite;
+}
+/* Transient feedback states must appear AFTER [data-ctx-low] so click/draft cues always win */
+/* Tactile snap pulse on trigger */
+.ag-cs-compact-pill[data-ag-cs-compact-state="pulsing"] {
+  border-color: color-mix(in srgb, var(--ag-cs-cp-accent) 44%, transparent);
+  background: color-mix(in srgb, var(--ag-cs-cp-accent) 14%, transparent);
+  color: var(--ag-cs-cp-accent);
+  animation: ag-cs-cp-halo 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ag-cs-compact-pill[data-ag-cs-compact-state="pulsing"] .ag-cs-cp-top {
+  animation: ag-cs-cp-snap-top 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ag-cs-compact-pill[data-ag-cs-compact-state="pulsing"] .ag-cs-cp-bot {
+  animation: ag-cs-cp-snap-bot 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ag-cs-compact-pill[data-ag-cs-compact-state="pulsing"] .ag-cs-cp-mid {
+  animation: ag-cs-cp-snap-mid 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Gentle shake when protecting an unsaved composer draft */
+.ag-cs-compact-pill[data-ag-cs-compact-state="blocked"] {
+  animation: ag-cs-cp-shake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes ag-cs-cp-halo {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ag-cs-cp-accent) 42%, transparent); }
+  100% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--ag-cs-cp-accent) 0%, transparent); }
+}
+@keyframes ag-cs-cp-snap-top {
+  0% { transform: translateY(0); }
+  38% { transform: translateY(2.2px); }
+  100% { transform: translateY(0); }
+}
+@keyframes ag-cs-cp-snap-bot {
+  0% { transform: translateY(0); }
+  38% { transform: translateY(-2.2px); }
+  100% { transform: translateY(0); }
+}
+@keyframes ag-cs-cp-snap-mid {
+  0% { transform: scaleX(1); }
+  38% { transform: scaleX(0.68); }
+  100% { transform: scaleX(1); }
+}
+@keyframes ag-cs-cp-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2.5px); }
+  55% { transform: translateX(2.5px); }
+  80% { transform: translateX(-1.5px); }
+}
+@keyframes ag-cs-cp-breathe-warn {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ag-cs-cp-accent) 0%, transparent); }
+  50% { box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--ag-cs-cp-accent) 18%, transparent); }
+}
+@keyframes ag-cs-cp-breathe-danger {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 60, 61, 0); }
+  50% { box-shadow: 0 0 0 3px rgba(220, 60, 61, 0.24); }
+}
+@keyframes ag-cs-cp-nudge-top {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(0.85px); }
+}
+@keyframes ag-cs-cp-nudge-bot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.85px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-cs-compact-pill,
+  .ag-cs-compact-pill-ico,
+  .ag-cs-cp-top,
+  .ag-cs-cp-mid,
+  .ag-cs-cp-bot {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Native composer mode (composerRestyle = off): keep native flex untouched unless
+   inline stats, context ring, or compact pill are actually mounted inside the footer. */
+html[data-ag-cs-composer="off"] .agy-composer-footer[data-ag-cs-has-hud-widgets="1"] > div:nth-child(1),
+html[data-ag-cs-composer="off"] .agy-composer-footer[data-ag-cs-has-compact-pill="1"] > div:nth-child(1) {
+  order: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+html[data-ag-cs-composer="off"] .agy-composer-footer > .ag-cs-inline-stats {
+  order: 1;
+  flex: 0 2 auto;
+  max-width: 220px;
+  margin-left: 4px;
+}
+html[data-ag-cs-composer="off"] .agy-composer-footer > .ag-cs-context-ring {
+  order: 1;
+  margin-left: 2px;
+}
+html[data-ag-cs-composer="off"] .agy-composer-footer > .ag-cs-compact-pill {
+  order: 1;
+  margin-left: 2px;
+}
+html[data-ag-cs-composer="off"] .agy-composer-footer[data-ag-cs-has-hud-widgets="1"] > div:nth-child(2),
+html[data-ag-cs-composer="off"] .agy-composer-footer[data-ag-cs-has-compact-pill="1"] > div:nth-child(2) {
+  order: 2;
+}
+
+/* Progressive narrow-footer collapse ladder via Antigravity's @container/input-footer */
+@container input-footer (max-width: 630px) {
+  .ag-cs-stat-cache { display: none; }
+}
+@container input-footer (max-width: 560px) {
+  .ag-cs-stat-total { display: none; }
+}
+@container input-footer (max-width: 500px) {
+  .ag-cs-stat-speed { display: none; }
+}
+@container input-footer (max-width: 450px) {
+  .ag-cs-inline-stats { display: none; }
+}
+@container input-footer (max-width: 340px) {
+  .ag-cs-context-ring > span,
+  .ag-cs-um-ctx-proxy > span { display: none; }
+  html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer [data-testid="context-usage-indicator"]::after { display: none; }
+}
+
+/* Optional centered footer layout (footerLayout: centered)
+   Adapted from 0DNANCY/agy-claude-style (Copyright (c) 2026 0DNANCY, MIT License). */
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer {
+  padding: 0 4px !important;
+  gap: 2px !important;
+  justify-content: flex-start !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer::before {
+  content: "";
+  order: 3;
+  flex: 1 1 0;
+  min-width: 0;
+  pointer-events: none;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer::after {
+  content: "";
+  order: 5;
+  flex: 1 1 0;
+  min-width: 0;
+  pointer-events: none;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer .ag-cs-inline-stats {
+  margin-left: 0;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer [data-testid="permissions-selector-trigger"] {
+  order: 1 !important;
+  gap: 4px !important;
+  font-size: 12px !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer > div:nth-child(1) > div.flex > button,
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer > div:nth-child(1) > div.flex > div:not(.flex) {
+  order: 2 !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer .ag-cs-orch-switch {
+  order: 6 !important;
+  margin-left: 0;
+  padding: 0 7px;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer .ag-cs-effort-switch {
+  order: 6 !important;
+  margin-left: 0;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-footer-layout="centered"] .agy-composer-footer > div:nth-child(1) > div.flex > div.flex > div.no-focus-agent-input {
+  margin-left: 0 !important;
+}
+
+/* Optional swapped dual-ring order: Studio ring left (order 10), Native context ring right (order 11)
+   Adapted from 0DNANCY/agy-claude-style (Copyright (c) 2026 0DNANCY, MIT License). */
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-ring-order="studio-left"] .agy-composer-footer .ag-cs-context-ring {
+  order: 10 !important;
+}
+html[data-ag-cs-style][data-ag-cs-composer="on"][data-ag-cs-ring-order="studio-left"] .agy-composer-footer [data-testid="context-usage-indicator"] {
+  order: 11 !important;
+}
