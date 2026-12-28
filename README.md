@@ -310,7 +310,9 @@ Android 端 Operit AI Agent 专用的 Clawd 像素桌宠插件，带完整像素
 
 ## 版权与声明
 
-1. 本仓库是个人整理的社区同人归档合集，**不包含任何原创 Clawd 美术资产**，所有代码、动图与文档的版权均归各自上游仓库作者所有。
+完整分项许可清单见 [LICENSE.md](LICENSE.md)：
+
+1. 本仓库是个人整理的社区同人归档合集，**根目录的整理说明与同步脚本（`README.md`、`MANIFEST.json`、`scripts/sync.ps1`）按 MIT 开源**；`repos/` 下所有项目的版权均归各自上游仓库作者所有，不适用根目录许可。
 2. 二次使用任何子目录素材时，请遵守该目录下的 `LICENSE` / `LICENSE-ART` / `NOTICE.md`（例如 `clawd-400` 动图需署名 `Clawd 400 by 风花叶 — CC BY 4.0`，`clawd-stickers` 动图为 `CC BY-NC-SA 4.0` 仅限非商用，`operit-clawd` 为 `AGPL-3.0`）。
 3. **Clawd** 角色形象、**Claude** 与 **Claude Code** 商标归 Anthropic 所有；本合集与 Anthropic 无任何关联或背书。
 4. 如任何仓库作者希望将作品从此归档库中移除，请直接开 Issue，收到后会第一时间删除并清理历史。
